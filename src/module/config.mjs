@@ -2111,6 +2111,12 @@ export const Advancement = {
     itemTypes: new Set(["ancestry", "ancestryTrait", "career", "class", "complication", "feature", "perk", "subclass", "title"]),
     documentClass: pseudoDocuments.advancements.EffectGrantAdvancement,
   },
+  resourceTrigger: {
+    label: "TYPES.Advancement.resourceTrigger",
+    defaultImage: "icons/svg/lightning.svg",
+    itemTypes: new Set(["class", "complication", "subclass"]),
+    documentClass: pseudoDocuments.advancements.ResourceTriggerAdvancement,
+  },
   skill: {
     label: "TYPES.Advancement.skill",
     defaultImage: "icons/svg/hanging-sign.svg",

@@ -20,6 +20,8 @@ export default class AdvancementSheet extends PseudoDocumentSheet {
       deletePoolItem: AdvancementSheet.#deletePoolDocument,
       deleteSummonEffect: AdvancementSheet.#deleteSummonEffect,
       deleteSummonItem: AdvancementSheet.#deleteSummonItem,
+      addResourceTrigger: AdvancementSheet.#addResourceTrigger,
+      deleteResourceTrigger: AdvancementSheet.#deleteResourceTrigger,
     },
     classes: ["advancement"],
   };
@@ -132,7 +134,7 @@ export default class AdvancementSheet extends PseudoDocumentSheet {
     const index = Number(target.closest("[data-pool-index]").dataset.poolIndex);
     const pool = foundry.utils.deepClone(this.pseudoDocument._source.pool);
     pool.splice(index, 1);
-    this.pseudoDocument.update({ pool });
+    await this.pseudoDocument.update({ pool });
   }
 
   /* -------------------------------------------------- */
@@ -147,7 +149,7 @@ export default class AdvancementSheet extends PseudoDocumentSheet {
     const index = Number(target.closest("[data-effects-index]").dataset.effectsIndex);
     const effects = foundry.utils.deepClone(this.pseudoDocument._source.effects);
     effects.splice(index, 1);
-    this.pseudoDocument.update({ effects });
+    await this.pseudoDocument.update({ effects });
   }
 
   /* -------------------------------------------------- */
@@ -162,6 +164,35 @@ export default class AdvancementSheet extends PseudoDocumentSheet {
     const index = Number(target.closest("[data-items-index]").dataset.itemsIndex);
     const items = foundry.utils.deepClone(this.pseudoDocument._source.items);
     items.splice(index, 1);
-    this.pseudoDocument.update({ items });
+    await this.pseudoDocument.update({ items });
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Add an entry to the resource triggers.
+   * @this {AdvancementSheet}
+   * @param {PointerEvent} event    The initiating click event.
+   * @param {HTMLElement} target    The capturing HTML element which defined a [data-action].
+   */
+  static async #addResourceTrigger(event, target) {
+    const triggers = foundry.utils.deepClone(this.pseudoDocument._source.triggers);
+    triggers.push({});
+    await this.pseudoDocument.update({ triggers });
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Delete an entry from the resource triggers.
+   * @this {AdvancementSheet}
+   * @param {PointerEvent} event    The initiating click event.
+   * @param {HTMLElement} target    The capturing HTML element which defined a [data-action].
+   */
+  static async #deleteResourceTrigger(event, target) {
+    const index = Number(target.closest("[data-trigger-index]").dataset.triggerIndex);
+    const triggers = foundry.utils.deepClone(this.pseudoDocument._source.triggers);
+    triggers.splice(index, 1);
+    await this.pseudoDocument.update({ triggers });
   }
 }

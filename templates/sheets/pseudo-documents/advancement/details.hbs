@@ -130,4 +130,31 @@
   {{/each}}
   {{formGroup fields.max value=source.max name="max"}}
   {{/if}}
+
+  {{!-- RESOURCE TRIGGER --}}
+  {{#if (eq document.type "resourceTrigger")}}
+  {{formGroup fields.improvements value=source.improvements name="improvements"}}
+  <fieldset class="trigger-pool">
+    <legend>
+      {{localize "DRAW_STEEL.ADVANCEMENT.RESOURCE_TRIGGER.TriggerLegend"}}
+      <button type="button" data-action="addResourceTrigger" class="icon fa-solid fa-plus"></button>
+    </legend>
+    {{#each ctx.triggerPool}}
+    <div class="resource-trigger" data-trigger-index="{{@index}}">
+      <div class="form-group">
+        {{formGroup @root.ctx.triggerFields.label name=(concat name "label") value=label}}
+        <button type="button" data-action="deleteResourceTrigger" class="icon fa-solid fa-trash"></button>
+      </div>
+      <div class="form-group">
+        {{formGroup @root.ctx.triggerFields.gain name=(concat name "gain") value=gain classes="slim"}}
+        {{formGroup @root.ctx.triggerFields.reset name=(concat name "reset") value=reset localize=true classes="inline" blank="DRAW_STEEL.ADVANCEMENT.RESOURCE_TRIGGER.RESETS.blank"}}
+      </div>
+      {{formGroup @root.ctx.triggerFields.text name=(concat name "text") value=text classes="inline"}}
+    </div>
+    {{#unless @last}}
+    <hr>
+    {{/unless}}
+    {{/each}}
+  </fieldset>
+  {{/if}}
 </section>
