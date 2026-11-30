@@ -8,7 +8,7 @@ import FormulaField from "../fields/formula-field.mjs";
 /**
  * @import { DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
  * @import AdvancementChain from "../../utils/advancement-chain.mjs";
- * @import { SummonPortfolio } from "./_types"
+ * @import { CompanionSummon, SummonPortfolio } from "./_types"
  */
 
 const fields = foundry.data.fields;
@@ -93,10 +93,10 @@ export default class HeroModel extends CreatureModel {
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
-  static migrateData(data) {
+  static migrateData(data, options) {
     foundry.abstract.Document._addDataFieldMigration(data, "hero.skills", "skills.value");
 
-    return super.migrateData(data);
+    return super.migrateData(data, options);
   }
 
   /* -------------------------------------------------- */
@@ -229,6 +229,9 @@ export default class HeroModel extends CreatureModel {
     // Winded is set in the base classes derived data, so this needs to run after
     this.stamina.min = -this.stamina.winded;
 
+    for (const companionInfo of this._companionAdvancements ?? []) {
+      for (const skill of companionInfo.skills) if (skill in ds.CONFIG.skills.list) this.skills.value.add(skill);
+    }
     // Handling for trait advancements
     for (const skill of this._traits.skill ?? []) {
       if (skill in ds.CONFIG.skills.list) this.skills.value.add(skill);
@@ -287,6 +290,20 @@ export default class HeroModel extends CreatureModel {
     if (Number.isNumeric(hr)) foundry.utils.setProperty(changes, "system.hero.primary.tracking", Math.max(hr, this.hero.primary.tracking));
   }
 
+  /* -------------------------------------------------- */
+  
+  /**
+   * @inheritdoc
+   * @param {object} changed            The differential data that was changed relative to the documents prior values.
+   * @param {object} options            Additional options which modify the update request.
+   * @param {string} userId             The id of the User requesting the document update.
+   */
+  async _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+    if (changed.system?.stamina && (changed.system.stamina.value <= (-1 * this.stamina.winded)) && (game.actors.heroTokens.value >= 2) && (game.userId === userId)) {
+      await this.cheatDeath(changed.system.stamina.value);
+    }
+  }
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
@@ -438,6 +455,16 @@ export default class HeroModel extends CreatureModel {
    * @internal
    */
   _summonPortfolios = {};
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Internal array used to cache summon advancements to track the available summons in the portfolio.
+   * This record is populated during `prepareEmbeddedDocuments`.
+   * @type {CompanionSummon[]}
+   * @internal
+   */
+  _companionAdvancements = [];
 
   /* -------------------------------------------------- */
 
@@ -600,5 +627,33 @@ export default class HeroModel extends CreatureModel {
     }
 
     return this.class;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Prompting a spend of Hero Tokens if a PC can be prevented from dying.
+   * @param {number} damage - The damage taken that would kill the Hero. 
+   * @returns DrawSteelChatMessage - Warning message.
+   */
+  async cheatDeath(damage) {
+    //Content says "{Hero} will be slain from this blow. Spend a hero token?"
+    //If yes, spend the hero token using the current functions.
+    //If no, return the H.T Stamina function.
+    return DrawSteelChatMessage.create({
+      title: _loc("DRAW_STEEL.ChatMessage.PARTS.cheatDeath.label"),
+      type: "standard",
+      speaker: DrawSteelChatMessage.getSpeaker({ actor: this.parent }),
+      content: `<p>${_loc("DRAW_STEEL.ChatMessage.PARTS.cheatDeath.declineSpend", { hero: this.parent.name })}</p>`,
+      "system.parts": [{
+        type: "cheatDeath",
+        flavor: _loc("DRAW_STEEL.ChatMessage.PARTS.cheatDeath.label"),
+        heroUuid: this.parent.uuid,
+        endStamina: damage,
+        currentTokens: game.actors.heroTokens.value,
+        recoveryValue: this.recoveries.recoveryValue,
+      }],
+      flags: { core: { canPopout: true } },
+    });
   }
 }

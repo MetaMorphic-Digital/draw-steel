@@ -17,7 +17,8 @@ import enrichHTML from "../../utils/enrich-html.mjs";
  * @import { PowerRollModifiers } from "../../_types";
  * @import { PlaceAbilityOptions } from "./_types";
  * @import DrawSteelToken from "../../canvas/placeables/token.mjs";
- * @import { DrawSteelActor, DrawSteelTokenDocument } from "../../documents/_module.mjs";
+ * @import { DrawSteelTokenDocument } from "../../documents/_module.mjs";
+ * @import { PerformSummonOptions } from "../../_types.d.ts"
  */
 
 const fields = foundry.data.fields;
@@ -113,7 +114,7 @@ export default class AbilityModel extends BaseItemModel {
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
-  static migrateData(data) {
+  static migrateData(data, options) {
     // Game release updates
     if (data.type === "action") data.type = "main";
 
@@ -161,7 +162,7 @@ export default class AbilityModel extends BaseItemModel {
       }
     }
 
-    return super.migrateData(data);
+    return super.migrateData(data, options);
   }
 
   /* -------------------------------------------- */
@@ -384,6 +385,8 @@ export default class AbilityModel extends BaseItemModel {
     }
   }
 
+  /* -------------------------------------------------- */
+
   /**
    * The formatted text strings for keywords, distance, and target for use in the ability embed and actor sheet.
    * @returns {Record<"keywords" | "distance" | "target", string>}
@@ -410,6 +413,20 @@ export default class AbilityModel extends BaseItemModel {
     }
 
     return labels;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Whether the ability is currently used as a melee or a ranged ability.
+   * A melee or ranged ability uses its selected mode, otherwise its Melee or Ranged keyword decides.
+   * @type {"melee" | "ranged" | null}
+   */
+  get rangeMode() {
+    if (this.distance.type === "meleeRanged") return this.damageDisplay;
+    const melee = this.keywords.has("melee");
+    if (melee === this.keywords.has("ranged")) return null;
+    return melee ? "melee" : "ranged";
   }
 
   /* -------------------------------------------------- */
@@ -627,8 +644,8 @@ export default class AbilityModel extends BaseItemModel {
         // Strip from roll options
         const target = context.target;
         delete context.target;
-        const roll = new PowerRoll(dialogConfig.context.formula, {}, { 
-          flavor: _loc(PowerRoll.TYPES.ability.label), 
+        const roll = new PowerRoll(dialogConfig.context.formula, {}, {
+          flavor: _loc(PowerRoll.TYPES.ability.label),
           criticalThreshold: this.power.roll.criticalThreshold,
           ...context,
         });
@@ -770,14 +787,22 @@ export default class AbilityModel extends BaseItemModel {
       modifiers.edges += foundry.utils.getProperty(targetActor, "system.combat.targetModifiers.edges") ?? 0;
       modifiers.banes += foundry.utils.getProperty(targetActor, "system.combat.targetModifiers.banes") ?? 0;
 
-      // Frightened condition checks
-      if (DrawSteelActiveEffect.isStatusSource(this.actor, targetActor, "frightened")) modifiers.banes += 1; // Attacking the target frightening the actor
-      if (DrawSteelActiveEffect.isStatusSource(targetActor, this.actor, "frightened")) modifiers.edges += 1; // Attacking the target the actor has frightened
+      // Targeted conditions that modify rolls between the affected creature and their source, such as frightened
+      for (const status of Object.values(CONFIG.statusEffects)) {
+        if (!status.sourceModifiers) continue;
+        const { againstSource, fromSource } = status.sourceModifiers;
+        const isAgainstSource = DrawSteelActiveEffect.isStatusSource(this.actor, targetActor, status.id); // Attacking the source of the actor's condition
+        const isFromSource = DrawSteelActiveEffect.isStatusSource(targetActor, this.actor, status.id); // Attacking a target the actor is the source for
+        for (const key of ["edges", "banes", "bonuses"]) {
+          if (isAgainstSource) modifiers[key] += againstSource?.[key] ?? 0;
+          if (isFromSource) modifiers[key] += fromSource?.[key] ?? 0;
+        }
+      }
 
       // Grabbed condition check - targeting a non-source adds a bane
       if (DrawSteelActiveEffect.isStatusSource(this.actor, targetActor, "grabbed") === false) modifiers.banes += 1;
       // Prone condition check - targeting prone with melee gets an edge
-      if (targetActor.statuses.has("prone") && this.keywords.has("melee")) modifiers.edges += 1;
+      if (targetActor.statuses.has("prone") && (this.rangeMode === "melee")) modifiers.edges += 1;
       // Restrained condition check - targeting restrained gets an edge
       if (targetActor.statuses.has("restrained")) modifiers.edges += 1;
       // Surprised condition check - targeting surprised gets an edge
@@ -787,9 +812,11 @@ export default class AbilityModel extends BaseItemModel {
     // Modifiers requiring just a controlled token
     if (token) {
       // Flanking checks
-      if (this.keywords.has("melee") && this.keywords.has("strike") && token.isFlanking(target)) modifiers.edges += 1;
+      if ((this.rangeMode === "melee") && this.keywords.has("strike") && token.isFlanking(target)) modifiers.edges += 1;
       // High Ground Check - targeting (Target's Size) Squares Lower gets an edge.
-      if (((token.document.elevation - target.document.elevation) >= target.document.depth) && !(this.actor.statuses.has("flying"))) modifiers.edges += 1;
+      if (((token.document.elevation - target.document.elevation) >= target.document.depth) && !(this.actor.statuses.has("fly"))) modifiers.edges += 1;
+      // Ranged Distraction check - a ranged strike with an adjacent enemy gets a bane
+      if ((this.rangeMode === "ranged") && this.keywords.has("strike") && token.hasEnemyAdjacent()) modifiers.banes += 1;
     }
 
     // Modifiers requiring both a controlled token and the targeted token to have an actor
@@ -852,7 +879,7 @@ export default class AbilityModel extends BaseItemModel {
    *  - the game is paused and the user is not a GM, or
    *  - the Region creation was rejected by preCreate.
    */
-  async placeTemplate({ setTargets, ...options } = {}) {
+  async placeTemplate({ setTargets, track, ...options } = {}) {
     if (!this.hasTemplate) {
       const msg = _loc("DRAW_STEEL.Item.ability.NoArea", { ability: this.parent.name });
       ui.notifications.error(msg, { console: false });
@@ -876,9 +903,10 @@ export default class AbilityModel extends BaseItemModel {
       }
       // additional adjustments to conform to DS rules
       switch (type) {
-        case "rectangle": // Special wall handling since it's a bunch of 1 x 1 spots.
-          shapeData.width ??= canvas.dimensions.distancePixels;
-          shapeData.height ??= canvas.dimensions.distancePixels;
+        case "grid":
+          shapeData.offsets = [{ i: 0, j: 0 }];
+          break;
+        case "rectangle":
           shapeData.anchorX = 0.5;
           shapeData.anchorY = 0.5;
           break;
@@ -917,6 +945,7 @@ export default class AbilityModel extends BaseItemModel {
     };
 
     const region = await canvas.regions.placeRegion(regionData, options);
+    if (track && region) await this.trackRegion(region);
     if (!setTargets || !region) return region;
 
     /** @type {Set<DrawSteelToken>} */
@@ -926,6 +955,34 @@ export default class AbilityModel extends BaseItemModel {
     }).map(token => token.id);
     if (targetIds.size) canvas.tokens.setTargets(targetIds, { mode: setTargets });
     return region;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Apply this ability's area-tracking effect to its user, linked to a placed region.
+   * Each placement gets its own effect, since one creature can maintain several instances of an ability.
+   * @param {RegionDocument} region   The region placed for this ability.
+   * @returns {Promise<DrawSteelActiveEffect|null>} The created effect, or null if this ability has no tracking effect.
+   */
+  async trackRegion(region) {
+    const tracker = this.parent.effects.find(e => e.system.area?.track);
+    if (!tracker || !this.actor) return null;
+
+    const start = DrawSteelActiveEffect.getEffectStart();
+    const combatant = game.combat?.getCombatantsByActor(this.actor)[0];
+    if (combatant) {
+      start.combatant = combatant;
+      if (!game.combats.isDefaultInitiativeMode) start.initiative = combatant.initiative;
+    }
+
+    const effectData = foundry.utils.mergeObject(tracker.toObject(), {
+      start,
+      transfer: true,
+      origin: this.parent.uuid,
+      system: { area: { regions: [region.uuid] } },
+    });
+    return DrawSteelActiveEffect.create(effectData, { parent: this.actor });
   }
 
   /* -------------------------------------------------- */
@@ -958,12 +1015,10 @@ export default class AbilityModel extends BaseItemModel {
   /**
    * Places summons.
    * @param {string} uuid               The UUID of the actor to summon. If this points to a compendium actor a copy will be imported.
-   * @param {Object} options
-   * @param {number} [options.count=1]  How many tokens to summon.
-   * @param {DrawSteelActiveEffect[]} [options.effects] Effects to add to the summoned actors, evaluating based on this actor's roll data.
+   * @param {PerformSummonOptions} options
    * @returns {Promise<DrawSteelTokenDocument[] | null>} Returns null if the user did not have permissions.
    */
-  async performSummon(uuid, { count = 1, effects = [] } = {}) {
-    return ds.utils.performSummon(uuid, this, { count, effects });
+  async performSummon(uuid, options = {}) {
+    return ds.utils.performSummon(uuid, this.parent, options);
   }
 }

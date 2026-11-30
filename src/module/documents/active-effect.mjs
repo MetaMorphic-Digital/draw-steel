@@ -63,6 +63,14 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
 
   /** @inheritdoc */
   isExpiryEvent(event, context) {
+    if (event === "sourceDying") {
+      const endsOnDying = this.system.end?.sourceDying || (this.duration.expiry === "sourceDying");
+      if (!endsOnDying || !this.origin) return false;
+      const origin = fromUuidSync(this.origin, { strict: false });
+      const source = (origin?.documentName === "Actor") ? origin : origin?.actor;
+      return !!source && (source.uuid === context.source?.uuid);
+    }
+
     const dsEvents = new Set(["save", "respite"]);
     if (!dsEvents.has(event) || (event !== this.duration.expiry)) return super.isExpiryEvent(event, context);
 
@@ -263,9 +271,10 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
   };
 
   /** @inheritdoc */
-  static migrateData(data) {
+  static migrateData(data, options) {
+    const changes = foundry.data.operators.DataFieldOperator.get(data.system?.changes) ?? [];
     let migrateChanges = false;
-    for (const change of data.system?.changes ?? []) {
+    for (const change of changes) {
       for (const [oldPath, newPath] of Object.entries(this.keyMigrations)) {
         const oldKey = change.key;
         change.key = change.key.replace(oldPath, newPath);
@@ -288,6 +297,6 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
       foundry.utils.setProperty(data, "flags.draw-steel.oldExpiry", data.system.end.type);
     }
 
-    return super.migrateData(data);
+    return super.migrateData(data, options);
   }
 }

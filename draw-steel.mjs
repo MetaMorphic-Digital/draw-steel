@@ -92,6 +92,8 @@ Hooks.once("init", function () {
 
   // Better art for default roll table pack image
   CONFIG.RollTable.compendiumBanner = "systems/draw-steel/assets/banners/tables.webp";
+  // Default to grid based shapes
+  CONFIG.Region.templateModeConfig.gridBased = true;
 
   // Assign canvas-related classes
   CONFIG.Token.objectClass = canvas.placeables.DrawSteelToken;
@@ -105,6 +107,7 @@ Hooks.once("init", function () {
   // ActiveEffect adjustments
   CONFIG.ActiveEffect.expiryEvents.save = "DRAW_STEEL.ActiveEffect.Ends.Save.Label";
   CONFIG.ActiveEffect.expiryEvents.respite = "DRAW_STEEL.ActiveEffect.Ends.Respite.Label";
+  CONFIG.ActiveEffect.expiryEvents.sourceDying = "DRAW_STEEL.ActiveEffect.Ends.SourceDying.Label";
 
   /**
    * A mapping of statuses to their order.
