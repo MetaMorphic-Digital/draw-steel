@@ -100,3 +100,21 @@ declare module "./utils/advancement/node.mjs" {
     skills?: string[];
   }
 }
+
+export interface FilterComparisonStatement {
+  k: string;
+  o: string;
+  v: string | number;
+}
+
+export type FilterLogicStatement = { [Operator in "and"|"or"|"not"]?: FilterStatement[] };
+
+export type FilterStatement = FilterComparisonStatement | FilterLogicStatement;
+
+declare module "./utils/filter.mjs" {
+  export default interface Filter {
+    statements: FilterStatement;
+    valid: boolean;
+    validationReasons: string[];
+  }
+}
