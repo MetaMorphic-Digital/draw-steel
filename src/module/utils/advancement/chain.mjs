@@ -326,9 +326,11 @@ export default class AdvancementChain {
       foundry.utils.setProperty(itemData, `flags.${systemID}.advancement`, { parentId: parentId, advancementId: _advId });
     }
 
+    const basicUpdateTypes = ["characteristic", "resourceTrigger"];
+
     // Perform item data modifications or store item updates.
     for (const node of this.activeNodes()) {
-      if (node.advancement.isTrait || (node.advancement.type === "characteristic")) {
+      if (node.advancement.isTrait || basicUpdateTypes.includes(node.advancement.type)) {
         const { document: item, id } = node.advancement;
         /** @type {ItemData} */
         let itemData;

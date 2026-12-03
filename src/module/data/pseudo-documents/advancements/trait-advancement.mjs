@@ -56,8 +56,7 @@ export default class TraitAdvancement extends BaseAdvancement {
   /** @inheritdoc */
   get isChoice() {
     if (this.chooseN === null) return false;
-    if (this.chooseN < this.traitOptions.length) return true;
-    return false;
+    return this.chooseN < this.traitOptions.length;
   }
 
   /* -------------------------------------------------- */
