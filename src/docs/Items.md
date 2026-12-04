@@ -1,6 +1,6 @@
 Within Draw Steel, an Item is any discrete piece of rules content; it not only includes equipment, but abilities, ancestries, and even projects.
 
-The Foundry [Knowledge Base](https://foundryvtt.com/article/items/) has more info on the basics of combat encounters; this page is focused on system-specific information.
+The Foundry [Knowledge Base](https://foundryvtt.com/article/items/) has more info on the basics of items; this page is focused on system-specific information.
 
 ## General Info
 
@@ -14,7 +14,25 @@ The Draw Steel ID (DSID) is a field that uniquely identifies a rules element sep
 
 ## Ability
 
-Abilities that are both melee and ranged have an additional context option to switch their display between ranged and melee; this is relevant if a character has a kit or other bonuses that only apply to one or the other modes.
+
+
+
+
+
+
+
+
+_Includes Power Roll Effects: See that page for details._
+
+Abilties have three tabs: Details, Impacts and Effects
+
+Details contains story text, keywords, type, a category and targeting information. Category is used for identification of certain abilities and can be Signature or Heroic Abilities,, Free Strikes, Villain Actions or Ancestery Malice abilities.
+
+Impacts contains Power Roll Effects and Special Effects. Power Roll Effects are effects that are dependant on the results of a power roll.
+
+The Effects tab contains Active Effects (See that page for details)
+
+Abilities that are both melee and ranged have an additional context option to switch their display between ranged and melee; this is relevant if a character has a kit or other bonuses that only apply to one or the other modes. 
 
 ## Ancestry
 
@@ -44,7 +62,7 @@ Classes are listed in the header of the hero sheet. Draw Steel does not support 
 
 _Supports Advancements: See that page for details_
 
-Complications are displayed on the features tab of the hero sheet. A hero is not required to pick a complication.
+Complications are displayed on the features tab of the hero sheet. A hero is not required to pick a complication, and otherwise function as features
 
 ## Culture
 
@@ -52,23 +70,30 @@ _Supports Advancements: See that page for details_
 
 A culture's aspects are implemented entirely through the Advancement system. Creating an advancement on a culture gives a special prompt with pre-filled advancements for the various aspects in the books.
 
-## Kit
-
-_Supports Advancements: See that page for details_
-
-The Draw Steel system automatically applies the bonuses from kits. Kits also support Item Grant Advancements for the purpose of providing their signature ability.
-
 ## Feature
 
 _Supports Advancements: See that page for details_
 
 Features can be used for both class, subclass, and monster features. They have no additional data besides their description and advancements.
 
+## Follower
+
+Followers are displayed on the projects tab of the hero sheet. Followers can be assigned statistics, languages and skills. Followers can roll on projects if there is one on the hero's sheet. 
+## Kit
+
+_Supports Advancements: See that page for details_
+
+The Draw Steel system automatically applies the bonuses from kits. Kits also support Item Grant Advancements for the purpose of providing their signature ability.
+
 ## Perk
 
 _Supports Advancements: See that page for details_
 
 Perks include a type field in addition to their description and advancements.
+
+## Project
+
+Projects are used to track progress made during respites for item crafting and other purposes.
 
 ## Subclass
 
@@ -84,8 +109,4 @@ Titles can specify their echelon, story text, and prerequisites.
 
 ## Treasures
 
-Treasures cover the variety individual items that heroes can acquire. They have a number of fields to help sort and organize them. Many treasures can be automated via ActiveEffects.
-
-## Project
-
-Projects are used to track progress made during respites for item crafting and other purposes.
+Treasures cover the variety individual items that heroes can acquire. They have a number of fields to help sort and organize them. Many treasures can be automated via ActiveEffects. In addition treasures can be filled out with project information, which will automatically start a crafting project when dropped inside a Hero's project panel. 
