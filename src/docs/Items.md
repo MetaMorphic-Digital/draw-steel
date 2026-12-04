@@ -29,8 +29,6 @@ Abilties have three tabs: Details, Impacts and Effects
 Details contains story text, keywords, type, a category and targeting information. Category is used for identification of certain abilities and can be Signature or Heroic Abilities,, Free Strikes, Villain Actions or Ancestery Malice abilities.
 
 Impacts contains Power Roll Effects and Special Effects. Power Roll Effects are effects that are dependant on the results of a power roll.
-Special Effects are abilities that are displayed in other cases, irrespective of the power roll. 
-
 
 The Effects tab contains Active Effects (See that page for details)
 
