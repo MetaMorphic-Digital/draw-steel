@@ -1,0 +1,8 @@
+<section class="standard-form">
+  {{formGroup fields.key value=change.key name="key"}}
+  {{formGroup fields.type value=change.type name="type"options=types}}
+  {{formGroup fields.value value=change.value name="value" elementType="input"}}
+  {{formGroup fields.priority value=change.priority name="priority" placeholder=defaultPriority}}
+  <input type="hidden" name="phase" value="{{change.phase}}">
+  <input type="hidden" name="_id" value="{{change._id}}">
+</section>

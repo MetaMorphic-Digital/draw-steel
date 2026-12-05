@@ -5,7 +5,7 @@ import { EffectChangeData } from "@common/documents/_types.mjs";
 declare module "./base-effect.mjs" {
   export default interface BaseEffectModel {
     parent: DrawSteelActiveEffect;
-    changes: EffectChangeData[];
+    changes: DrawSteelEffectChangeData[];
     end: {
       type: keyof typeof ds["CONFIG"]["effectEnds"] | "";
       roll: string;
@@ -73,4 +73,8 @@ export interface ActiveEffectDuration extends EffectDurationData {
    * An internal flag used determine when to recompute turns-based duration.
    */
   _combatTime: number;
+}
+
+export interface DrawSteelEffectChangeData extends EffectChangeData {
+  _id: string;
 }
