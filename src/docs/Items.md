@@ -1,6 +1,6 @@
 Within Draw Steel, an Item is any discrete piece of rules content; it not only includes equipment, but abilities, ancestries, and even projects.
 
-The Foundry [Knowledge Base](https://foundryvtt.com/article/items/) has more info on the basics of combat encounters; this page is focused on system-specific information.
+The Foundry [Knowledge Base](https://foundryvtt.com/article/items/) has more info on the basics of items; this page is focused on system-specific information.
 
 ## General Info
 
@@ -14,78 +14,86 @@ The Draw Steel ID (DSID) is a field that uniquely identifies a rules element sep
 
 ## Ability
 
-Abilities that are both melee and ranged have an additional context option to switch their display between ranged and melee; this is relevant if a character has a kit or other bonuses that only apply to one or the other modes.
+Abilities are the most involved of all items in Draw Steel, providing the most forms of interactivity. Abilities can be used by clicking on them in the character sheet, prompting a dialog for further specification. Submitting this dialog will create an interactive chat message with sections for applying damage and other effects to each target. For abilities that are both melee and ranged, you can change their displayed results here or in the context menu for the ability; this is most relevant for characters with kits that provide bonuses to only melee or ranged weapon abilities.
+
+Area abilities have the capacity to place a template. The template will use the current user color and match the name of the ability. The place template button also exists in the ability configuration dialog; this template will automatically update the current target list based on the disposition of the tokens and the ability's target entry, and it will be deleted when the dialog is closed.
+
+Ability items have more unique tabs compared to the others. The Details tab contains story text, keywords, type, a category and targeting information. Category is used for identification of certain abilities such as Signature abilities or Villain Actions. The Impact tab contains [[Power Roll Effects]] and [[Ability Special Effects]] as well as configuration details for an actual power roll, including if it is requesting a reactive test. The Effect tab is like other items but the Applied Effects subsection is used much more frequently for abilities, as these effects can be used not only in enrichers for the ability text but for some Power Roll Effects.
 
 ## Ancestry
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-An Actor can only have one ancestry; they are shown on the hero sheet in the header.
+A hero can only have one ancestry; they are shown on the hero sheet in the header.
 
 ## Ancestry Trait
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
 Ancestry traits have a field for the points it takes to purchase them. Leaving this empty means that an ancestry trait is a signature trait.
 
 ## Career
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-Careers are displayed in the header of the hero sheet. They have fields for the project points, renown, and wealth they can provide. When a career is added or removed from an actor, that actor's renown and wealth will be adjusted accordingly. The project points can be used by project items on the actor via its context menu.
+A hero can only have one career; they are shown in the header of the hero sheet. Careers have fields for the project points, renown, and wealth they can provide. When a career is added or removed from an actor, that actor's renown and wealth will be adjusted accordingly. The project points can be used by project items on the actor via its context menu.
 
 ## Class
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
 Classes are listed in the header of the hero sheet. Draw Steel does not support multi-classing. Many hero properties are derived from their class, such as their maximum stamina as well as the names of their heroic and primary resources.
 
 ## Complication
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-Complications are displayed on the features tab of the hero sheet. A hero is not required to pick a complication.
+Complications are displayed on the features tab of the hero sheet. A hero is not required to pick a complication, and otherwise function as features
 
 ## Culture
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-A culture's aspects are implemented entirely through the Advancement system. Creating an advancement on a culture gives a special prompt with pre-filled advancements for the various aspects in the books.
-
-## Kit
-
-_Supports Advancements: See that page for details_
-
-The Draw Steel system automatically applies the bonuses from kits. Kits also support Item Grant Advancements for the purpose of providing their signature ability.
+A hero can only have one culture; they are shown in the header of the hero sheet. A culture's aspects are implemented entirely through the Advancement system. Creating an advancement on a culture gives a special prompt with pre-filled advancements for the various aspects in the books.
 
 ## Feature
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-Features can be used for both class, subclass, and monster features. They have no additional data besides their description and advancements.
+Features can be used for any of class, subclass, and monster features. They have no additional data besides their description and advancements.
+
+## Follower
+
+Followers are displayed on the projects tab of the hero sheet. Followers can be assigned statistics, languages and skills. Followers can roll on projects if there is one on the hero's sheet.
+
+## Kit
+
+_Supports [[Advancements]]_
+
+The Draw Steel system automatically applies the bonuses from kits. Kits also support Item Grant Advancements for the purpose of providing their signature ability. A hero with multiple kits only benefits from the highest bonuses amongst all kits, per the rules for Field Arsenal, and there is a context menu option to designate a "primary" kit for purposes of weapon damage bonuses.
 
 ## Perk
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-Perks include a type field in addition to their description and advancements.
+Perks are like features that include a type field in addition to their description and advancements.
+
+## Project
+
+Projects are used to track progress made during respites for item crafting and other purposes. You can create a project from a treasure or imbue by dropping the item or active effect on the projects tab of the character sheet.
 
 ## Subclass
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
 Subclasses are displayed in the header of the hero sheet. An actor must have a class with the appropriate Draw Steel ID in order to add a subclass.
 
 ## Title
 
-_Supports Advancements: See that page for details_
+_Supports [[Advancements]]_
 
-Titles can specify their echelon, story text, and prerequisites.
+Titles are like features that can specify their echelon, story text, and prerequisites in addition to their description and advancements.
 
 ## Treasures
 
-Treasures cover the variety individual items that heroes can acquire. They have a number of fields to help sort and organize them. Many treasures can be automated via ActiveEffects.
-
-## Project
-
-Projects are used to track progress made during respites for item crafting and other purposes.
+Treasures cover the variety individual items that heroes can acquire. The keywords available for a treasure are dynamically adjusted based on the treasure's kind & category.
