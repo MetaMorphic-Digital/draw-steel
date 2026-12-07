@@ -355,7 +355,7 @@
           "before0000000000": {
             "_id": "before0000000000",
             "type": "base",
-            "description": "<p>Until the end of their next turn, the minotaur has damage immunity 2 and deals an extra [[/damage 5]] damage with strikes. On their next turn, the minotaur can use one additional maneuver.</p>",
+            "description": "<p>Until the end of their next turn, the minotaur has damage immunity 2 and deals an extra [[/damage 5]] damage with strikes. On their next turn, the minotaur can use one additional maneuver.</p><p>[[/apply Compendium.draw-steel.monsters.Actor.1bpsxvntgDqnitLO.Item.zVDpCl6lRAqX8Siv.ActiveEffect.iCsrGLMDoHdttZ5A turn]]</p><p>[[/apply Compendium.draw-steel.monsters.Actor.1bpsxvntgDqnitLO.Item.zVDpCl6lRAqX8Siv.ActiveEffect.0eQuggQfCZaZ4G8D turn]]</p>",
             "before": true,
             "name": "",
             "img": null,
@@ -382,10 +382,11 @@
             },
             "changes": [
               {
-                "key": "",
-                "value": "",
-                "type": "add",
-                "phase": "initial"
+                "key": "system.damage.immunities.all",
+                "type": "upgrade",
+                "value": 2,
+                "phase": "initial",
+                "priority": null
               }
             ],
             "project": {
@@ -415,17 +416,79 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.2",
             "lastModifiedBy": null,
             "createdTime": 1779886276324,
-            "modifiedTime": 1779886276324
+            "modifiedTime": 1796684841318
           },
           "start": null,
           "showIcon": 1,
           "folder": null,
           "_key": "!actors.items.effects!1bpsxvntgDqnitLO.zVDpCl6lRAqX8Siv.iCsrGLMDoHdttZ5A"
+        },
+        {
+          "name": "Primal Bay Modifier",
+          "img": "icons/skills/melee/strike-polearm-light-orange.webp",
+          "type": "abilityModifier",
+          "origin": "Compendium.draw-steel.monsters.Actor.1bpsxvntgDqnitLO.Item.zVDpCl6lRAqX8Siv",
+          "transfer": false,
+          "_id": "0eQuggQfCZaZ4G8D",
+          "system": {
+            "changes": [
+              {
+                "key": "damage.bonuses.value",
+                "type": "add",
+                "value": 5,
+                "phase": "initial",
+                "priority": null
+              }
+            ],
+            "end": {
+              "roll": "1d10 + @combat.save.bonus"
+            },
+            "project": {
+              "prerequisites": "",
+              "source": "",
+              "rollCharacteristic": [],
+              "yield": {
+                "kind": "weapon",
+                "amount": "1",
+                "display": ""
+              }
+            },
+            "filters": {
+              "keywords": []
+            }
+          },
+          "disabled": false,
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "draw-steel",
+            "systemVersion": "1.2",
+            "createdTime": 1796684863751,
+            "modifiedTime": 1796684878999,
+            "lastModifiedBy": null,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!1bpsxvntgDqnitLO.zVDpCl6lRAqX8Siv.0eQuggQfCZaZ4G8D"
         }
       ],
       "folder": null,
@@ -435,9 +498,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.365",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.2",
         "lastModifiedBy": null,
         "modifiedTime": null,
         "createdTime": 1779886276330
