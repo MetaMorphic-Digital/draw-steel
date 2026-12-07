@@ -86,7 +86,7 @@ export default class ActiveEffectChangeInput extends DocumentInput {
 
     Object.assign(context, {
       change: this.change,
-      fields: this.document.system.schema.fields.changes.element.fields,
+      fields: this.document.system.schema.getField("changes.element").fields,
       types: localizedTypes,
       defaultPriority: changeTypes[this.change.type]?.defaultPriority ?? 0,
     });

@@ -91,11 +91,10 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
    * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
    */
   static async #addChange() {
-    const changes = [...this.document.system._source.changes];
     const newChange = this.document.system.schema.fields.changes.element.getInitialValue();
-    changes.push(newChange);
+    const changes = this.document.system._source.changes.concat(newChange);
     const added = await this.document.update({ system: { changes } });
-    if (added) await new ActiveEffectChangeInput({ document: this.document, changeId: newChange._id }).render(true);
+    if (added) await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId: newChange._id }));
   }
 
   /* -------------------------------------------------- */
@@ -108,7 +107,7 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
    */
   static async #editChange(event, target) {
     const changeId = target.closest("li").dataset.id;
-    await new ActiveEffectChangeInput({ document: this.document, changeId }).render(true);
+    await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId }));
   }
 
   /* -------------------------------------------------- */
@@ -122,14 +121,7 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
   static async #deleteChange(event, target) {
     const id = target.closest("li").dataset.id;
     const changes = [...this.document.system._source.changes];
-    const index = changes.findIndex(c => c._id === id);
-
-    changes.splice(index, 1);
-    const deleted = await this.document.update({ system: { changes } });
-    if (deleted) {
-      for (const [index, app] of foundry.applications.instances) {
-        if ((app instanceof ActiveEffectChangeInput) && (app.changeId === id)) app.close();
-      }
-    }
+    changes.findSplice(c => c._id === id);
+    await this.document.update({ system: { changes } });
   }
 }
