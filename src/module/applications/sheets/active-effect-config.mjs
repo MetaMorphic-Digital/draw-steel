@@ -1,3 +1,4 @@
+import ActiveEffectChangeInput from "../apps/active-effect-change-input.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
@@ -7,6 +8,11 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
   /** @inheritdoc */
   static DEFAULT_OPTIONS = {
     classes: ["draw-steel"],
+    actions: {
+      addChange: this.#addChange,
+      editChange: this.#editChange,
+      deleteChange: this.#deleteChange,
+    },
   };
 
   /* -------------------------------------------------- */
@@ -66,5 +72,64 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
     }
 
     return partContext;
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  async _renderChange(context) {
+    const change = this.document.system.changes.find(c => context.change._id === c._id);
+    if (("value" in change) && (typeof change.value !== "string")) change.value = JSON.stringify(change.value);
+
+    const changeType = foundry.documents.ActiveEffect.CHANGE_TYPES[change.type];
+    Object.assign(context, {
+      changeType,
+      typeLabel: _loc(changeType.label),
+      change,
+    });
+    return changeType?.render?.(context) ?? await foundry.applications.handlebars.renderTemplate(systemPath("templates/sheets/active-effect/change.hbs"), context);
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Add a change to the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #addChange() {
+    const newChange = this.document.system.schema.fields.changes.element.getInitialValue();
+    const changes = this.document.system._source.changes.concat(newChange);
+    const added = await this.document.update({ system: { changes } });
+    if (added) await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId: newChange._id }));
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Edit a change from the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #editChange(event, target) {
+    const changeId = target.closest("li").dataset.id;
+    await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId }));
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Delete a change from the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #deleteChange(event, target) {
+    const id = target.closest("li").dataset.id;
+    const changes = [...this.document.system._source.changes];
+    changes.findSplice(c => c._id === id);
+    await this.document.update({ system: { changes } });
   }
 }

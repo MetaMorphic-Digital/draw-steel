@@ -39,6 +39,10 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
 
     const fields = foundry.data.fields;
 
+    schema.changes.element.extendFields({
+      _id: new fields.DocumentIdField({ initial: () => foundry.utils.randomID() }),
+    });
+
     schema.end = new fields.SchemaField({
       roll: new FormulaField({ initial: "1d10 + @combat.save.bonus" }),
       sourceDying: new fields.BooleanField(),

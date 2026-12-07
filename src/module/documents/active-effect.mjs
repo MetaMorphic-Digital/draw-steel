@@ -1,3 +1,4 @@
+import ActiveEffectChangeInput from "../applications/apps/active-effect-change-input.mjs";
 import TargetedConditionPrompt from "../applications/apps/targeted-condition-prompt.mjs";
 
 /**
@@ -124,6 +125,21 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
       const formattedConditions = formatter.format(immuneList.map(id => _loc(ds.CONFIG.conditions[id]?.name ?? id)));
 
       ui.notifications.warn("DRAW_STEEL.ActiveEffect.ImmunityWarning", { localize: true, format: { conditions: formattedConditions } });
+    }
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+
+    // Close change sheets for deleted changes.
+    if (changed.system?.changes) {
+      const validChangeIds = new Set(this.system.changes.map(c => c._id));
+      for (const [index, app] of foundry.applications.instances) {
+        if ((app instanceof ActiveEffectChangeInput) && !validChangeIds.has(app.changeId)) app.close();
+      }
     }
   }
 
