@@ -123,7 +123,7 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
-  async _onUpdate(changed, options, userId) {
+  _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
 
     // Close change sheets for deleted changes.
