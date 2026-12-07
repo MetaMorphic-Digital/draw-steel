@@ -1,4 +1,5 @@
 import ActiveEffectChangeInput from "../apps/active-effect-change-input.mjs";
+import findLabel from "../../utils/find-label.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
@@ -32,7 +33,7 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
       template: systemPath("templates/sheets/active-effect/config-duration.hbs"),
     },
     changes: {
-      template: "templates/sheets/active-effect/changes.hbs",
+      template: systemPath("templates/sheets/active-effect/changes.hbs"),
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
@@ -81,11 +82,13 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
     const change = this.document.system.changes.find(c => context.change._id === c._id);
     if (("value" in change) && (typeof change.value !== "string")) change.value = JSON.stringify(change.value);
 
+    if (change.key) context.keyLabel = findLabel(change.key) ?? change.key;
+
     const changeType = foundry.documents.ActiveEffect.CHANGE_TYPES[change.type];
     Object.assign(context, {
+      change,
       changeType,
       typeLabel: _loc(changeType.label),
-      change,
     });
     return changeType?.render?.(context) ?? await foundry.applications.handlebars.renderTemplate(systemPath("templates/sheets/active-effect/change.hbs"), context);
   }

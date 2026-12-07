@@ -1,17 +1,14 @@
 <!-- eslint-disable @html-eslint/require-li-container -->
 <li data-index="{{index}}" data-id="{{change._id}}">
   {{#if changeType}}
-  <div class="key">
-    {{change.key}}
+  <div class="label">
+    {{keyLabel}}
   </div>
   <div class="type">
     {{typeLabel}}
   </div>
   <div class="value">
     {{change.value}}
-  </div>
-  <div class="priority">
-    {{change.priority}}
   </div>
   {{else}}
   <div class="unregistered notification warning">
