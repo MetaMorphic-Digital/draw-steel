@@ -8,6 +8,8 @@ import { systemID } from "../../constants.mjs";
 
 /**
  * @import RegionDocument from "@client/documents/region.mjs";
+ * @import { DrawSteelEffectChangeData } from ""./_types"";
+ * @import { FilterStatement } from "../../_types";
  */
 
 /**
@@ -41,6 +43,7 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
 
     schema.changes.element.extendFields({
       _id: new fields.DocumentIdField({ initial: () => foundry.utils.randomID() }),
+      resourceThreshold: new fields.NumberField({ min: 1, integer: true }),
     });
 
     schema.end = new fields.SchemaField({
@@ -149,6 +152,36 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
       operations.push({ action: "update", documentName: "RegionBehavior", parent: region, updates: behaviorIds.map(_id => ({ _id, disabled: !on })) });
     }
     return operations;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Assemble a filter statement for a particular change.
+   * The statement will be compared to the replacement data provided with the change.
+   * @param {DrawSteelEffectChangeData} change
+   * @returns {FilterStatement} Return an empty statement for no-filtering.
+   */
+  buildFilterStatement(change) {
+    const and = [];
+
+    if (change.resourceThreshold) and.push({
+      or: [
+        {
+          k: "hero.primary.tracking",
+          o: "gte",
+          v: change.resourceThreshold,
+        },
+        {
+          k: "companion.rampage",
+          o: "gte",
+          v: change.resourceThreshold,
+        },
+      ],
+    });
+
+    if (and.length) return { and };
+    return {};
   }
 
   /* -------------------------------------------------- */

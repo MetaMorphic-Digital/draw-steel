@@ -8,6 +8,7 @@ declare module "./base-effect.mjs" {
     changes: DrawSteelEffectChangeData[];
     end: {
       roll: string;
+      sourceDying: boolean;
     }
     project: {
       prerequisites: string;
@@ -87,4 +88,5 @@ export interface ActiveEffectDuration extends EffectDurationData {
 
 export interface DrawSteelEffectChangeData extends EffectChangeData {
   _id: string;
+  resourceThreshold: number;
 }
