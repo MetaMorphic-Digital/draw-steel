@@ -1,4 +1,4 @@
-The Draw Steel system can be modified by users with edits to the CONFIG.DRAW_STEEL object. The full object can be viewed in [the repository](src/module/config.mjs); this is a list of the most commonly requested adjustments. These edits should be performed by a module script; you can make a personal module by using the built-in [Module Maker from the setup screen](https://foundryvtt.com/article/module-maker/).
+The Draw Steel system can be modified by users with edits to the CONFIG.DRAW_STEEL object. The full object can be viewed in [the repository](../src/module/config.mjs); this is a list of the most commonly requested adjustments. These edits should be performed by a module script; you can make a personal module by using the built-in [Module Maker from the setup screen](https://foundryvtt.com/article/module-maker/).
 
 ## Languages
 

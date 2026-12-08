@@ -12,6 +12,7 @@ Start by checking out the [[Frequently Asked Questions]]; more information can b
 * [[Items]]
   * [[Advancements]]
   * [[Power Roll Effects]]
+  * [[Ability Special Effects]]
 * [[Active Effects]]
 * [[Combat Encounters]]
 * [[Chat Messages]]
