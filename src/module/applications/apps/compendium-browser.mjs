@@ -12,7 +12,7 @@ const { Application, HandlebarsApplicationMixin } = foundry.applications.api;
  */
 export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMixin(Application) {
   /**
-   * Application class responsible for filtering and searching through Actor and Item compendiums.
+   * Application class responsible for filtering and searching through ActiveEffect, Actor, and Item compendiums.
    * @param {CompendiumBrowserOptions} [options]
    */
   constructor({ documentName = "Item", filters = {}, locked = {}, selection = null, ...options } = {}) {
@@ -92,6 +92,9 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     Item: [
       "system.identifier",
       "system.source.book",
+    ],
+    ActiveEffect: [
+      "system.project.goal",
     ],
   };
 
@@ -192,6 +195,15 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         options: Object.entries(ds.CONFIG.sourceInfo.books)
           .map(([value, { label, title }]) => ({ value, label: title || label })),
       },
+      projectPoints: {
+        // TODO: Consider renaming, allowing for other actor types.
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.projectPoints"),
+        type: "range",
+        modes: ["ActiveEffect"],
+        callback: (entry, filters) => {
+          return evaluateRangeFilter(entry, filters, "projectPoints", "system.project.goal");
+        },
+      },
     };
   }
 
@@ -219,6 +231,13 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       return Object.fromEntries(
         game.packs
           .filter(pack => pack.metadata.type === "Item")
+          .map(pack => [pack.metadata.id, pack.index.contents]),
+      );
+    },
+    get ActiveEffect() {
+      return Object.fromEntries(
+        game.packs
+          .filter(pack => pack.metadata.type === "ActiveEffect")
           .map(pack => [pack.metadata.id, pack.index.contents]),
       );
     },
@@ -426,6 +445,13 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         documentName: "Item",
         active: this.#documentName === "Item",
 
+      },
+      {
+        disabled,
+        label: _loc("DOCUMENT.ActiveEffects"),
+        icon: getDocumentClass("ActiveEffect").getDefaultArtwork({}).img,
+        documentName: "ActiveEffect",
+        active: this.#documentName === "ActiveEffect",
       },
     ];
   }

@@ -1,6 +1,6 @@
-import { DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
-import ObjectModel from "../../data/actor/object.mjs";
+import { DrawSteelActiveEffect, DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
 import { ApplicationConfiguration } from "@client/applications/_types.mjs";
+import ObjectModel from "../../data/actor/object.mjs";
 
 interface PowerRollDialogModifiers {
   edges: number;
@@ -26,10 +26,9 @@ export type BrowserFilterConfiguration = Record<string, BrowserCheckboxFilter | 
 
 export type BrowserLockedConfiguration = Record<string, boolean | Record<string, boolean>> | boolean;
 
-export type FilterDocumentName = "Actor" | "Item";
+export type FilterDocumentName = "Actor" | "Item" | "ActiveEffect";
 
-// Note: Ensure DrawSteelActor and DrawSteelItem are imported or declared in your environment
-export type BrowserDocument = DrawSteelActor | DrawSteelItem;
+export type BrowserDocument = DrawSteelActor | DrawSteelItem | DrawSteelActiveEffect;
 
 export type CompendiumFilterCallback = (entry: object, filters: BrowserFilterConfiguration) => boolean;
 

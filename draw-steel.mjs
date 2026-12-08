@@ -86,6 +86,9 @@ Hooks.once("init", function () {
   CONFIG.Actor.compendiumIndexFields.push(...applications.apps.DrawSteelCompendiumBrowser.COMPENDIUM_INDEX_PATHS.Actor);
   CONFIG.Item.compendiumIndexFields.push(...applications.apps.DrawSteelCompendiumBrowser.COMPENDIUM_INDEX_PATHS.Item);
 
+  // Foundry doesn't include baseline for some reason
+  CONFIG.ActiveEffect.compendiumIndexFields = [...applications.apps.DrawSteelCompendiumBrowser.COMPENDIUM_INDEX_PATHS.ActiveEffect];
+
   // Custom collections
   CONFIG.Actor.collection = documents.collections.DrawSteelActors;
   CONFIG.Combat.collection = documents.collections.DrawSteelCombatEncounters;
@@ -384,7 +387,7 @@ Hooks.once("ready", async function () {
     }
   });
 
-  const packs = game.packs.filter(pack => ["Actor", "Item", "JournalEntry"].includes(pack.metadata.type));
+  const packs = game.packs.filter(pack => ["Actor", "Item", "JournalEntry", "ActiveEffect"].includes(pack.metadata.type));
   await Promise.all(packs.map(pack => pack.getIndex()));
 
   await ds.registry.initialize();
