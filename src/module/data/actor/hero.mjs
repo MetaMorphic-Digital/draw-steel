@@ -8,7 +8,8 @@ import FormulaField from "../fields/formula-field.mjs";
 /**
  * @import { DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
  * @import AdvancementChain from "../../utils/advancement-chain.mjs";
- * @import { CompanionSummon, SummonPortfolio } from "./_types"
+ * @import { CompanionSummon, SummonPortfolio } from "./_types";
+ * @import { ResourceTriggerPool } from "../pseudo-documents/advancements/_types";
  */
 
 const fields = foundry.data.fields;
@@ -291,7 +292,7 @@ export default class HeroModel extends CreatureModel {
   }
 
   /* -------------------------------------------------- */
-  
+
   /**
    * @inheritdoc
    * @param {object} changed            The differential data that was changed relative to the documents prior values.
@@ -412,6 +413,16 @@ export default class HeroModel extends CreatureModel {
     }
     return this.parent;
   }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Internal record of resource triggers and their values.
+   * This record is populated during `prepareEmbeddedDocuments`.
+   * @type {Record<string, ResourceTriggerPool>}
+   * @internal
+   */
+  _resourceTriggers = {};
 
   /* -------------------------------------------------- */
 
@@ -633,7 +644,7 @@ export default class HeroModel extends CreatureModel {
 
   /**
    * Prompting a spend of Hero Tokens if a PC can be prevented from dying.
-   * @param {number} damage - The damage taken that would kill the Hero. 
+   * @param {number} damage - The damage taken that would kill the Hero.
    * @returns DrawSteelChatMessage - Warning message.
    */
   async cheatDeath(damage) {

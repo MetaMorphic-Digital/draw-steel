@@ -52,8 +52,7 @@ export default class ActorChoiceAdvancement extends BaseAdvancement {
   /** @inheritdoc */
   get isChoice() {
     if (this.chooseN === null) return false;
-    if (this.chooseN < this.actorOptions.length) return true;
-    return false;
+    return this.chooseN < this.actorOptions.length;
   }
 
   /* -------------------------------------------------- */

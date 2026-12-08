@@ -91,8 +91,7 @@ export default class ItemGrantAdvancement extends BaseAdvancement {
   get isChoice() {
     if (this.additional.type) return true;
     if (this.chooseN === null) return false;
-    if (this.chooseN >= Object.values(this.pool).length) return false;
-    return true;
+    return this.chooseN < Object.values(this.pool).length;
   }
 
   /* -------------------------------------------------- */
