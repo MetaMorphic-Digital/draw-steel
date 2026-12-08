@@ -1,3 +1,8 @@
 <section>
-  <input type="search" name="search" placeholder="{{placeholder}}" value="{{value}}">
+  {{#if typeSelect}}
+  <select name="type">
+    {{selectOptions typeSelect.options selected=typeSelect.value}}
+  </select>
+  {{/if}}
+  <input type="search" name="search" placeholder="{{search.placeholder}}" value="{{search.value}}">
 </section>

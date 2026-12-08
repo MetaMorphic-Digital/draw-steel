@@ -2,7 +2,7 @@ import Filter from "../../utils/filter.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
- * @import { BrowserDocument, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, FilterDocumentName, } from "./_types";
+ * @import { BrowserDocument, BrowserFetchOptions, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, FilterDocumentName, } from "./_types";
  * @import DragDrop from "@client/applications/ux/drag-drop.mjs";
  * @import { FilterStatement } from "../../_types".
  */
@@ -108,17 +108,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    */
   static get FILTERS() {
     /**
-     * Is the 'item types' filter set to show one and exactly one item type?
-     * @param {BrowserFilterConfiguration} filters
-     * @param {string} type
-     * @returns {boolean}
-     */
-    const isExactType = (filters, type) => {
-      const types = DrawSteelCompendiumBrowser._toSetOptions(filters.itemTypes);
-      return (types.size === 1) && types.has(type);
-    };
-
-    /**
      * For most common filters (checkboxes), does the entry match by being in the set?
      * @param {BrowserFilterConfiguration} filters    Current filters.
      * @param {string} name                           The name of the filter.
@@ -178,30 +167,13 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     };
 
     return DrawSteelCompendiumBrowser.#FILTERS ??= {
-      itemTypes: {
-        type: "checkboxes",
-        callback: (filters) => checkboxFilterStatement(filters, "itemTypes", "type"),
-        modes: ["Item"],
-        options: Array.from(ds.utils.getDocumentTypes("Item"))
-          .map(value => ({ value, label: _loc(`TYPES.Item.${value}`) })),
-      },
       monsterLevel: {
         // TODO: Consider renaming, allowing for other actor types.
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterLevel"),
         type: "range",
         modes: ["Actor"],
-        callback: (filters) => {
-          return {
-            and: [
-              {
-                k: "type",
-                o: "eq",
-                v: "npc",
-              },
-              rangeFilterStatement(filters, "monsterLevel", "system.monster.level"),
-            ],
-          };
-        },
+        documentSubtypes: ["npc"],
+        callback: (filters) => rangeFilterStatement(filters, "monsterLevel", "system.monster.level"),
       },
       source: {
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.sources"),
@@ -264,22 +236,26 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
   /**
    * Fetch documents that match search parameters.
    * @param {FilterDocumentName} documentName                 The type of documents to fetch.
-   * @param {object} [options]
-   * @param {BrowserFilterConfiguration} [options.filters]    Search filters to apply.
-   * @param {boolean} [options.indexOnly=false]               Return the index rather than full documents.
+   * @param {BrowserFetchOptions} [options]
    * @returns {Promise<BrowserFetchResults>}                  A promise that resolves to the fetched entries.
    */
-  static async fetch(documentName, { filters, indexOnly = false } = {}) {
+  static async fetch(documentName, { filters, indexOnly = false, documentSubtype } = {}) {
     filters = DrawSteelCompendiumBrowser.#toInitialFilters(documentName, filters);
 
     const methods = Object.entries(DrawSteelCompendiumBrowser.FILTERS)
-      .filter(([, { visible, modes }]) =>
-        modes.includes(documentName) && ((typeof visible !== "function") || visible(filters)),
+      .filter(([, { visible, modes, documentSubtypes }]) =>
+        modes.includes(documentName) &&
+        (!documentSubtypes || documentSubtypes.includes(documentSubtype)) &&
+        ((typeof visible !== "function") || visible(filters)),
       )
       .map(([, filter]) => filter);
     if (!methods.length) return new Set();
 
-    const match = new Filter({ and: methods.map(f => f.callback(filters)) });
+    const filterStatements = methods.map(f => f.callback(filters));
+
+    if (documentSubtype) filterStatements.push({ k: "type", o: "eq", v: documentSubtype });
+
+    const match = new Filter({ and: filterStatements });
 
     const matches = Object.entries(DrawSteelCompendiumBrowser.ENTRIES[documentName]).reduce((acc, [pack, entries]) => {
       pack = game.packs.get(pack);
@@ -365,6 +341,14 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    * @type {number}
    */
   #resultsCount;
+
+  /* -------------------------------------------------- */
+
+  /**
+   * The current document subtype.
+   * @type {string}
+   */
+  #documentSubtype;
 
   /* -------------------------------------------------- */
 
@@ -477,8 +461,15 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    * @returns {Promise<void>}
    */
   async #prepareSearchPart(context, options) {
-    context.value = this.#searchInput;
-    context.placeholder = _loc("SIDEBAR.Search", { types: _loc(`DOCUMENT.${this.#documentName}s`) });
+    context.search = {
+      value: this.#searchInput,
+      placeholder: _loc("SIDEBAR.Search", { types: _loc(`DOCUMENT.${this.#documentName}s`) }),
+    };
+
+    if (["Actor", "Item"].includes(this.#documentName)) context.typeSelect = {
+      value: this.#documentSubtype,
+      options: Array.from(ds.utils.getDocumentTypes(this.#documentName)).map(value => ({ value, label: _loc(`TYPES.${this.#documentName}.${value}`) })),
+    };
   }
 
   /* -------------------------------------------------- */
@@ -492,6 +483,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
   async #prepareFiltersPart(context, options) {
     const filters = Object.entries(DrawSteelCompendiumBrowser.FILTERS)
       .filter(([, filter]) => filter.modes.includes(this.#documentName)
+        && (!filter.documentSubtypes || filter.documentSubtypes.includes(this.#documentSubtype))
         && ((typeof filter.visible !== "function") || filter.visible(this.#filter)))
       .map(([name, filter]) => {
         let range;
@@ -550,7 +542,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     context.documentName = this.#documentName;
 
     const rgx = new RegExp(RegExp.escape(this.#searchInput ?? ""), "i");
-    let results = await DrawSteelCompendiumBrowser.fetch(this.#documentName, { filters: this.#filter, indexOnly: true });
+    let results = await DrawSteelCompendiumBrowser.fetch(this.#documentName, { filters: this.#filter, indexOnly: true, documentSubtype: this.#documentSubtype });
     results = Array.from(results)
       .filter(result => {
         if (!this.#searchInput || !rgx) return true;
@@ -612,9 +604,9 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     }
 
     else if (partId === "search") {
-      const input = element.querySelector("[name=search]");
+      const searchInput = element.querySelector("[name=search]");
       const listener = foundry.utils.debounce(DrawSteelCompendiumBrowser.#onSearch, 200);
-      input.addEventListener("input", event => listener.call(this, event, input));
+      searchInput.addEventListener("input", event => listener.call(this, event, searchInput));
     }
 
     else if (partId === "results") {
@@ -700,6 +692,9 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       if (!checked) this.#selection.selected.delete(uuid);
       else this.#selection.selected.add(uuid);
       this.render({ parts: ["selected"] });
+    } else if (event.target.name === "type") {
+      this.#documentSubtype = event.target.value;
+      this.render({ parts: ["filters", "results"] });
     }
   }
 
@@ -745,6 +740,17 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     this.#selected = null;
     this.#selection?.selected.clear();
     this.#searchInput = "";
+    switch (documentName) {
+      case "Actor":
+        this.#documentSubtype = "npc";
+        break;
+      case "Item":
+        this.#documentSubtype = "ability";
+        break;
+      case "ActiveEffect":
+        this.#documentSubtype = null;
+        break;
+    }
     this.render({ clearCachedResults: true });
   }
 

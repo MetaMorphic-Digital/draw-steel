@@ -35,6 +35,22 @@ export type CompendiumFilterCallback = (filters: BrowserFilterConfiguration) => 
 
 export type CompendiumFilterVisibility = (filters: BrowserFilterConfiguration) => boolean;
 
+export type BrowserFetchOptions = {
+  /**
+   * Search filters to apply.
+   */
+  filters: BrowserFilterConfiguration;
+  /**
+   * Return the index rather than full documents.
+   * (default: `false`).
+   */
+  indexOnly?: boolean;
+  /**
+   * Restrict to this specific document subtype.
+   */
+  documentSubtype?: string;
+};
+
 export type BrowserFetchResults = Set<BrowserDocument | object>;
 
 export interface CompendiumFilter {
@@ -48,6 +64,8 @@ export interface CompendiumFilter {
   visible?: CompendiumFilterVisibility;
   /** Which modes have this filter available. */
   modes: FilterDocumentName[];
+  /** Which document subtypes have this filter available. If not specified then all are eligible. */
+  documentSubtypes: string[];
   /** The array of options to display in a checkbox-like fashion. */
   options?: Array<{ value: string; label: string }>;
   /** A 2-length array which determines the min/max of a 'range'. */
