@@ -6,7 +6,7 @@ NPC Actors can be embedded into enriched text via the @Embed&ZeroWidthSpace;[uui
 
 This embed displays similarly as the statblocks in the book and contains the same relevant information there:
 
-![NPC Embed Example](../assets/docs/NPC-embed-example.png)
+![NPC Embed Example](https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs/NPC-embed-example.webp)
 
 ### Setting up an NPC's Features/Abilities so that its `@Embed`s display as expected
 
@@ -170,4 +170,4 @@ If an enricher is not working as intended, in the text editor in which you are t
 1. click on the `Ⱦ` symbol to "clear formatting" from any selected text (or the whole text box if nothing is selected), this usually fixes the issue. If not, then
 2. click on the `</>` symbol to enter HTML mode and make sure, there is not unnecessary characters or code interfering with the enricher.
 
-![HTML clean-up mode explainer](../assets/docs/HTML-mode-explainer.png)
+![HTML clean-up mode explainer](https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs/NPC-embed-example.webp)

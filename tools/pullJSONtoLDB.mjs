@@ -49,14 +49,15 @@ async function transformEntry(entry) {
 
     const htmlContent = converter.makeHtml(
       // re-route wiki image links to in-game asset links
-      mdSource.replaceAll("../assets/docs", "systems/draw-steel/assets/docs")
+      mdSource.replaceAll("https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs", "systems/draw-steel/assets/docs")
       // re-route wiki page links to docs pages
         .replaceAll(wikiRegex, (match, pageName) => {
           const id = nameIdMap.get(pageName);
-          if (pageName) return `@UUID[.${id}]{${pageName}}`;
+          if (id) return `@UUID[.${id}]{${pageName}}`;
           else return match;
         }),
-    );
+    // Foundry-specific CSS fix
+    ).replaceAll("<code class=\"html language-html\"", "<code class=\"html language-html block\"");
     jep.text.markdown = mdSource;
     jep.text.content = htmlContent;
   }
