@@ -765,7 +765,15 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     if (this.#isLocked(name)) return;
 
     let v = target.valueAsNumber;
-    if (isNaN(v) || (v < 0)) v = 0;
+    switch (target.dataset.value) {
+      case "min":
+        if (isNaN(v) || (v < 0)) v = 0;
+        break;
+      case "max":
+        // null => positive infinity
+        if (v < 0) v = 0;
+        break;
+    }
     foundry.utils.setProperty(this.#filter, name, v);
 
     this.render({ parts: ["filters", "results"] });
