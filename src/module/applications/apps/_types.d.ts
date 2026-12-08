@@ -75,6 +75,8 @@ export interface CompendiumFilter {
 export interface CompendiumBrowserOptions extends ApplicationConfiguration {
   /** Initial document type to browse. */
   documentName?: FilterDocumentName;
+  /** Initial document subtype to browse. */
+  documentSubtype: string;
   /** Initial filters. */
   filters?: BrowserFilterConfiguration;
   /** Locked filters. */

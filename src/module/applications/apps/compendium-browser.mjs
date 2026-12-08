@@ -17,11 +17,12 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    * Application class responsible for filtering and searching through ActiveEffect, Actor, and Item compendiums.
    * @param {CompendiumBrowserOptions} [options]
    */
-  constructor({ documentName = "Item", filters = {}, locked = {}, selection = null, ...options } = {}) {
+  constructor({ documentName = "Item", documentSubtype = "ability", filters = {}, locked = {}, selection = null, ...options } = {}) {
     super(options);
     this.#filter = DrawSteelCompendiumBrowser.#toInitialFilters(documentName, filters);
     this.#locked = locked;
     this.#documentName = documentName;
+    this.#documentSubtype = documentSubtype;
     this.#selection = (selection > 0) ? { max: selection, selected: new Set() } : null;
   }
 
@@ -467,6 +468,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     };
 
     if (["Actor", "Item"].includes(this.#documentName)) context.typeSelect = {
+      locked: typeof this.#locked === "boolean" ? this.#locked : !!this.#locked.documentSubtype,
       value: this.#documentSubtype,
       options: Array.from(ds.utils.getDocumentTypes(this.#documentName)).map(value => ({ value, label: _loc(`TYPES.${this.#documentName}.${value}`) })),
     };

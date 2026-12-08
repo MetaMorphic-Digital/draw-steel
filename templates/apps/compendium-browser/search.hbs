@@ -1,6 +1,6 @@
 <section>
   {{#if typeSelect}}
-  <select name="type">
+  <select name="type" {{disabled typeSelect.locked}}>
     {{selectOptions typeSelect.options selected=typeSelect.value}}
   </select>
   {{/if}}

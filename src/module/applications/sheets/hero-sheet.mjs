@@ -296,13 +296,9 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
   static async #addOrigin(event, target) {
     const docs = await ds.applications.apps.DrawSteelCompendiumBrowser.pick({
       documentName: "Item",
-      filters: {
-        itemTypes: {
-          [target.dataset.type]: 1,
-        },
-      },
+      documentSubtype: target.dataset.type,
       locked: {
-        itemTypes: true,
+        documentSubtype: true,
       },
     });
     if (!docs) return;
