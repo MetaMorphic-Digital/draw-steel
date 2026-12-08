@@ -1,8 +1,10 @@
+import Filter from "../../utils/filter.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
  * @import { BrowserDocument, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, FilterDocumentName, } from "./_types";
  * @import DragDrop from "@client/applications/ux/drag-drop.mjs";
+ * @import { FilterStatement } from "../../_types".
  */
 
 const { Application, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -118,49 +120,67 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
 
     /**
      * For most common filters (checkboxes), does the entry match by being in the set?
-     * @param {object} entry                          The entry being evaluated.
      * @param {BrowserFilterConfiguration} filters    Current filters.
      * @param {string} name                           The name of the filter.
      * @param {string} path                           The path in the entry to check.
      * @param {boolean} [allowBlank=false]            Is the empty string a valid option?
-     * @returns {boolean}
+     * @returns {FilterStatement}
      */
-    const evaluateFilter = (entry, filters, name, path, allowBlank = false) => {
+    const checkboxFilterStatement = (filters, name, path, allowBlank = false) => {
       const value = Array.from(DrawSteelCompendiumBrowser._toSetOptions(filters[name]));
-      if (allowBlank && !foundry.utils.getProperty(entry, path)) {
-        return !value.length || !foundry.utils.objectValues(filters[name]).some(v => v === 1);
+
+      const isMatch = {
+        k: path,
+        o: "in",
+        v: value,
+      };
+
+      if (allowBlank && !foundry.utils.objectValues(filters[name]).some(v => v === 1)) {
+        return {
+          or: [
+            isMatch,
+            {
+              k: path,
+              o: "empty",
+            },
+          ],
+        };
       }
 
-      return foundry.applications.ux.SearchFilter.evaluateFilter(entry, {
-        value,
-        operator: foundry.applications.ux.SearchFilter.OPERATORS.CONTAINS,
-        field: path,
-      });
+      return isMatch;
     };
 
     /**
      * For range filters, does the entry match?
-     * @param {object} entry                          The entry being evaluated.
      * @param {BrowserFilterConfiguration} filters    Current filters.
      * @param {string} name                           The name of the filter.
      * @param {string} path                           The path in the entry to check.
-     * @returns {boolean}
+     * @returns {FilterStatement}
      */
-    const evaluateRangeFilter = (entry, filters, name, path) => {
-      const min = filters[name].min || 0;
-      let value = min;
-      let operator = foundry.applications.ux.SearchFilter.OPERATORS.GREATER_THAN_EQUAL;
+    const rangeFilterStatement = (filters, name, path) => {
+      const minCheck = {
+        k: path,
+        o: "gte",
+        v: filters[name].min || 0,
+      };
       if (Number.isInteger(filters[name].max)) {
-        value = [min, filters[name].max];
-        operator = foundry.applications.ux.SearchFilter.OPERATORS.BETWEEN;
-      }
-      return foundry.applications.ux.SearchFilter.evaluateFilter(entry, { operator, value, field: path });
+        return {
+          and: [
+            minCheck,
+            {
+              k: path,
+              o: "lte",
+              v: filters[name].max,
+            },
+          ],
+        };
+      } else return minCheck;
     };
 
     return DrawSteelCompendiumBrowser.#FILTERS ??= {
       itemTypes: {
         type: "checkboxes",
-        callback: (entry, filters) => evaluateFilter(entry, filters, "itemTypes", "type"),
+        callback: (filters) => checkboxFilterStatement(filters, "itemTypes", "type"),
         modes: ["Item"],
         options: Array.from(ds.utils.getDocumentTypes("Item"))
           .map(value => ({ value, label: _loc(`TYPES.Item.${value}`) })),
@@ -170,27 +190,23 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterLevel"),
         type: "range",
         modes: ["Actor"],
-        callback: (entry, filters) => {
-          if (entry.type !== "npc") return false;
-          return evaluateRangeFilter(entry, filters, "monsterLevel", "system.monster.level");
+        callback: (filters) => {
+          return {
+            and: [
+              {
+                k: "type",
+                o: "eq",
+                v: "npc",
+              },
+              rangeFilterStatement(filters, "monsterLevel", "system.monster.level"),
+            ],
+          };
         },
       },
       source: {
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.sources"),
         type: "checkboxes",
-        callback: (entry, filters) => {
-          const source = entry.system.source.book || "";
-          const value = Array.from(DrawSteelCompendiumBrowser._toSetOptions(filters.source));
-          if (!source) {
-            return !value.length || !foundry.utils.objectValues(filters.source).some(v => v === 1);
-          }
-
-          return foundry.applications.ux.SearchFilter.evaluateFilter({ source }, {
-            value,
-            operator: foundry.applications.ux.SearchFilter.OPERATORS.CONTAINS,
-            field: "source",
-          });
-        },
+        callback: (filters) => checkboxFilterStatement(filters, "source", "system.source.book", true),
         modes: ["Actor", "Item"],
         options: Object.entries(ds.CONFIG.sourceInfo.books)
           .map(([value, { label, title }]) => ({ value, label: title || label })),
@@ -200,9 +216,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.projectPoints"),
         type: "range",
         modes: ["ActiveEffect"],
-        callback: (entry, filters) => {
-          return evaluateRangeFilter(entry, filters, "projectPoints", "system.project.goal");
-        },
+        callback: (filters) => rangeFilterStatement(filters, "projectPoints", "system.project.goal"),
       },
     };
   }
@@ -262,17 +276,15 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       .filter(([, { visible, modes }]) =>
         modes.includes(documentName) && ((typeof visible !== "function") || visible(filters)),
       )
-      .map(([name]) => name);
+      .map(([, filter]) => filter);
     if (!methods.length) return new Set();
 
-    const match = (entry, pack) => {
-      return methods.every(name => DrawSteelCompendiumBrowser.FILTERS[name].callback(entry, filters));
-    };
+    const match = new Filter({ and: methods.map(f => f.callback(filters)) });
 
     const matches = Object.entries(DrawSteelCompendiumBrowser.ENTRIES[documentName]).reduce((acc, [pack, entries]) => {
       pack = game.packs.get(pack);
       if (!pack.visible) return acc;
-      return acc.concat(entries.filter(entry => match(entry, pack)));
+      return acc.concat(entries.filter(entry => match.evaluate(entry)));
     }, []);
 
     if (indexOnly) return new Set(matches);

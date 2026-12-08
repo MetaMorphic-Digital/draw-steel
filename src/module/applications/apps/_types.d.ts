@@ -1,5 +1,6 @@
 import { DrawSteelActiveEffect, DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
 import { ApplicationConfiguration } from "@client/applications/_types.mjs";
+import { FilterStatement } from "../../_types";
 import ObjectModel from "../../data/actor/object.mjs";
 
 interface PowerRollDialogModifiers {
@@ -30,7 +31,7 @@ export type FilterDocumentName = "Actor" | "Item" | "ActiveEffect";
 
 export type BrowserDocument = DrawSteelActor | DrawSteelItem | DrawSteelActiveEffect;
 
-export type CompendiumFilterCallback = (entry: object, filters: BrowserFilterConfiguration) => boolean;
+export type CompendiumFilterCallback = (filters: BrowserFilterConfiguration) => FilterStatement;
 
 export type CompendiumFilterVisibility = (filters: BrowserFilterConfiguration) => boolean;
 
