@@ -69,6 +69,8 @@ The pages for the wiki are maintained in `src/docs`. These files also double as 
 
 Not all wiki pages are included in the System Documentation journal. To add a mirrored page to the journal, create a new page inside foundry and set the `flags.draw-steel.wikiPath` property to the name of the file, then unpack the compendiums. Otherwise, files inside `src/docs` will be wiki-exclusive.
 
+The README.md file in `src/docs` is turned into the Home page of the wiki. File links should start with `https://github.com/MetaMorphic-Digital/draw-steel/blob/HEAD/`, while image links should use the format `[Alt Text](https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs/some-file.webp)` (note the different use of `blob` for links and `raw` for images).
+
 ## Issues
 
 Check that your Issue isn't a duplicate (also check the closed issues, as sometimes work which has not been released closes an issue). Issues which are assigned to a Milestone are considered "Prioritized." This assignment is not permanent and issues might be pushed out of milestones if the milestone is approaching a releaseable state without that work being done.

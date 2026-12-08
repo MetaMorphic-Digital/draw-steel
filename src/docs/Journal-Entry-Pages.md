@@ -112,12 +112,12 @@ The `aside.callout` element and class provides a callout box with special format
 
 ```html
 <div class="ability-bordered">
-  <h5>@UUID[Compendium.draw-steel.abilities.Item.ufMtQ8Vjk69ZaB6E]{Halt Miscreant!}</h5>
-  <p>@Embed[Compendium.draw-steel.abilities.Item.ufMtQ8Vjk69ZaB6E includeName=false]</p>
+  <h5>@\UUID[Compendium.draw-steel.abilities.Item.ufMtQ8Vjk69ZaB6E]{Halt Miscreant!}</h5>
+  <p>@\Embed[Compendium.draw-steel.abilities.Item.ufMtQ8Vjk69ZaB6E includeName=false]</p>
 </div>
 <div class="ability-bordered quick">
-  <h5>@UUID[Compendium.draw-steel.abilities.Item.zMsvZ08yT9oEdp8h]{Your Allies Cannot Save You!}</h5>
-  <p>@Embed[Compendium.draw-steel.abilities.Item.zMsvZ08yT9oEdp8h includeName=false]</p>
+  <h5>@\UUID[Compendium.draw-steel.abilities.Item.zMsvZ08yT9oEdp8h]{Your Allies Cannot Save You!}</h5>
+  <p>@\Embed[Compendium.draw-steel.abilities.Item.zMsvZ08yT9oEdp8h includeName=false]</p>
 </div>
 ```
 
@@ -141,8 +141,8 @@ The "class-spread" block and its descendant elements puts together a contained i
 
 ```html
 <aside class="malice">
-  <div>@Embed[Compendium.draw-steel.abilities.Item.wU69Y06G9lYFrvp6]</div>
-  <div>@Embed[Compendium.draw-steel.abilities.Item.eqUobBcm81mqZVgJ]</div>
+  <div>@\Embed[Compendium.draw-steel.abilities.Item.wU69Y06G9lYFrvp6]</div>
+  <div>@\Embed[Compendium.draw-steel.abilities.Item.eqUobBcm81mqZVgJ]</div>
 </aside>
 ```
 
