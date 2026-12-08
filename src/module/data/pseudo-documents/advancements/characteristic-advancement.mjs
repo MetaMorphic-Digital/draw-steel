@@ -39,13 +39,6 @@ export default class CharacteristicAdvancement extends BaseAdvancement {
 
   /* -------------------------------------------------- */
 
-  /** @inheritdoc */
-  get levels() {
-    return [this.requirements.level];
-  }
-
-  /* -------------------------------------------------- */
-
   /**
    * Characteristics only ever choose up to 1 option.
    */

@@ -6,12 +6,6 @@ declare module "./actor-choice-advancement.mjs" {
   }
 }
 
-// declare module "./companion-choice-advancement.mjs" {
-//   export default interface SummonChoiceAdvancement {
-
-//   }
-// }
-
 interface SummonChoicePool {
   uuid: string;
   count: number;
@@ -97,6 +91,28 @@ declare module "./item-grant-advancement.mjs" {
       perkType: Set<string>;
       cost: number | null;
     }
+  }
+}
+
+export interface ResourceTriggerPool {
+  label: string;
+  text: string;
+  gain: number;
+  reset: "round" | "encounter";
+}
+
+export interface ResourceTriggerOption extends ResourceTriggerPool {
+  /** A combination of the advancement ID, array index, and possibly `-boost`. */
+  value: string;
+  boostLabel?: string;
+  group?: string;
+}
+
+declare module "./resource-trigger-advancement.mjs" {
+  export default interface ResourceTriggerAdvancement {
+    chooseN: number;
+    triggers: Omit<ResourceTriggerPool, "value">[];
+    improvements: Set<string>;
   }
 }
 

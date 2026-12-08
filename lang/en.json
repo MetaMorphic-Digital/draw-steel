@@ -160,6 +160,43 @@
           }
         }
       },
+      "RESOURCE_TRIGGER": {
+        "FIELDS": {
+          "chooseN": {
+            "label": "Choice",
+            "hint": "How many of the events can be picked when this advancement is configured. If left blank or if the number is greater than the number of events available, all the events are granted.",
+            "placeholder": "Choose All"
+          },
+          "triggers": {
+            "element": {
+              "label": {
+                "label": "Event Label"
+              },
+              "text": {
+                "label": "Trigger"
+              },
+              "gain": {
+                "label": "Resource Gain"
+              },
+              "reset": {
+                "label": "Reset"
+              }
+            }
+          },
+          "improvements": {
+            "label": "Improvements",
+            "hint": "Add resource trigger advancements, including this one, to allow improving the resources from their chosen events by 1. If there are choices in this advancement, these improvements count against picking new trigger events."
+          }
+        },
+        "RESETS": {
+          "round": "Once per Round",
+          "encounter": "Once per Encounter",
+          "blank": "Unlimited"
+        },
+        "TriggerLegend": "Events",
+        "Improvement": "Improve Event",
+        "BoostLabel": "Boost {label}"
+      },
       "SUMMON": {
         "FIELDS": {
           "effects": {
@@ -2752,6 +2789,7 @@
       "companion": "Companion",
       "effectGrant": "Effect Grant",
       "itemGrant": "Item Grant",
+      "resourceTrigger": "Resource Trigger",
       "skill": "Skill",
       "summon": "Summon Choice",
       "language": "Language"
