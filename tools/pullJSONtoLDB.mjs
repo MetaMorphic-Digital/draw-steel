@@ -49,7 +49,7 @@ async function transformEntry(entry) {
 
     const htmlContent = converter.makeHtml(
       // re-route wiki image links to in-game asset links
-      mdSource.replaceAll("https://github.com/MetaMorphic-Digital/draw-steel/blob/develop/assets/docs", "systems/draw-steel/assets/docs")
+      mdSource.replaceAll("/assets/docs", "systems/draw-steel/assets/docs")
       // re-route wiki page links to docs pages
         .replaceAll(wikiRegex, (match, pageName) => {
           const id = nameIdMap.get(pageName);
