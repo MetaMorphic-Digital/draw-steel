@@ -58,7 +58,7 @@ export default class Filter {
 
   /**
    * Evaluate a single filter statement.
-   * @param {object} data        The data object to evaluate the filter against.
+   * @param {object} data                 The data object to evaluate the filter against.
    * @param {FilterStatement} statement   The filter statement to evaluate.
    * @returns {boolean}
    */
@@ -126,7 +126,7 @@ export default class Filter {
   /**
    * A function that evaluates a comparison operator.
    * @callback ComparisonFunction
-   * @param {string | number | Set | Array | object } dataValue   The value at the statement's key in the data.
+   * @param {string | number | Set | Array | Record<string, unknown>} dataValue   The value at the statement's key in the data.
    * @param {string | number} filterValue                         The statement's value, if the operator uses one.
    * @returns {boolean}
    */
