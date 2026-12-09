@@ -8,8 +8,6 @@ import { systemID } from "../../constants.mjs";
 
 /**
  * @import RegionDocument from "@client/documents/region.mjs";
- * @import { DrawSteelEffectChangeData } from ""./_types"";
- * @import { FilterStatement } from "../../_types";
  */
 
 /**
@@ -43,7 +41,7 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
 
     schema.changes.element.extendFields({
       _id: new fields.DocumentIdField({ initial: () => foundry.utils.randomID() }),
-      filterStatement: new fields.JSONField(),
+      filter: new fields.JSONField(),
     });
 
     schema.end = new fields.SchemaField({

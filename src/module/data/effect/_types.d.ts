@@ -88,5 +88,5 @@ export interface ActiveEffectDuration extends EffectDurationData {
 
 export interface DrawSteelEffectChangeData extends EffectChangeData {
   _id: string;
-  filterStatement: object;
+  filter: Record<string, unknown>;
 }
