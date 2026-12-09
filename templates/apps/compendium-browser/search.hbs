@@ -1,8 +1,3 @@
 <section>
-  {{#if typeSelect}}
-  <select name="type" {{disabled typeSelect.locked}}>
-    {{selectOptions typeSelect.options selected=typeSelect.value}}
-  </select>
-  {{/if}}
   <input type="search" name="search" placeholder="{{search.placeholder}}" value="{{search.value}}">
 </section>

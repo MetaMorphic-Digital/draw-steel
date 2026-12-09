@@ -48,6 +48,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         buttons: [0, 2],
       },
       changeDocumentType: DrawSteelCompendiumBrowser.#changeDocumentType,
+      changeDocumentSubtype: DrawSteelCompendiumBrowser.#changeDocumentSubtype,
       confirmSelection: DrawSteelCompendiumBrowser.#confirmSelection,
       openDocument: DrawSteelCompendiumBrowser.#openDocument,
       removeSelected: DrawSteelCompendiumBrowser.#removeSelected,
@@ -63,6 +64,9 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     },
     tabs: {
       template: systemPath("templates/apps/compendium-browser/tabs.hbs"),
+    },
+    subtypes: {
+      template: systemPath("templates/apps/compendium-browser/subtypes.hbs"),
     },
     search: {
       template: systemPath("templates/apps/compendium-browser/search.hbs"),
@@ -401,6 +405,9 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       case "tabs":
         await this.#prepareTabsPart(context, options);
         break;
+      case "subtypes":
+        await this.#prepareSubtypesPart(context, options);
+        break;
       case "search":
         await this.#prepareSearchPart(context, options);
         break;
@@ -450,6 +457,26 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         active: this.#documentName === "ActiveEffect",
       },
     ];
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Prepare context for a part.
+   * @param {object} context    Rendering context. **will be mutated.**.
+   * @param {object} options    Rendering options.
+   * @returns {Promise<void>}
+   */
+  async #prepareSubtypesPart(context, options) {
+    const disabled = typeof this.#locked === "boolean" ? this.#locked : !!this.#locked.documentSubtype;
+    if (this.#documentName === "ActiveEffect") context.buttons = [];
+    else context.buttons = ds.utils.getDocumentTypes(this.#documentName).map(type => ({
+      disabled,
+      label: _loc(CONFIG[this.#documentName].typeLabels[type]),
+      icon: getDocumentClass(this.#documentName).getDefaultArtwork({ type }).img,
+      documentSubtype: type,
+      active: this.#documentSubtype === type,
+    }));
   }
 
   /* -------------------------------------------------- */
@@ -756,6 +783,20 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     this.#selection?.selected.clear();
     this.#searchInput = "";
     this.render({ clearCachedResults: true });
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * @this DrawSteelCompendiumBrowser
+   * @param {PointerEvent} event    The initiating click event.
+   * @param {HTMLElement} target    The capturing element that defined the [data-action].
+   */
+  static #changeDocumentSubtype(event, target) {
+    const documentSubtype = target.dataset.documentSubtype;
+    if (documentSubtype === this.#documentSubtype) return;
+    this.#documentSubtype = documentSubtype;
+    this.render({ parts: ["subtypes", "filters", "results"] });
   }
 
   /* -------------------------------------------------- */

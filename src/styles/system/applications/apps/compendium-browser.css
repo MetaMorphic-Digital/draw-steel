@@ -21,20 +21,30 @@
     grid:
       "filters results" 1fr
       "filters selected" 0fr
-      / 300px 1fr;
+      / 350px 1fr;
   }
 
   [data-application-part="sidebar"] {
+    --subtypes-size: 40px;
     grid-area: filters;
     display: grid;
+    grid:
+      "tabs tabs" 50px
+      "subtypes search" 40px
+      "subtypes filters" 1fr
+      / var(--subtypes-size) 1fr;
     align-content: baseline;
     gap: 0;
     border-right: 1px solid var(--ds-color-burlywood);
     margin-right: .5rem;
     padding-right: .5rem;
+    &:has(.hidden[data-application-part="subtypes"]) {
+      --subtypes-size: 0;
+    }
   }
 
   [data-application-part="tabs"] {
+    grid-area: tabs;
     display: flex;
     gap: .5rem;
     padding-bottom: .5rem;
@@ -56,7 +66,24 @@
     }
   }
 
+  [data-application-part="subtypes"] {
+    grid-area: subtypes;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    [data-action="changeDocumentSubtype"] {
+      border-left: 2px solid transparent;
+      height: 2rem;
+
+      &.active {
+        border-color: var(--ds-color-burlywood);
+      }
+    }
+  }
+
   [data-application-part="search"] {
+    grid-area: search;
     margin: .5rem;
     [name="type"] {
       margin-bottom: 3px;
@@ -64,6 +91,7 @@
   }
 
   [data-application-part="filters"] {
+    grid-area: filters;
     overflow: hidden auto;
     scrollbar-gutter: stable;
 
