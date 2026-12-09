@@ -2,7 +2,7 @@ import Filter from "../../utils/filter.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
- * @import { BrowserDocument, BrowserFetchOptions, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, FilterDocumentName, } from "./_types";
+ * @import { BrowserDocument, BrowserFetchOptions, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, CompendiumFilterOptions, FilterDocumentName, } from "./_types";
  * @import DragDrop from "@client/applications/ux/drag-drop.mjs";
  * @import { FilterStatement } from "../../_types".
  */
@@ -19,7 +19,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    */
   constructor({ documentName = "Item", documentSubtype = "ability", filters = {}, locked = {}, selection = null, ...options } = {}) {
     super(options);
-    this.#filter = DrawSteelCompendiumBrowser.#toInitialFilters(documentName, filters);
+    this.#filter = DrawSteelCompendiumBrowser.#toInitialFilters({ documentName, documentSubtype }, filters);
     this.#locked = locked;
     this.#documentName = documentName;
     this.#documentSubtype = documentSubtype;
@@ -172,15 +172,14 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         // TODO: Consider renaming, allowing for other actor types.
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterLevel"),
         type: "range",
-        modes: ["Actor"],
-        documentSubtypes: ["npc"],
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "npc"),
         callback: (filters) => rangeFilterStatement(filters, "monsterLevel", "system.monster.level"),
       },
       source: {
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.sources"),
         type: "checkboxes",
+        visible: (filters, options) => ["Actor", "Item"].includes(options.documentName),
         callback: (filters) => checkboxFilterStatement(filters, "source", "system.source.book", true),
-        modes: ["Actor", "Item"],
         options: Object.entries(ds.CONFIG.sourceInfo.books)
           .map(([value, { label, title }]) => ({ value, label: title || label })),
       },
@@ -188,7 +187,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         // TODO: Consider renaming, allowing for other actor types.
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.projectPoints"),
         type: "range",
-        modes: ["ActiveEffect"],
+        visible: (filters, options) => options.documentName === "ActiveEffect",
         callback: (filters) => rangeFilterStatement(filters, "projectPoints", "system.project.goal"),
       },
     };
@@ -241,14 +240,15 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    * @returns {Promise<BrowserFetchResults>}                  A promise that resolves to the fetched entries.
    */
   static async fetch(documentName, { filters, indexOnly = false, documentSubtype } = {}) {
-    filters = DrawSteelCompendiumBrowser.#toInitialFilters(documentName, filters);
+    const visibleOptions = {
+      documentName,
+      documentSubtype,
+    };
+
+    filters = DrawSteelCompendiumBrowser.#toInitialFilters(visibleOptions, filters);
 
     const methods = Object.entries(DrawSteelCompendiumBrowser.FILTERS)
-      .filter(([, { visible, modes, documentSubtypes }]) =>
-        modes.includes(documentName) &&
-        (!documentSubtypes || documentSubtypes.includes(documentSubtype)) &&
-        ((typeof visible !== "function") || visible(filters)),
-      )
+      .filter(([, { visible }]) => ((typeof visible !== "function") || visible(filters, visibleOptions)))
       .map(([, filter]) => filter);
     if (!methods.length) return new Set();
 
@@ -441,7 +441,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         icon: getDocumentClass("Item").getDefaultArtwork({}).img,
         documentName: "Item",
         active: this.#documentName === "Item",
-
       },
       {
         disabled,
@@ -483,10 +482,12 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
    * @returns {Promise<void>}
    */
   async #prepareFiltersPart(context, options) {
+    const visibleOptions = {
+      documentName: this.#documentName,
+      documentSubtype: this.#documentSubtype,
+    };
     const filters = Object.entries(DrawSteelCompendiumBrowser.FILTERS)
-      .filter(([, filter]) => filter.modes.includes(this.#documentName)
-        && (!filter.documentSubtypes || filter.documentSubtypes.includes(this.#documentSubtype))
-        && ((typeof filter.visible !== "function") || filter.visible(this.#filter)))
+      .filter(([, filter]) => ((typeof filter.visible !== "function") || filter.visible(this.#filter, visibleOptions)))
       .map(([name, filter]) => {
         let range;
         let options;
@@ -544,13 +545,14 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     context.documentName = this.#documentName;
 
     const rgx = new RegExp(RegExp.escape(this.#searchInput ?? ""), "i");
+    const collator = new Intl.Collator(game.i18n.lang);
     let results = await DrawSteelCompendiumBrowser.fetch(this.#documentName, { filters: this.#filter, indexOnly: true, documentSubtype: this.#documentSubtype });
     results = Array.from(results)
       .filter(result => {
         if (!this.#searchInput || !rgx) return true;
         return rgx.test(foundry.applications.ux.SearchFilter.cleanQuery(result.name));
       })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => collator.compare(a.name, b.name));
 
     this.#results = context.results = Iterator.from(results);
 
@@ -737,11 +739,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     const documentName = target.dataset.documentName;
     if (documentName === this.#documentName) return;
     this.#documentName = documentName;
-    this.#filter = DrawSteelCompendiumBrowser.#baseFilterConfiguration(this.#documentName);
-    this.#locked = {};
-    this.#selected = null;
-    this.#selection?.selected.clear();
-    this.#searchInput = "";
     switch (documentName) {
       case "Actor":
         this.#documentSubtype = "npc";
@@ -753,6 +750,11 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         this.#documentSubtype = null;
         break;
     }
+    this.#filter = DrawSteelCompendiumBrowser.#baseFilterConfiguration({ documentName: this.#documentName, documentSubtype: this.#documentSubtype });
+    this.#locked = {};
+    this.#selected = null;
+    this.#selection?.selected.clear();
+    this.#searchInput = "";
     this.render({ clearCachedResults: true });
   }
 
@@ -905,12 +907,12 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
 
   /**
    * Construct base filter configuration.
-   * @param {FilterDocumentName} documentName
+   * @param {CompendiumFilterOptions} options
    * @returns {BrowserFilterConfiguration}
    */
-  static #baseFilterConfiguration(documentName) {
+  static #baseFilterConfiguration(options) {
     return Object.entries(DrawSteelCompendiumBrowser.FILTERS).reduce((acc, [name, filter]) => {
-      if (!filter.modes.includes(documentName)) return acc;
+      if (!filter.visible({}, options)) return acc;
       let obj;
       switch (filter.type) {
         case "checkboxes":
@@ -930,12 +932,12 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
 
   /**
    * Utility method for creating initial filter configurations.
-   * @param {FilterDocumentName} documentName
+   * @param {CompendiumFilterOptions} options
    * @param {BrowserFilterConfiguration} [filters]
    * @returns {BrowserFilterConfiguration}
    */
-  static #toInitialFilters(documentName, filters = {}) {
-    const base = DrawSteelCompendiumBrowser.#baseFilterConfiguration(documentName);
+  static #toInitialFilters(options, filters = {}) {
+    const base = DrawSteelCompendiumBrowser.#baseFilterConfiguration(options);
     return foundry.utils.mergeObject(base, filters, { insertKeys: false, insertValues: false });
   }
 }

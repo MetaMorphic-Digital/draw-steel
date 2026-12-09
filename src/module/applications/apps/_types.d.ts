@@ -31,9 +31,14 @@ export type FilterDocumentName = "Actor" | "Item" | "ActiveEffect";
 
 export type BrowserDocument = DrawSteelActor | DrawSteelItem | DrawSteelActiveEffect;
 
+export type CompendiumFilterOptions = {
+  documentName: FilterDocumentName;
+  documentSubtype: string | null;
+};
+
 export type CompendiumFilterCallback = (filters: BrowserFilterConfiguration) => FilterStatement;
 
-export type CompendiumFilterVisibility = (filters: BrowserFilterConfiguration) => boolean;
+export type CompendiumFilterVisibility = (filters: BrowserFilterConfiguration, options: CompendiumFilterOptions) => boolean;
 
 export type BrowserFetchOptions = {
   /**
