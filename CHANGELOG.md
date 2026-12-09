@@ -50,6 +50,33 @@ Increased foundry minimum to 14.371.
   - Corrected the EV and forced movement direction for the Angulotl Slink.
 - Added migration for Beastheart Companion Skills. (#2283)
 
+## 1.2.4
+
+### Fixed
+
+- Various system documentation improvements.
+- Updated Player-Facing Compendium Content:
+  - Fixed AEs on Talent's Suspensor Field. (#2307)
+  - Fixed AE on Conduit's Inner Light. (#2308)
+  - Fixed AE on Censor's Improved Sanctified Weapon. (#2309)
+  - Fixed AEs on Sewer Folk, Corrupted Mentor, and Lightning Soul complications. (#2311)
+  - Fixed AEs on Death Phase, Greased Pig. (#2312)
+  - Fixed AEs on Sanctuary Horn, Horned Champion, Scorpion Tail. (#2313)
+  - Fixed AEs on Dragon's Portent, Barrow Gate. (#2314)
+- Updated Director-Facing Compendium Content
+  - Fixed AEs on Xorranox, Brambleguard, Kobold Venator, Minotaur, Orc Bloodspark, Werewolf. (#2311)
+
+## 1.2.3
+
+### Fixed
+
+- Updated Player-Facing Compendium Content:
+  - Fixed effect key for Synaptic Break. (#2281)
+  - Added effects to level 7 and 10 talents that increase per-turn heroic resource gain. (#2296)
+- Updated Director-Facing Compendium Content:
+  - Corrected the EV and forced movement direction for the Angulotl Slink.
+- Added migration for Beastheart Companion Skills. (#2283)
+
 ## 1.2.2
 
 ### Changed
