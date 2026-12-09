@@ -1,4 +1,5 @@
 import ActiveEffectChangeInput from "../applications/apps/active-effect-change-input.mjs";
+import Filter from "../utils/filter.mjs";
 import TargetedConditionPrompt from "../applications/apps/targeted-condition-prompt.mjs";
 
 /**
@@ -112,35 +113,11 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
-  async _preCreate(data, options, user) {
-    const allowed = await super._preCreate(data, options, user);
-    if (allowed === false) return false;
-
-    // Check if actor has immunity to any statuses being applied by this effect
-    const immuneList = this.statuses.filter(statusId => this.parent?.system.statuses?.immunities.has(statusId));
-
-    if (immuneList.size) {
-      // Warn the user with a list of condition names
-      const formatter = game.i18n.getListFormatter({ type: "unit" });
-      const formattedConditions = formatter.format(immuneList.map(id => _loc(ds.CONFIG.conditions[id]?.name ?? id)));
-
-      ui.notifications.warn("DRAW_STEEL.ActiveEffect.ImmunityWarning", { localize: true, format: { conditions: formattedConditions } });
-    }
-  }
-
-  /* -------------------------------------------------- */
-
-  /** @inheritdoc */
-  _onUpdate(changed, options, userId) {
-    super._onUpdate(changed, options, userId);
-
-    // Close change sheets for deleted changes.
-    if (changed.system?.changes) {
-      const validChangeIds = new Set(this.system.changes.map(c => c._id));
-      for (const [index, app] of foundry.applications.instances) {
-        if ((app instanceof ActiveEffectChangeInput) && !validChangeIds.has(app.changeId)) app.close();
-      }
-    }
+  shouldApplyChange(change, options) {
+    // super is a simple phase check
+    if (!super.shouldApplyChange(change, options)) return false;
+    if (foundry.utils.isEmpty(change.filter)) return true;
+    return new Filter(change.filter).evaluate(options.replacementData);
   }
 
   /* -------------------------------------------------- */
@@ -163,10 +140,44 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+
+    // Check if actor has immunity to any statuses being applied by this effect
+    const immuneList = this.statuses.filter(statusId => this.parent?.system.statuses?.immunities.has(statusId));
+
+    if (immuneList.size) {
+      // Warn the user with a list of condition names
+      const formatter = game.i18n.getListFormatter({ type: "unit" });
+      const formattedConditions = formatter.format(immuneList.map(id => _loc(ds.CONFIG.conditions[id]?.name ?? id)));
+
+      ui.notifications.warn("DRAW_STEEL.ActiveEffect.ImmunityWarning", { localize: true, format: { conditions: formattedConditions } });
+    }
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     if ((game.userId === userId) && this.modifiesActor && this.statuses.has("prone")) {
       for (const token of this.target.getDependentTokens()) token.refreshMovementAction();
+    }
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+
+    // Close change sheets for deleted changes.
+    if (changed.system?.changes) {
+      const validChangeIds = new Set(this.system.changes.map(c => c._id));
+      for (const [index, app] of foundry.applications.instances) {
+        if ((app instanceof ActiveEffectChangeInput) && !validChangeIds.has(app.changeId)) app.close();
+      }
     }
   }
 

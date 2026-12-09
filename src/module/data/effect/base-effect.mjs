@@ -41,6 +41,7 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
 
     schema.changes.element.extendFields({
       _id: new fields.DocumentIdField({ initial: () => foundry.utils.randomID() }),
+      filter: new fields.JSONField(),
     });
 
     schema.end = new fields.SchemaField({
