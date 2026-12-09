@@ -79,6 +79,8 @@ async function transformEntry(entry) {
 
   if (entry._key !== "!journal!2OWtCOMKRpGuBxrI") return;
 
+  entry.pages.sort((a, b) => a.sort - b.sort);
+
   for (const jep of entry.pages) {
     const docsPath = path.join("src", "docs", jep.flags["draw-steel"].wikiPath);
 
