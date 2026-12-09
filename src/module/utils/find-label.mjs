@@ -1,25 +1,33 @@
-import { DamagePowerRollEffect, ForcedMovementPowerRollEffect } from "../data/pseudo-documents/power-roll-effects/_module.mjs";
+import {
+  DamagePowerRollEffect, ForcedMovementPowerRollEffect,
+} from "../data/pseudo-documents/power-roll-effects/_module.mjs";
 import AbilityModel from "../data/item/ability.mjs";
 
 /**
  * Turn data path into human-readable label.
- * @param {string} key A data path.
- * @returns {string} The translated label for the key.
+ * @param {string} key    A data path.
+ * @returns {string}      The translated label for the key or the key itself if none could be determined.
  */
 export default function findLabel(key) {
   const directKey = foundry.utils.getProperty(game.i18n.translations, `DRAW_STEEL.CHANGES.LABELS.${key}`);
   if (directKey) return directKey;
+
   else if (key.startsWith("damage.")) {
     const field = DamagePowerRollEffect.schema.getField(key);
     if (field) return field.label;
   }
+
   else if (key.startsWith("forced.")) {
     const field = ForcedMovementPowerRollEffect.schema.getField(key);
     if (field?.label) return field.label;
-  } else if (key.startsWith("token.")) {
+  }
+
+  else if (key.startsWith("token.")) {
     const field = getDocumentClass("Token").schema.getField(key.slice("token.".length));
     if (field?.label) return field.label;
-  } else if (key.startsWith("system.")) {
+  }
+
+  else if (key.startsWith("system.")) {
     const path = key.slice("system.".length);
     if (path.startsWith("skills.modifiers.")) {
       const [,,skillKey, property] = path.split(".");
@@ -35,9 +43,12 @@ export default function findLabel(key) {
       const field = m.schema.getField(path);
       if (field?.label) return field.label;
     }
-  } else if (key && !key.startsWith("flags")) {
+  }
+
+  else if (key && !key.startsWith("flags")) {
     const field = CONFIG.Actor.documentClass.schema.getField(key) ?? AbilityModel.schema.getField(key);
     if (field?.label) return field.label;
   }
-  return null;
+
+  return key;
 }

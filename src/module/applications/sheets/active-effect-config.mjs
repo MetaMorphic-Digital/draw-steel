@@ -82,7 +82,7 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
     const change = this.document.system.changes.find(c => context.change._id === c._id);
     if (("value" in change) && (typeof change.value !== "string")) change.value = JSON.stringify(change.value);
 
-    if (change.key) context.keyLabel = findLabel(change.key) ?? change.key;
+    if (change.key) context.keyLabel = findLabel(change.key);
 
     const changeType = foundry.documents.ActiveEffect.CHANGE_TYPES[change.type];
     Object.assign(context, {
