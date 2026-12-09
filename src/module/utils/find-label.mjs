@@ -7,7 +7,7 @@ import AbilityModel from "../data/item/ability.mjs";
  * @returns {string} The translated label for the key.
  */
 export default function findLabel(key) {
-  const directKey = foundry.utils.getProperty(game.i18n.translations, `DRAW_STEEL.ActiveEffect.changes.KEYS.${key}`);
+  const directKey = foundry.utils.getProperty(game.i18n.translations, `DRAW_STEEL.CHANGES.LABELS.${key}`);
   if (directKey) return directKey;
   else if (key.startsWith("damage.")) {
     const field = DamagePowerRollEffect.schema.getField(key);
