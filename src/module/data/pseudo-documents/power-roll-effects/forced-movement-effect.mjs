@@ -11,6 +11,11 @@ const { NumberField, SchemaField, SetField, StringField } = foundry.data.fields;
  */
 export default class ForcedMovementPowerRollEffect extends BasePowerRollEffect {
   /** @inheritdoc */
+  static LOCALIZATION_PREFIXES = super.LOCALIZATION_PREFIXES.concat("DRAW_STEEL.POWER_ROLL_EFFECT.FORCED");
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
   static defineSchema() {
     const forced = this.duplicateTierSchema(() => ({
       display: new StringField({

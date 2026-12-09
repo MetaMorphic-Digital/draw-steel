@@ -6,6 +6,19 @@
     "SpecialEffect": "Special Effect"
   },
   "DRAW_STEEL": {
+    "CHANGES": {
+      "LABELS": {
+        "potency": "Potency",
+        "system": {
+          "stamina": {
+            "max": "Max Stamina"
+          },
+          "recoveries": {
+            "max": "Max Recoveries"
+          }
+        }
+      }
+    },
     "COMPENDIUM": {
       "classes": "Classes",
       "abilities": "Abilities",
@@ -386,6 +399,18 @@
         "CustomEffects": "Custom Effects"
       },
       "DAMAGE": {
+        "FIELDS": {
+          "damage": {
+            "bonuses": {
+              "value": {
+                "label": "Bonus Damage"
+              },
+              "treasure": {
+                "label": "Treasure Bonus Damage"
+              }
+            }
+          }
+        },
         "formatted": "{value} {damageTypes} damage",
         "formattedTypeless": "{value} damage",
         "formattedPotency": "{potency} {damage}",
@@ -396,6 +421,21 @@
         }
       },
       "FORCED": {
+        "FIELDS": {
+          "forced": {
+            "bonuses": {
+              "push": {
+                "label": "Push Distance Bonus"
+              },
+              "pull": {
+                "label": "Pull Distance Bonus"
+              },
+              "slide": {
+                "label": "Slide Distance Bonus"
+              }
+            }
+          }
+        },
         "Properties": {
           "IgnoresStability": "Ignores Stability",
           "Vertical": "Vertical"
@@ -664,6 +704,15 @@
         "presence": {
           "abbreviation": "P",
           "full": "Presence"
+        },
+        "keys": {
+          "edges": "Edges for {chr} Tests",
+          "banes": "Banes for {chr} Tests",
+          "resist": "{chr} Potency Resist",
+          "dice": {
+            "number": "{chr} Test Roll Dice Count",
+            "mode": "{chr} Test Roll Dice Mode"
+          }
         }
       },
       "base": {
@@ -698,6 +747,17 @@
             },
             "temporary": {
               "label": "Temporary"
+            },
+            "bonuses": {
+              "echelon": {
+                "label": "Per-Echelon Stamina Bonus"
+              },
+              "level": {
+                "label": "Per-Level Stamina Bonus"
+              },
+              "treasure": {
+                "label": "Treasure Stamina Bonus"
+              }
             }
           },
           "recoveries": {
@@ -707,6 +767,12 @@
             },
             "max": {
               "label": "Max"
+            },
+            "bonus": {
+              "label": "Bonus Recovery Value"
+            },
+            "divisor": {
+              "label": "Recovery Divisor"
             }
           },
           "combat": {
@@ -715,6 +781,9 @@
               "label": "Size",
               "value": {
                 "label": "Size Number"
+              },
+              "letter": {
+                "label": "Size Letter"
               },
               "text": {
                 "label": "Size Override"
@@ -745,6 +814,30 @@
                 "label": "Save Threshold",
                 "hint": "The total necessary to end a (Save Ends) effect."
               }
+            },
+            "targetModifiers": {
+              "edges": {
+                "label": "Edges against target"
+              },
+              "banes": {
+                "label": "Banes against target"
+              },
+              "forcedMovement": {
+                "push": {
+                  "label": "Push distance against target"
+                },
+                "pull": {
+                  "label": "Pull distance against target"
+                },
+                "slide": {
+                  "label": "Slide distance against target"
+                }
+              }
+            },
+            "fall": {
+              "agility": {
+                "label": "Agility Reduction from Falling"
+              }
             }
           },
           "ev": {
@@ -763,6 +856,9 @@
             },
             "disengage": {
               "label": "Disengage"
+            },
+            "multiplier": {
+              "label": "Speed Multiplier"
             }
           },
           "damage": {
@@ -785,9 +881,33 @@
               "format": "{type} Weakness"
             }
           },
+          "restrictions": {
+            "type": {
+              "label": "Restrict ability usage by action type"
+            },
+            "dsid": {
+              "label": "Restrict ability usage by DSID"
+            }
+          },
           "skills": {
             "value": {
               "label": "Skills"
+            }
+          },
+          "statuses": {
+            "immunities": {
+              "label": "Status Immunities"
+            },
+            "canFlank": {
+              "label": "Can Flank"
+            },
+            "flankable": {
+              "label": "Can Be Flanked"
+            },
+            "slowed": {
+              "speed": {
+                "label": "Speed while slowed"
+              }
             }
           }
         },
@@ -832,6 +952,10 @@
             "Input": "Base",
             "Advancement": "Advancement"
           }
+        },
+        "skillModifiers": {
+          "edges": "Edges for tests with {skill}",
+          "banes": "Banes for tests with {skill}"
         }
       },
       "companion": {
@@ -874,6 +998,20 @@
         "FIELDS": {
           "characteristics": {
             "label": "Characteristics"
+          },
+          "potency": {
+            "bonuses": {
+              "label": "Bonus to all potencies"
+            },
+            "weak": {
+              "label": "Weak Potency"
+            },
+            "average": {
+              "label": "Average Potency"
+            },
+            "strong": {
+              "label": "Strong Potency"
+            }
           }
         }
       },
@@ -883,6 +1021,9 @@
             "primary": {
               "value": {
                 "label": "Heroic Resource"
+              },
+              "turnGain": {
+                "label": "Start of turn heroic resource gain"
               }
             },
             "epic": {
@@ -1397,6 +1538,23 @@
               },
               "characteristics": {
                 "label": "Characteristics"
+              },
+              "edges": {
+                "label": "Power Roll Edges"
+              },
+              "banes": {
+                "label": "Power Roll Banes"
+              },
+              "dice": {
+                "number": {
+                  "label": "Power Roll Dice Count"
+                },
+                "mode": {
+                  "label": "Power Roll Dice Mode"
+                }
+              },
+              "criticalThreshold": {
+                "label": "Critical Threshold"
               }
             }
           },
@@ -2176,6 +2334,9 @@
             }
           }
         }
+      },
+      "changes": {
+        "label": "Label"
       }
     },
     "JournalEntry": {

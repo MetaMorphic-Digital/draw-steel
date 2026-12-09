@@ -14,6 +14,11 @@ const { SchemaField, SetField } = foundry.data.fields;
  */
 export default class DamagePowerRollEffect extends BasePowerRollEffect {
   /** @inheritdoc */
+  static LOCALIZATION_PREFIXES = super.LOCALIZATION_PREFIXES.concat("DRAW_STEEL.POWER_ROLL_EFFECT.DAMAGE");
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
   static defineSchema() {
     const damage = this.duplicateTierSchema((n) => ({
       value: new FormulaField({ initial: n === 1 ? "2 + @chr" : "", label: "DRAW_STEEL.POWER_ROLL_EFFECT.FIELDS.damage.label" }),

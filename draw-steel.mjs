@@ -281,10 +281,15 @@ Hooks.once("i18nInit", () => {
     const characteristicSchema = model.schema.getField("characteristics");
     if (characteristicSchema) {
       for (const [characteristic, { label, hint }] of Object.entries(ds.CONFIG.characteristics)) {
-        const field = characteristicSchema.getField(`${characteristic}.value`);
-        if (!field) continue;
-        field.label = label;
-        field.hint = hint;
+        const fields = characteristicSchema.getField(`${characteristic}`)?.fields;
+        if (!fields) continue;
+        fields.value.label = label;
+        fields.value.hint = hint;
+        fields.resist.label = _loc("DRAW_STEEL.Actor.characteristics.keys.resist", { chr: label });
+        fields.edges.label = _loc("DRAW_STEEL.Actor.characteristics.keys.edges", { chr: label });
+        fields.banes.label = _loc("DRAW_STEEL.Actor.characteristics.keys.banes", { chr: label });
+        fields.dice.fields.number.label = _loc("DRAW_STEEL.Actor.characteristics.keys.dice.number", { chr: label });
+        fields.dice.fields.mode.label = _loc("DRAW_STEEL.Actor.characteristics.keys.dice.mode", { chr: label });
       }
     }
     // Allows CONFIG.damageTypes to only have to define the name of the damage type once
