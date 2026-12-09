@@ -256,7 +256,7 @@ export default class ModelCollection extends foundry.utils.Collection {
     const Cls = this.documentClass.TYPES[data.type];
     if (!Cls)
       throw new Error(`Type '${data.type}' is not a valid subtype for a ${this.documentClass.metadata.documentName}.`);
-    return new Cls(data, { ...context, parent: this.parent });
+    return new Cls(data, { ...context, parent: this.parent, collection: this });
   }
 
   /* -------------------------------------------------- */

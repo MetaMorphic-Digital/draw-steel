@@ -1,9 +1,11 @@
+import { CharacteristicAdvancement, ResourceTriggerAdvancement } from "../pseudo-documents/advancements/_module.mjs";
 import AdvancementChain from "../../utils/advancement/chain.mjs";
 import BaseItemModel from "./base-item.mjs";
 import { systemID } from "../../constants.mjs";
 
 /**
  * @import { DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
+ * @import { ResourceTriggerOption } from "../pseudo-documents/advancements/_types.d.ts";
  */
 
 export default class AdvancementModel extends BaseItemModel {
@@ -45,6 +47,7 @@ export default class AdvancementModel extends BaseItemModel {
 
     const respiteAdvancements = this.actor.system._respiteAdvancements;
 
+    const resourceTriggers = this.actor.system._resourceTriggers;
     const traitRecord = this.actor.system._traits;
     const traitUnfilled = this.actor.system._unfilledTraits;
     const addTrait = (type, trait) => {
@@ -72,10 +75,24 @@ export default class AdvancementModel extends BaseItemModel {
           traitUnfilled[advancement.type] ??= new Set();
           traitUnfilled[advancement.type].add(advancement.getRelativeUUID(this.actor));
         }
-      } else if (advancement.type === "characteristic") {
+      } else if (advancement.type === CharacteristicAdvancement.TYPE) {
         for (const chr of flags[advancement.id]?.selected ?? []) {
           const chrInfo = this.actor.system.characteristics[chr];
           chrInfo.value = Math.min(chrInfo.value + 1, advancement.max);
+        }
+      } else if (advancement.type === ResourceTriggerAdvancement.TYPE) {
+        /** @type {Array<ResourceTriggerOption>} */
+        const triggerOptions = advancement.triggerOptions;
+        for (const o of triggerOptions) {
+          if (advancement.isChoice && !((flags[advancement.id]?.selected ?? []).includes(o.value))) continue;
+          const [key, boost] = o.value.split("-");
+          resourceTriggers[key] ??= {
+            label: o.label,
+            text: o.text,
+            reset: o.reset,
+            gain: o.gain,
+          };
+          if (boost) resourceTriggers[key].gain += 1;
         }
       }
     }

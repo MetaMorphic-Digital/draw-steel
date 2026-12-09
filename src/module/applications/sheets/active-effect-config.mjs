@@ -1,3 +1,5 @@
+import ActiveEffectChangeInput from "../apps/active-effect-change-input.mjs";
+import findLabel from "../../utils/find-label.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
@@ -7,6 +9,11 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
   /** @inheritdoc */
   static DEFAULT_OPTIONS = {
     classes: ["draw-steel"],
+    actions: {
+      addChange: this.#addChange,
+      editChange: this.#editChange,
+      deleteChange: this.#deleteChange,
+    },
   };
 
   /* -------------------------------------------------- */
@@ -26,7 +33,7 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
       template: systemPath("templates/sheets/active-effect/config-duration.hbs"),
     },
     changes: {
-      template: "templates/sheets/active-effect/changes.hbs",
+      template: systemPath("templates/sheets/active-effect/changes.hbs"),
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
@@ -55,8 +62,77 @@ export default class DrawSteelActiveEffectConfig extends foundry.applications.sh
         context.characteristicOptions = Object.entries(ds.CONFIG.characteristics).map(([value, { label }]) => ({ value, label }));
         context.kindOptions = Object.entries(ds.CONFIG.equipment.kinds).map(([value, { label }]) => ({ value, label }));
         break;
+      case "duration": {
+        // Only an ability's own effect can be changed, an applied tracker shows the field locked.
+        const onAbility = this.document.parent?.type === "ability";
+        const source = onAbility ? this.document.parent : fromUuidSync(this.document.origin ?? "", { strict: false });
+        const shown = source?.system?.hasTemplate && (onAbility || this.document.system.area?.track);
+        context.areaTrack = shown ? { locked: !onAbility } : null;
+        break;
+      }
     }
 
     return partContext;
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  async _renderChange(context) {
+    const change = this.document.system.changes.find(c => context.change._id === c._id);
+    if (("value" in change) && (typeof change.value !== "string")) change.value = JSON.stringify(change.value);
+
+    if (change.key) context.keyLabel = findLabel(change.key);
+
+    const changeType = foundry.documents.ActiveEffect.CHANGE_TYPES[change.type];
+    Object.assign(context, {
+      change,
+      changeType,
+      typeLabel: _loc(changeType.label),
+    });
+    return changeType?.render?.(context) ?? await foundry.applications.handlebars.renderTemplate(systemPath("templates/sheets/active-effect/change.hbs"), context);
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Add a change to the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #addChange() {
+    const newChange = this.document.system.schema.fields.changes.element.getInitialValue();
+    const changes = this.document.system._source.changes.concat(newChange);
+    const added = await this.document.update({ system: { changes } });
+    if (added) await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId: newChange._id }));
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Edit a change from the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #editChange(event, target) {
+    const changeId = target.closest("li").dataset.id;
+    await this.renderChild(new ActiveEffectChangeInput({ document: this.document, changeId }));
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Delete a change from the effect's changes array.
+   * @this DrawSteelActiveEffectConfig
+   * @param {PointerEvent} event   The originating click event.
+   * @param {HTMLElement} target   The capturing HTML element which defined a [data-action].
+   */
+  static async #deleteChange(event, target) {
+    const id = target.closest("li").dataset.id;
+    const changes = [...this.document.system._source.changes];
+    changes.findSplice(c => c._id === id);
+    await this.document.update({ system: { changes } });
   }
 }

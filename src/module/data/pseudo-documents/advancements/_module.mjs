@@ -5,6 +5,7 @@ export { default as CompanionChoiceAdvancement } from "./companion-choice-advanc
 export { default as EffectGrantAdvancement } from "./effect-grant-advancement.mjs";
 export { default as ItemGrantAdvancement } from "./item-grant-advancement.mjs";
 export { default as LanguageAdvancement } from "./language-advancement.mjs";
+export { default as ResourceTriggerAdvancement } from "./resource-trigger-advancement.mjs";
 export { default as SkillAdvancement } from "./skill-advancement.mjs";
 export { default as SummonChoiceAdvancement } from "./summon-choice-advancement.mjs";
 export { default as TraitAdvancement } from "./trait-advancement.mjs";

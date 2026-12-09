@@ -18,6 +18,14 @@
       }
     }
   }
+  .trigger-pool {
+    gap: var(--spacer-4);
+    .resource-trigger {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
 }
 
 .draw-steel.configure-advancement {

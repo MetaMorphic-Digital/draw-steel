@@ -226,7 +226,7 @@ export default class DrawSteelActorSheet extends DSDocumentSheet {
 
   /**
    * Constructs an object with the actor's languages as well as all options available from CONFIG.DRAW_STEEL.languages.
-   * @returns {{list: string, options: FormSelectOption[]}}
+   * @returns {{list: string, options: FormSelectOption[], inputHint?: string}}
    * @protected
    */
   _getLanguages() {
@@ -581,7 +581,7 @@ export default class DrawSteelActorSheet extends DSDocumentSheet {
             && this._getEmbeddedDocument(target).system.hasTemplate
             && foundry.documents.RegionDocument.canUserCreate(game.user);
         },
-        onClick: (event, target) => this._getEmbeddedDocument(target).system.placeTemplate(),
+        onClick: (event, target) => this._getEmbeddedDocument(target).system.placeTemplate({ track: true }),
       },
       {
         label: "DRAW_STEEL.Item.ability.SwapUsage.ToMelee",

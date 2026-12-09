@@ -6,6 +6,19 @@
     "SpecialEffect": "Special Effect"
   },
   "DRAW_STEEL": {
+    "CHANGES": {
+      "LABELS": {
+        "potency": "Potency",
+        "system": {
+          "stamina": {
+            "max": "Max Stamina"
+          },
+          "recoveries": {
+            "max": "Max Recoveries"
+          }
+        }
+      }
+    },
     "COMPENDIUM": {
       "classes": "Classes",
       "abilities": "Abilities",
@@ -160,6 +173,43 @@
           }
         }
       },
+      "RESOURCE_TRIGGER": {
+        "FIELDS": {
+          "chooseN": {
+            "label": "Choice",
+            "hint": "How many of the events can be picked when this advancement is configured. If left blank or if the number is greater than the number of events available, all the events are granted.",
+            "placeholder": "Choose All"
+          },
+          "triggers": {
+            "element": {
+              "label": {
+                "label": "Event Label"
+              },
+              "text": {
+                "label": "Trigger"
+              },
+              "gain": {
+                "label": "Resource Gain"
+              },
+              "reset": {
+                "label": "Reset"
+              }
+            }
+          },
+          "improvements": {
+            "label": "Improvements",
+            "hint": "Add resource trigger advancements, including this one, to allow improving the resources from their chosen events by 1. If there are choices in this advancement, these improvements count against picking new trigger events."
+          }
+        },
+        "RESETS": {
+          "round": "Once per Round",
+          "encounter": "Once per Encounter",
+          "blank": "Unlimited"
+        },
+        "TriggerLegend": "Events",
+        "Improvement": "Improve Event",
+        "BoostLabel": "Boost {label}"
+      },
       "SUMMON": {
         "FIELDS": {
           "effects": {
@@ -235,7 +285,8 @@
       "FillTrait": {
         "button": "Pick Unchosen {type}",
         "title": "Select Missing Trait Advancements",
-        "languageTitle": "I Speak Their Language"
+        "languageTitle": "I Speak Their Language",
+        "AdvancementProvided": "Advancement Provided: {traitList}"
       },
       "ChainConfiguration": {
         "levelUpTitle": "Level Up: {name}",
@@ -349,6 +400,18 @@
         "CustomEffects": "Custom Effects"
       },
       "DAMAGE": {
+        "FIELDS": {
+          "damage": {
+            "bonuses": {
+              "value": {
+                "label": "Bonus Damage"
+              },
+              "treasure": {
+                "label": "Treasure Bonus Damage"
+              }
+            }
+          }
+        },
         "formatted": "{value} {damageTypes} damage",
         "formattedTypeless": "{value} damage",
         "formattedPotency": "{potency} {damage}",
@@ -359,6 +422,21 @@
         }
       },
       "FORCED": {
+        "FIELDS": {
+          "forced": {
+            "bonuses": {
+              "push": {
+                "label": "Push Distance Bonus"
+              },
+              "pull": {
+                "label": "Pull Distance Bonus"
+              },
+              "slide": {
+                "label": "Slide Distance Bonus"
+              }
+            }
+          }
+        },
         "Properties": {
           "IgnoresStability": "Ignores Stability",
           "Vertical": "Vertical"
@@ -627,6 +705,15 @@
         "presence": {
           "abbreviation": "P",
           "full": "Presence"
+        },
+        "keys": {
+          "edges": "Edges for {chr} Tests",
+          "banes": "Banes for {chr} Tests",
+          "resist": "{chr} Potency Resist",
+          "dice": {
+            "number": "{chr} Test Roll Dice Count",
+            "mode": "{chr} Test Roll Dice Mode"
+          }
         }
       },
       "base": {
@@ -661,6 +748,17 @@
             },
             "temporary": {
               "label": "Temporary"
+            },
+            "bonuses": {
+              "echelon": {
+                "label": "Per-Echelon Stamina Bonus"
+              },
+              "level": {
+                "label": "Per-Level Stamina Bonus"
+              },
+              "treasure": {
+                "label": "Treasure Stamina Bonus"
+              }
             }
           },
           "recoveries": {
@@ -670,6 +768,12 @@
             },
             "max": {
               "label": "Max"
+            },
+            "bonus": {
+              "label": "Bonus Recovery Value"
+            },
+            "divisor": {
+              "label": "Recovery Divisor"
             }
           },
           "combat": {
@@ -678,6 +782,9 @@
               "label": "Size",
               "value": {
                 "label": "Size Number"
+              },
+              "letter": {
+                "label": "Size Letter"
               },
               "text": {
                 "label": "Size Override"
@@ -708,6 +815,30 @@
                 "label": "Save Threshold",
                 "hint": "The total necessary to end a (Save Ends) effect."
               }
+            },
+            "targetModifiers": {
+              "edges": {
+                "label": "Edges against target"
+              },
+              "banes": {
+                "label": "Banes against target"
+              },
+              "forcedMovement": {
+                "push": {
+                  "label": "Push distance against target"
+                },
+                "pull": {
+                  "label": "Pull distance against target"
+                },
+                "slide": {
+                  "label": "Slide distance against target"
+                }
+              }
+            },
+            "fall": {
+              "agility": {
+                "label": "Agility Reduction from Falling"
+              }
             }
           },
           "ev": {
@@ -726,6 +857,9 @@
             },
             "disengage": {
               "label": "Disengage"
+            },
+            "multiplier": {
+              "label": "Speed Multiplier"
             }
           },
           "damage": {
@@ -734,7 +868,11 @@
               "all": {
                 "label": "Damage"
               },
-              "format": "{type} Immunity"
+              "untyped": {
+                "label": "Untyped"
+              },
+              "format": "{type} Immunity",
+              "allAmount": "all"
             },
             "weaknesses": {
               "label": "Weaknesses",
@@ -744,9 +882,33 @@
               "format": "{type} Weakness"
             }
           },
+          "restrictions": {
+            "type": {
+              "label": "Restrict ability usage by action type"
+            },
+            "dsid": {
+              "label": "Restrict ability usage by DSID"
+            }
+          },
           "skills": {
             "value": {
               "label": "Skills"
+            }
+          },
+          "statuses": {
+            "immunities": {
+              "label": "Status Immunities"
+            },
+            "canFlank": {
+              "label": "Can Flank"
+            },
+            "flankable": {
+              "label": "Can Be Flanked"
+            },
+            "slowed": {
+              "speed": {
+                "label": "Speed while slowed"
+              }
             }
           }
         },
@@ -791,6 +953,10 @@
             "Input": "Base",
             "Advancement": "Advancement"
           }
+        },
+        "skillModifiers": {
+          "edges": "Edges for tests with {skill}",
+          "banes": "Banes for tests with {skill}"
         }
       },
       "companion": {
@@ -833,6 +999,20 @@
         "FIELDS": {
           "characteristics": {
             "label": "Characteristics"
+          },
+          "potency": {
+            "bonuses": {
+              "label": "Bonus to all potencies"
+            },
+            "weak": {
+              "label": "Weak Potency"
+            },
+            "average": {
+              "label": "Average Potency"
+            },
+            "strong": {
+              "label": "Strong Potency"
+            }
           }
         }
       },
@@ -842,6 +1022,9 @@
             "primary": {
               "value": {
                 "label": "Heroic Resource"
+              },
+              "turnGain": {
+                "label": "Start of turn heroic resource gain"
               }
             },
             "epic": {
@@ -1356,6 +1539,23 @@
               },
               "characteristics": {
                 "label": "Characteristics"
+              },
+              "edges": {
+                "label": "Power Roll Edges"
+              },
+              "banes": {
+                "label": "Power Roll Banes"
+              },
+              "dice": {
+                "number": {
+                  "label": "Power Roll Dice Count"
+                },
+                "mode": {
+                  "label": "Power Roll Dice Mode"
+                }
+              },
+              "criticalThreshold": {
+                "label": "Critical Threshold"
               }
             }
           },
@@ -2003,6 +2203,9 @@
         "Respite": {
           "Label": "Next Respite",
           "Abbr": "Respite"
+        },
+        "SourceDying": {
+          "Label": "Source Dying"
         }
       },
       "Conditions": {
@@ -2060,6 +2263,15 @@
             },
             "roll": {
               "label": "Saving Throw Formula"
+            },
+            "sourceDying": {
+              "label": "Until Source Is Dying"
+            }
+          },
+          "area": {
+            "track": {
+              "label": "Tracks Ability Area",
+              "hint": "Only one effect on an ability can track its area."
             }
           },
           "project": {
@@ -2087,7 +2299,30 @@
                 "label": "Yield Display"
               }
             }
+          },
+          "changes": {
+            "element": {
+              "key": {
+                "label": "Attribute Key"
+              },
+              "type": {
+                "label": "Type"
+              },
+              "value": {
+                "label": "Value"
+              },
+              "priority": {
+                "label": "Priority"
+              },
+              "filter": {
+                "label": "Filter Statement",
+                "hint": "See system documentation for details on constructing a filter statement."
+              }
+            }
           }
+        },
+        "ChangeInput": {
+          "title": "{effect} Change: {id}"
         }
       },
       "abilityModifier": {
@@ -2100,6 +2335,9 @@
             }
           }
         }
+      },
+      "changes": {
+        "label": "Label"
       }
     },
     "JournalEntry": {
@@ -2568,6 +2806,16 @@
           "performTest": "{characteristic} Test",
           "performSummon": "Summon"
         },
+        "cheatDeath": {
+          "label": "Death Imminent",
+          "explain": "{hero} will go to {endHealth} Stamina, killing them.",
+          "tokenCounter": "The heroes have {tokens} hero token(s) to spend, use 2 tokens to regain {value} Stamina?",
+          "declineSpend": "{hero} declines to spend tokens, slipping into death.",
+          "Buttons": {
+            "yes": "Yes",
+            "no": "No"
+          }
+        },
         "falling":{
           "Label": "Falling",
           "explain": "{victim} could fall {distance} Squares!",
@@ -2688,6 +2936,23 @@
         "Strong": "Strong Potency"
       },
       "Chr": "Highest Characteristic"
+    },
+    "Filter": {
+      "Validation": {
+        "NoEmptyStatement": "{path}: A filter statement cannot be empty.",
+        "NotAnObject": "{path}: The statement is not an object.",
+        "Logic": {
+          "OneOperator": "{path}: Logic statements can only include one top level operator.",
+          "InvalidOperator": "{path}: Invalid Logic Operator(s) - {invalid}",
+          "ArrayRequired": "{path}: {operator} operator requires an array of statements.",
+          "NoEmptyArray": "{path}: {operator} requires a non-empty array of statements."
+        },
+        "Comparison": {
+          "InvalidKeys": "{path}: Invalid Comparison Keys - {invalid}.",
+          "MissingKeys": "{path}: Missing Required Comparison Keys - {missing}.",
+          "InvalidOperator": "{path}: {operator} is not a valid comparison."
+        }
+      }
     }
   },
   "TYPES": {
@@ -2707,6 +2972,7 @@
       "companion": "Companion",
       "effectGrant": "Effect Grant",
       "itemGrant": "Item Grant",
+      "resourceTrigger": "Resource Trigger",
       "skill": "Skill",
       "summon": "Summon Choice",
       "language": "Language"

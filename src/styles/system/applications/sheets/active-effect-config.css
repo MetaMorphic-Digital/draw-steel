@@ -1,0 +1,19 @@
+.draw-steel.active-effect-config {
+  .tab.changes {
+    header, ol {
+      grid-template-columns: 5fr 2fr 3fr 1.5fr;
+      .controls {
+        justify-items: right;
+      }
+    }
+
+    ol {
+      scrollbar-gutter: auto;
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+    }
+  }
+}

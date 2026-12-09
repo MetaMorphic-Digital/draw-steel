@@ -5,9 +5,21 @@ import { EffectChangeData } from "@common/documents/_types.mjs";
 declare module "./base-effect.mjs" {
   export default interface BaseEffectModel {
     parent: DrawSteelActiveEffect;
-    changes: EffectChangeData[];
+    changes: DrawSteelEffectChangeData[];
     end: {
       roll: string;
+      sourceDying: boolean;
+    }
+    project: {
+      prerequisites: string;
+      source: string;
+      rollCharacteristic: Set<string>;
+      goal: number;
+      yield: {
+        kind: string;
+        amount: string;
+        display: string;
+      }
     }
     project: {
       prerequisites: string;
@@ -83,4 +95,9 @@ export interface ActiveEffectDuration extends EffectDurationData {
    * An internal flag used determine when to recompute turns-based duration.
    */
   _combatTime: number;
+}
+
+export interface DrawSteelEffectChangeData extends EffectChangeData {
+  _id: string;
+  filter: Record<string, unknown>;
 }

@@ -10,6 +10,7 @@ Start by checking out the [[Frequently Asked Questions]]; more information can b
 * [[Actors]]
   * [[Summoning]]
 * [[Items]]
+  * [[Ability Special Effects]]
   * [[Advancements]]
   * [[Power Roll Effects]]
 * [[Active Effects]]
