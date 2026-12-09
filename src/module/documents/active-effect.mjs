@@ -117,8 +117,7 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
     // super is a simple phase check
     if (!super.shouldApplyChange(change, options)) return false;
     if (foundry.utils.isEmpty(change.filterStatement)) return true;
-    const filter = new Filter(change.filterStatement);
-    return filter.evaluate(options.replacementData);
+    return new Filter(change.filterStatement).evaluate(options.replacementData);
   }
 
   /* -------------------------------------------------- */
