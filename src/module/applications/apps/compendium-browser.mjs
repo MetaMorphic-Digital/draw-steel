@@ -492,12 +492,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       value: this.#searchInput,
       placeholder: _loc("SIDEBAR.Search", { types: _loc(`DOCUMENT.${this.#documentName}s`) }),
     };
-
-    if (["Actor", "Item"].includes(this.#documentName)) context.typeSelect = {
-      locked: typeof this.#locked === "boolean" ? this.#locked : !!this.#locked.documentSubtype,
-      value: this.#documentSubtype,
-      options: Array.from(ds.utils.getDocumentTypes(this.#documentName)).map(value => ({ value, label: _loc(`TYPES.${this.#documentName}.${value}`) })),
-    };
   }
 
   /* -------------------------------------------------- */
@@ -723,9 +717,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       if (!checked) this.#selection.selected.delete(uuid);
       else this.#selection.selected.add(uuid);
       this.render({ parts: ["selected"] });
-    } else if (event.target.name === "type") {
-      this.#documentSubtype = event.target.value;
-      this.render({ parts: ["filters", "results"] });
     }
   }
 
