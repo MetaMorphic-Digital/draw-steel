@@ -90,6 +90,23 @@ export default class NPCModel extends CreatureModel {
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
+  static getDefaultArtwork(data) {
+    const organization = foundry.utils.getProperty(data, "system.monster.organization");
+    const role = foundry.utils.getProperty(data, "system.monster.role");
+    let filePath = `systems/${systemID}/assets/icons/actors/npc.svg`;
+    if (["leader", "solo", "minion"].includes(organization)) filePath = `systems/${systemID}/assets/roles/${organization}.webp`;
+    else if (role) filePath = `systems/${systemID}/assets/roles/${role}.webp`;
+    return {
+      img: filePath,
+      texture: {
+        src: filePath,
+      },
+    };
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
   get level() {
     return this.monster.level;
   }

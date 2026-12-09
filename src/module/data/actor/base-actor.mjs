@@ -1,13 +1,14 @@
 import { damageTypes, extendedInteger, requiredInteger, setOptions } from "../helpers.mjs";
 import DamageRoll from "../../rolls/damage.mjs";
 import { DrawSteelChatMessage } from "../../documents/_module.mjs";
-
 import DrawSteelSystemModel from "../system-model.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import SizeModel from "../models/size.mjs";
+import { systemID } from "../../constants.mjs";
 
 /**
  * @import { DatabaseUpdateOperation } from "@common/abstract/_types.mjs";
+ * @import { ActorData } from "@common/documents/_types.mjs";
  * @import { DrawSteelActor, DrawSteelCombatant, DrawSteelCombatantGroup, DrawSteelUser } from "../../documents/_module.mjs";
  * @import DrawSteelToken from "../../canvas/placeables/token.mjs";
  * @import AbilityModel from "../item/ability.mjs";
@@ -130,6 +131,23 @@ export default class BaseActorModel extends DrawSteelSystemModel {
   /* -------------------------------------------------- */
 
   /**
+   * Determine default artwork based on the provided actor data.
+   * @param {ActorData} actorData                      The source actor data.
+   * @returns {{img: string, texture: {src: string}}}  Candidate actor image and prototype token artwork.
+   */
+  static getDefaultArtwork(data) {
+    const path = data.type ? `systems/${systemID}/assets/icons/actors/${data.type}.svg` : getDocumentClass("Actor").DEFAULT_ICON;
+    return {
+      img: path,
+      texture: {
+        src: path,
+      },
+    };
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
    * Array for tracking bonuses to abilities that this actor has.
    * @type {AbilityBonus[]}
    * @internal
@@ -220,7 +238,7 @@ export default class BaseActorModel extends DrawSteelSystemModel {
 
   /**
    * The actor's keywords; a fresh set from the actual prepared data.
-   * Returns an empty set if the actor subtype does not have keywords (e.g. heroes).
+   * Returns an empty set if the actor subtype does not have keywords (e.g. Heroes).
    * @type {Set<string>}
    */
   get keywords() {

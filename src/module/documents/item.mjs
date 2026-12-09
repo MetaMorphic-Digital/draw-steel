@@ -32,6 +32,15 @@ export default class DrawSteelItem extends BaseDocumentMixin(foundry.documents.I
   /* -------------------------------------------------- */
 
   /** @inheritdoc */
+  static getDefaultArtwork(data) {
+    const model = CONFIG.Item.dataModels[data.type];
+    if (typeof model?.getDefaultArtwork === "function") return model.getDefaultArtwork(data);
+    return super.getDefaultArtwork(data);
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
   static async createDialog(data = {}, { pack, ...createOptions } = {}, { types, template, ...dialogOptions } = {}) {
     if (!pack) {
       types ??= this.TYPES;
