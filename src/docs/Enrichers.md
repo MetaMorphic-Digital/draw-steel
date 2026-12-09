@@ -6,7 +6,7 @@ NPC Actors can be embedded into enriched text via the @Embed&ZeroWidthSpace;[uui
 
 This embed displays similarly as the statblocks in the book and contains the same relevant information there:
 
-![NPC Embed Example](https://github.com/MetaMorphic-Digital/draw-steel/blob/1.1.x/assets/docs/NPC-embed-example.png?raw=true)
+![NPC Embed Example](https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs/NPC-embed-example.webp)
 
 ### Setting up an NPC's Features/Abilities so that its `@Embed`s display as expected
 
@@ -134,7 +134,7 @@ The `[[/test]]` enricher allows requesting specific rolls without users needing 
 - [&ZeroWidthSpace;[/test A reason]]: You can also just include multiple valid characteristic keys in the brackets.
 - [&ZeroWidthSpace;[/test I edges=1 banes=1]]: You can specify edges and banes for the roll
 - [&ZeroWidthSpace;[/test P]]{A presence test}: Brackets will replace the default text for the command.
-- [&ZeroWidthSpace;[/test R I P resultSource=JournalEntry.abcdef.JournalEntryPage.ghijklmn]]: The "resultSource" parameter allows specifiying a UUID pointing to a Power Roll Tier Outcome page.
+- [&ZeroWidthSpace;[/test R I P resultSource=JournalEntry.abcdef.JournalEntryPage.ghijklmn]]: The "resultSource" parameter allows specifying a UUID pointing to a Power Roll Tier Outcome page.
 
 A test enricher produces two buttons. The first performs a test with all selected actors. The second, only visible to Directors, looks like a chat message bubble and produces a request test message in chat. If the resultSource parameter is used, clicking the first button will integrate the result tier into the test roll. If the request test button was used, the results will show in the request message in a secret block. If the secret block is in a revealed state, then the tests rolled from the part will also integrate the result tier into their display.
 
@@ -170,4 +170,4 @@ If an enricher is not working as intended, in the text editor in which you are t
 1. click on the `Ⱦ` symbol to "clear formatting" from any selected text (or the whole text box if nothing is selected), this usually fixes the issue. If not, then
 2. click on the `</>` symbol to enter HTML mode and make sure, there is not unnecessary characters or code interfering with the enricher.
 
-![HTML clean-up mode explainer](https://github.com/MetaMorphic-Digital/draw-steel/blob/1.1.x/assets/docs/HTML-mode-explainer.png?raw=true)
+![HTML clean-up mode explainer](https://github.com/MetaMorphic-Digital/draw-steel/raw/HEAD/assets/docs/NPC-embed-example.webp)
