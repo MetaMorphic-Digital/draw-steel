@@ -1,4 +1,5 @@
 import DrawSteelSystemModel from "../system-model.mjs";
+import { systemID } from "../../constants.mjs";
 
 /**
  * @import DrawSteelActor from "../../documents/actor.mjs";
@@ -41,6 +42,19 @@ export default class PartyModel extends DrawSteelSystemModel {
   static LOCALIZATION_PREFIXES = super.LOCALIZATION_PREFIXES.concat([
     "DRAW_STEEL.Actor.party",
   ]);
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  static getDefaultArtwork(data) {
+    const filePath = `systems/${systemID}/assets/icons/actors/party.svg`;
+    return {
+      img: filePath,
+      texture: {
+        src: filePath,
+      },
+    };
+  }
 
   /* -------------------------------------------------- */
 
