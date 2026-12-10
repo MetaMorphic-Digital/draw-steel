@@ -24,6 +24,13 @@ Increased foundry minimum to 14.371.
 
 ### Added
 
+- Significant updates to actor sheets
+  - Skill and language inputs on heroes now list the ones gained from advancements as a hint. (#1006)
+- Significant update to Active Effects
+  - Individual changes now have a Filter Statement field, allowing conditional application. (#702)
+  - The changes tab no longer provides direct edit access to changes; instead, changes are edited in their own helper application.
+  - The changes tab now displays a human-readable label if possible instead of the key path.
+- Added new "Resource Trigger" advancement type. (#540)
 - A hero potentially dying now creates a chat message prompting them to use Hero Tokens to prevent that death. (#1944)
 - Added a property to active effects to expire when the source is dying. (#2108)
 - Added "all" as an option for immunities. (#2236)
@@ -38,17 +45,6 @@ Increased foundry minimum to 14.371.
 ### Removed
 
 ### Fixed
-
-## 1.2.3
-
-### Fixed
-
-- Updated Player-Facing Compendium Content:
-  - Fixed effect key for Synaptic Break. (#2281)
-  - Added effects to level 7 and 10 talents that increase per-turn heroic resource gain. (#2296)
-- Updated Director-Facing Compendium Content:
-  - Corrected the EV and forced movement direction for the Angulotl Slink.
-- Added migration for Beastheart Companion Skills. (#2283)
 
 ## 1.2.4
 
