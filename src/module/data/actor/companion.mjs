@@ -292,11 +292,13 @@ export default class CompanionModel extends CreatureModel {
 
     if (master) return master.system.skills;
 
+    const collator = new Intl.Collator(game.i18n.lang);
+
     const list = this.companion.skills.reduce((skills, skill) => {
       skill = ds.CONFIG.skills.list[skill]?.label;
       if (skill) skills.push(skill);
       return skills;
-    }, []).sort((a, b) => a.localeCompare(b, game.i18n.lang));
+    }, []).sort(collator.compare);
 
     return {
       value: this.companion.skills,
