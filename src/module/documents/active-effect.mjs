@@ -4,7 +4,7 @@ import TargetedConditionPrompt from "../applications/apps/targeted-condition-pro
 
 /**
  * @import { StatusEffectConfig } from "@client/config.mjs";
- * @import { EffectChangeData } from "@common/documents/_types.mjs";
+ * @import { ActiveEffectData, EffectChangeData } from "@common/documents/_types.mjs";
  * @import { DrawSteelActor, DrawSteelCombat, DrawSteelCombatant } from "./_module.mjs";
  */
 
@@ -49,6 +49,17 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
         // TODO: Possibly handle async dice evaluation? Not a lot of need for that in Draw Steel.
         change.value = this._replaceDataRefs(change.value, replacementData);
     return changeUpdates;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Determine default artwork based on the provided effect data.
+   * @param {ActiveEffectData} effectData  The source effect data.
+   * @returns {{img: string}}    Candidate effect image.
+   */
+  static getDefaultArtwork(effectData) {
+    return { img: this.DEFAULT_ICON };
   }
 
   /* -------------------------------------------------- */

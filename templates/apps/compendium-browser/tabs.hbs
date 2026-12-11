@@ -1,0 +1,12 @@
+<section>
+  {{#each buttons}}
+  <a data-action="changeDocumentType"
+    {{#if active}} class="active" {{/if}}
+    data-document-name="{{documentName}}"
+    {{disabled disabled}}
+    data-tooltip-text="{{label}}"
+  >
+    <ds-icon src="{{icon}}" inert></ds-icon>
+  </a>
+  {{/each}}
+</section>
