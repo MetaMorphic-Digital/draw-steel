@@ -96,4 +96,6 @@ Titles are like features that can specify their echelon, story text, and prerequ
 
 ## Treasures
 
+_Supports [[Advancements]]_
+
 Treasures cover the variety individual items that heroes can acquire. The keywords available for a treasure are dynamically adjusted based on the treasure's kind & category.
