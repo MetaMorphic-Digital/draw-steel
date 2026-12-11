@@ -337,6 +337,7 @@ Hooks.once("i18nInit", () => {
 /* -------------------------------------------------- */
 
 Hooks.once("setup", () => {
+  CONFIG.Actor.defaultType = game.user.isGM ? "npc" : "hero";
   applications.sidebar.apps.DrawSteelCompendiumTOC.applyToPacks();
 
   // Link up various rules & references automatically
