@@ -70,14 +70,16 @@
     grid-area: subtypes;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.5rem;
 
     [data-action="changeDocumentSubtype"] {
-      border-left: 2px solid transparent;
       height: 2rem;
 
       &.active {
-        border-color: var(--ds-color-burlywood);
+        ds-icon svg {
+          filter: invert(12%) sepia(27%) saturate(4778%) hue-rotate(315deg) brightness(96%) contrast(98%);
+        }
       }
     }
   }
