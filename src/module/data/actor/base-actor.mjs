@@ -220,7 +220,7 @@ export default class BaseActorModel extends DrawSteelSystemModel {
 
   /**
    * The actor's keywords; a fresh set from the actual prepared data.
-   * Returns an empty set if the actor subtype does not have keywords (e.g. heroes).
+   * Returns an empty set if the actor subtype does not have keywords (e.g. Heroes).
    * @type {Set<string>}
    */
   get keywords() {

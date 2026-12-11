@@ -41,6 +41,8 @@ async function transformEntry(entry) {
   entry.pages.forEach(page => nameIdMap.set(page.name, page._id));
   const wikiRegex = new RegExp(/\[\[([\w\s]+)\]\]/, "g");
 
+  const codeblock = new RegExp(/<code class="(json|html) language-(json|html)"/, "g");
+
   for (const jep of entry.pages) {
     const docsPath = path.join("src", "docs", jep.flags["draw-steel"].wikiPath);
     const mdSource = await fs.readFile(docsPath, {
@@ -57,7 +59,7 @@ async function transformEntry(entry) {
           else return match;
         }),
     // Foundry-specific CSS fix
-    ).replaceAll("<code class=\"html language-html\"", "<code class=\"html language-html block\"");
+    ).replace(codeblock, "<code class=\"$1 language-$2 block\"");
     jep.text.markdown = mdSource;
     jep.text.content = htmlContent;
   }
