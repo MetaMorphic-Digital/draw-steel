@@ -171,6 +171,6 @@ export default class BaseItemModel extends DrawSteelSystemModel {
    * @returns {Promise<HTMLElement[]>}
    */
   async richTooltip() {
-    return this.parent.toEmbed({ includeName: true, inline: true });
+    return [await this.parent.toEmbed({ includeName: true, inline: true })];
   }
 }
