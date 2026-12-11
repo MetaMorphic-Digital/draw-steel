@@ -1,5 +1,6 @@
-import { setOptions, validateDSID } from "../helpers.mjs";
+import { requiredInteger, setOptions, validateDSID } from "../helpers.mjs";
 import AdvancementModel from "./advancement.mjs";
+import FormulaField from "../fields/formula-field.mjs";
 import { systemPath } from "../../constants.mjs";
 /**
  * @import { EmbedDisplayFlags } from "./_types";
@@ -41,7 +42,23 @@ export default class FeatureModel extends AdvancementModel {
       level: new fields.NumberField({ required: true, integer: true, positive: true }),
     });
 
+    schema.uses = new fields.SchemaField({
+      max: new FormulaField({ deterministic: true }),
+      spent: requiredInteger(),
+      value: new fields.NumberField({ integer: true, min: 0, persisted: false }),
+    });
+
     return schema;
+  }
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  preparePostActorPrepData() {
+    super.preparePostActorPrepData();
+
+    this.uses.max = ds.utils.evaluateFormula(this.uses.max, this.parent.getRollData());
+    this.uses.value = this.uses.max - this.uses.spent;
   }
 
   /* -------------------------------------------------- */

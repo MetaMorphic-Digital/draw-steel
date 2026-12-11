@@ -4,3 +4,11 @@
   {{formGroup systemFields.prerequisites.fields.dsid value=system.prerequisites.dsid}}
   {{formGroup systemFields.prerequisites.fields.level value=system.prerequisites.level}}
 </fieldset>
+
+<fieldset class="uses" {{disabled isPlay}}>
+  <legend>{{systemFields.uses.label}}</legend>
+  {{formGroup systemFields.uses.fields.max value=system.prerequisites.max}}
+  {{#if document.parent}}
+  {{formGroup systemFields.uses.fields.spent value=system.prerequisites.spent}}
+  {{/if}}
+</fieldset>
