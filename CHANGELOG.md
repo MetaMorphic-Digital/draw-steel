@@ -30,12 +30,12 @@ Increased foundry minimum to 14.371.
   - Individual changes now have a Filter Statement field, allowing conditional application. (#702)
   - The changes tab no longer provides direct edit access to changes; instead, changes are edited in their own helper application.
   - The changes tab now displays a human-readable label if possible instead of the key path.
+  - Added a `modifies` option to the active effect change options that determines whether a specific change applies to the actor or it's abilities.
+    - With this change the Ability Modifier effect type has been removed and migrated to the base effect type.
 - Added new "Resource Trigger" advancement type. (#540)
 - A hero potentially dying now creates a chat message prompting them to use Hero Tokens to prevent that death. (#1944)
 - Added a property to active effects to expire when the source is dying. (#2108)
 - Added "all" as an option for immunities. (#2236)
-- Added a `modifies` option to the active effect change options that determines whether a specific change applies to the actor or it's abilities.
-  - With this change the Ability Modifier effect type has been removed and migrated to the base effect type.
 
 ### Changed
 
