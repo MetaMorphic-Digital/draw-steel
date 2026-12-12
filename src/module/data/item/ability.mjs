@@ -7,6 +7,7 @@ import DamagePowerRollEffect from "../pseudo-documents/power-roll-effects/damage
 import FormulaField from "../fields/formula-field.mjs";
 import PowerRoll from "../../rolls/power.mjs";
 import enrichHTML from "../../utils/enrich-html.mjs";
+import Filter from "../../utils/filter.mjs";
 
 /**
  * @import { EnrichmentOptions } from "@client/applications/ux/text-editor.mjs";
@@ -222,13 +223,15 @@ export default class AbilityModel extends BaseItemModel {
     for (const bonus of (this.actor.system._abilityBonuses ?? [])) {
       if (bonus.key !== "keyword") continue;
       if (bonus.type !== "add") continue;
-      if (!bonus.filters.keywords.isSubsetOf(this.keywords)) continue;
+      const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(replacementData) : true;
+      if (!applyBonus) continue;
 
       this.keywords.add(bonus.value);
     }
 
     for (const bonus of (this.actor.system._abilityBonuses ?? [])) {
-      if (!bonus.filters.keywords.isSubsetOf(this.keywords)) continue;
+      const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(replacementData) : true;
+      if (!applyBonus) continue;
 
       if (bonus.key === "distance") {
         // All distance value fields are structured identically so the field can be used regardless of which it actually modifies

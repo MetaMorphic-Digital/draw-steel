@@ -2317,23 +2317,20 @@
               "filter": {
                 "label": "Filter Statement",
                 "hint": "See system documentation for details on constructing a filter statement."
+              },
+              "modifies": {
+                "label" :"Modifies",
+                "hint": "Should this change apply to the actor or the actor's abilities?",
+                "Choices": {
+                  "Actor": "Actor",
+                  "Ability": "Ability"
+                }
               }
             }
           }
         },
         "ChangeInput": {
           "title": "{effect} Change: {id}"
-        }
-      },
-      "abilityModifier": {
-        "FIELDS": {
-          "filters": {
-            "label": "Filters",
-            "keywords": {
-              "label": "Keywords",
-              "hint": "All keywords that an ability must have to receive these modifications."
-            }
-          }
         }
       },
       "changes": {
@@ -2956,9 +2953,6 @@
     }
   },
   "TYPES": {
-    "ActiveEffect": {
-      "abilityModifier": "Ability Modifier"
-    },
     "Actor": {
       "companion": "Companion",
       "hero": "Hero",
