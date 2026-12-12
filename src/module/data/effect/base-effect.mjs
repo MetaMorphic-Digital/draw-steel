@@ -42,6 +42,10 @@ export default class BaseEffectModel extends foundry.data.ActiveEffectTypeDataMo
     schema.changes.element.extendFields({
       _id: new fields.DocumentIdField({ initial: () => foundry.utils.randomID() }),
       filter: new fields.JSONField(),
+      modifies: new fields.StringField({ initial: "actor", choices: {
+        actor: "DRAW_STEEL.ActiveEffect.base.FIELDS.changes.element.modifies.Choices.Actor",
+        ability: "DRAW_STEEL.ActiveEffect.base.FIELDS.changes.element.modifies.Choices.Ability",
+      }, required: true, blank: false }),
     });
 
     schema.end = new fields.SchemaField({

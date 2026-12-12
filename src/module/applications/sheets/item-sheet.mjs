@@ -345,13 +345,6 @@ export default class DrawSteelItemSheet extends DSDocumentSheet {
       fixed: true,
       eventName: "click",
     });
-
-    this._createContextMenu(this._createEffectContextOptions, ".effect-list-container .effect-create", {
-      hookName: "createEffectContextOptions",
-      parentClassHooks: false,
-      fixed: true,
-      eventName: "click",
-    });
   }
 
   /* -------------------------------------------------- */
@@ -447,60 +440,6 @@ export default class DrawSteelItemSheet extends DSDocumentSheet {
         onClick: async (event, target) => {
           const document = this._getEmbeddedDocument(target);
           document.deleteDialog();
-        },
-      },
-    ];
-  }
-
-  /* -------------------------------------------------- */
-
-  /**
-   * Get context menu entries for creating Active Effects.
-   * @returns {ContextMenuEntry[]}
-   */
-  _createEffectContextOptions() {
-    return [
-      {
-        label: _loc("DOCUMENT.Create", { type: _loc("DOCUMENT.ActiveEffect") }),
-        icon: CONFIG.ActiveEffect.typeIcons.base,
-        visible: () => this.isEditable,
-        onClick: (event, target) => {
-          const effectClass = getDocumentClass("ActiveEffect");
-
-          const effectData = {
-            name: effectClass.defaultName({ parent: this.item }),
-            img: this.item.img,
-            type: "base",
-            // if item is unowned this is just the item's UUID
-            origin: foundry.utils.parseUuid(this.item.uuid, { relative: this.item.actor }).uuid,
-          };
-          for (const [dataKey, value] of Object.entries(target.dataset)) {
-            if (["action", "documentClass", "renderSheet"].includes(dataKey)) continue;
-            foundry.utils.setProperty(effectData, dataKey, value);
-          }
-
-          effectClass.create(effectData, { parent: this.item, renderSheet: true });
-        },
-      },
-      {
-        label: _loc("DOCUMENT.Create", { type: _loc("TYPES.ActiveEffect.abilityModifier") }),
-        icon: CONFIG.ActiveEffect.typeIcons.abilityModifier,
-        visible: () => this.isEditable,
-        onClick: (event, target) => {
-          const effectClass = getDocumentClass("ActiveEffect");
-          const effectData = {
-            name: effectClass.defaultName({ parent: this.item, type: "abilityModifier" }),
-            img: this.item.img,
-            type: "abilityModifier",
-            // if item is unowned this is just the item's UUID
-            origin: foundry.utils.parseUuid(this.item.uuid, { relative: this.item.actor }).uuid,
-          };
-          for (const [dataKey, value] of Object.entries(target.dataset)) {
-            if (["action", "documentClass", "renderSheet"].includes(dataKey)) continue;
-            foundry.utils.setProperty(effectData, dataKey, value);
-          }
-
-          effectClass.create(effectData, { parent: this.item, renderSheet: true });
         },
       },
     ];

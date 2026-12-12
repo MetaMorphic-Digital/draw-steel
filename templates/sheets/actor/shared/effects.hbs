@@ -25,12 +25,16 @@
         <div class="effect-controls flexrow">
           <a
             class="effect-control effect-create fa-solid fa-fw fa-plus"
+            data-action="createDoc"
+            data-document-class="ActiveEffect"
+            data-render-sheet="true"
             {{#if (eq section.type "inactive")}}
             data-disabled="true"
             {{! eslint-disable-next-line @html-eslint/no-duplicate-attrs }}
             {{else if (eq section.type "temporary")}}
             data-system.end.type="turn"
             {{/if}}
+            data-tooltip="{{localize "DRAW_STEEL.SHEET.Add" itemName=(localize "DOCUMENT.ActiveEffect")}}"
           >
           </a>
         </div>

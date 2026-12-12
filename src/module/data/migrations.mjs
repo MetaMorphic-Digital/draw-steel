@@ -48,6 +48,10 @@ export async function migrateWorld() {
       await version_1_2_3_migration();
       updateVersion = true;
     }
+    if (foundry.utils.isNewerVersion("1.3", migrationVersion)) {
+      await version_1_3_0_migration();
+      updateVersion = true;
+    }
   }
   if (updateVersion) await game.settings.set(systemID, "migrationVersion", game.system.version);
 }
@@ -292,6 +296,56 @@ async function version_1_2_3_migration() {
 /* -------------------------------------------------- */
 
 /**
+ * Migrate ability modifier type to base effect type for version 1.3.0.
+ */
+async function version_1_3_0_migration() {
+  const warning = ui.notifications.warn("DRAW_STEEL.Setting.MigrationVersion.WorldWarning", { format: { version: "1.3" }, progress: true });
+
+  console.log("Migrating active effects inside actors");
+  for (const actor of game.actors) {
+    const worldActorOperation = [];
+    migrateAbilityModifierEffects(actor, worldActorOperation);
+    await foundry.documents.modifyBatch(worldActorOperation);
+  }
+  warning.update({ pct: 0.2 });
+
+  console.log("Migrating active effects inside items");
+  const worldItemOperation = [];
+  for (const item of game.items) migrateAbilityModifierEffects(item, worldItemOperation);
+  await foundry.documents.modifyBatch(worldItemOperation);
+  warning.update({ pct: 0.4 });
+
+  for (const scene of game.scenes) {
+    const tokenOperation = [];
+    for (const token of scene.tokens) {
+      if (!token.actor) continue;
+      migrateAbilityModifierEffects(token.actor, tokenOperation);
+    }
+    await foundry.documents.modifyBatch(tokenOperation);
+  }
+  warning.update({ pct: 0.8 });
+
+  const packsToMigrate = game.packs.filter(p => shouldMigrateCompendium(p));
+  for (const pack of packsToMigrate) {
+    console.log("Migrating document inside", pack.title);
+    const docs = await pack.getDocuments();
+    const wasLocked = pack.locked;
+    if (wasLocked) await pack.configure({ locked: false });
+    const packOperation = [];
+    for (const doc of docs) migrateAbilityModifierEffects(doc, packOperation);
+    await foundry.documents.modifyBatch(packOperation);
+    if (wasLocked) await pack.configure({ locked: true });
+  }
+  warning.update({ pct: 1.00 });
+
+  ui.notifications.remove(warning);
+  ui.notifications.success("DRAW_STEEL.Setting.MigrationVersion.WorldSuccess", { format: { version: "1.3" }, permanent: true });
+  console.log("Migration complete");
+}
+
+/* -------------------------------------------------- */
+
+/**
  * @typedef {DocumentCollection<Document> | EmbeddedCollection<Document> | CompendiumCollection<Document>} AnyCollection
  */
 
@@ -418,4 +472,65 @@ function shouldMigrateCompendium(pack, types = ["Actor", "Item", "ActiveEffect"]
   // Module compendiums should only be migrated if they don't have a download or manifest URL
   const module = game.modules.get(pack.metadata.packageName);
   return !module.download && !module.manifest;
+}
+
+/* -------------------------------------------------- */
+
+/**
+ * Get the update data needed to migrate a specific Active Effect.
+ * @param {foundry.documents.ActiveEffect} effect   The specific effect to get migration data for.
+ */
+function getAbilityModifierMigrationData(effect) {
+  if (!effect.getFlag(systemID, "oldAbilityModifierFilters")) return;
+
+  const systemData = effect.system.toObject();
+  const keywordFilters = effect.getFlag(systemID, "oldAbilityModifierFilters");
+  if (keywordFilters?.length) {
+    const changeFilter = keywordFilters.reduce((filter, keyword) => {
+      filter.and.push({
+        k: "item.keywords",
+        o: "contains",
+        v: keyword,
+      });
+      return filter;
+    }, { and: [] });
+
+    for (const change of systemData.changes) {
+      change.filter = changeFilter;
+      change.modifies = "ability";
+    }
+  }
+  return { _id: effect.id, type: "base", system: _replace(systemData), "flags.draw-steel.oldAbilityModifierFilters": _del };
+}
+
+/* -------------------------------------------------- */
+
+/**
+ * Migrate the ability modify effects in a collection.
+ * @param {foundry.documents.Actor | foundry.documents.Item | foundry.documents.ActiveEffect} document   The effect or parent document to migrate. If it's an actor, modify the effects in its items as well.
+ * @param {DatabaseWriteOperation[]} operation                                                           An operation array to push to.
+ */
+function migrateAbilityModifierEffects(document, operation) {
+  const updates = [];
+
+  // Get migration data for single ActiveEffect when in an ActiveEffect compendium.
+  if (document.documentName === "ActiveEffect") {
+    updates.push(getAbilityModifierMigrationData(document));
+  } else {
+    // Migrate the effects collection within an actor or item and the effects within items on an actor.
+    const effects = document.effects.filter(effect => effect.getFlag(systemID, "migrateAbilityModifier"));
+    for (const effect of effects) updates.push(getAbilityModifierMigrationData(effect));
+
+    if (document.documentName === "Actor") {
+      for (const item of document.items) migrateAbilityModifierEffects(item, operation);
+    }
+  }
+
+  operation.push({
+    updates,
+    action: "update",
+    documentName: "ActiveEffect",
+    parent: document.documentName === "ActiveEffect" ? null : document,
+    pack: document.pack,
+  });
 }

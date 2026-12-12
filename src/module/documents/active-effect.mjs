@@ -1,4 +1,5 @@
 import ActiveEffectChangeInput from "../applications/apps/active-effect-change-input.mjs";
+import { DrawSteelActor } from "./_module.mjs";
 import Filter from "../utils/filter.mjs";
 import TargetedConditionPrompt from "../applications/apps/targeted-condition-prompt.mjs";
 
@@ -116,17 +117,15 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
   shouldApplyChange(change, options) {
     // super is a simple phase check
     if (!super.shouldApplyChange(change, options)) return false;
+
+    // Changes that modify an ability are handled separately and should not get applied to the actor.
+    if (change.modifies === "ability") {
+      this.actor.system._abilityBonuses.push(change);
+      return false;
+    }
+
     if (foundry.utils.isEmpty(change.filter)) return true;
     return new Filter(change.filter).evaluate(options.replacementData);
-  }
-
-  /* -------------------------------------------------- */
-
-  /** @inheritdoc */
-  static applyChange(targetDoc, change, options = {}) {
-    if (typeof change.effect?.system.apply === "function")
-      return change.effect.system.apply(targetDoc, change, options);
-    return super.applyChange(targetDoc, change, options);
   }
 
   /* -------------------------------------------------- */
@@ -322,6 +321,12 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
     // Server migrated
     if (foundry.utils.hasProperty(data, oldExpiry) && (data.duration?.expiry === null)) {
       foundry.utils.setProperty(data, "flags.draw-steel.oldExpiry", data.system.end.type);
+    }
+
+    // 1.3.0 Ability Modifier to Base Effect Migrations
+    if (data.type === "abilityModifier") {
+      data.type = "base";
+      foundry.utils.setProperty(data, "flags.draw-steel.oldAbilityModifierFilters", data.system.filters.keywords);
     }
 
     return super.migrateData(data, options);
