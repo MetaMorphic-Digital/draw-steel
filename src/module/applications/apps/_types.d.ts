@@ -36,7 +36,7 @@ export type CompendiumFilterOptions = {
   documentSubtype: string | null;
 };
 
-export type CompendiumFilterCallback = (filters: BrowserFilterConfiguration) => FilterStatement;
+export type CompendiumFilterCallback = (filters: BrowserFilterConfiguration, options: CompendiumFilterOptions) => FilterStatement;
 
 export type CompendiumFilterVisibility = (filters: BrowserFilterConfiguration, options: CompendiumFilterOptions) => boolean;
 
