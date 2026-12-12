@@ -114,8 +114,10 @@ export default class KitModel extends AdvancementModel {
   /** @inheritdoc */
   async getSheetContext(context) {
     context.weaponOptions = Object.entries(ds.CONFIG.equipment.weapon).map(([value, { label }]) => ({ value, label }));
-    context.armorOptions = Object.entries(ds.CONFIG.equipment.armor).map(([value, { label }]) => ({ value, label }))
-      .filter(entry => ds.CONFIG.equipment.armor[entry.value].kitEquipment);
+    context.armorOptions = Object.entries(ds.CONFIG.equipment.armor).reduce((acc, [value, { label, kitEquipment }]) => {
+      if (kitEquipment) acc.push({ value, label });
+      return acc;
+    }, []);
 
     context.armorLabel = ds.CONFIG.equipment.armor[this.equipment.armor]?.label ?? "";
 

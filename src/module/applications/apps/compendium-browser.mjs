@@ -2,7 +2,7 @@ import Filter from "../../utils/filter.mjs";
 import { systemPath } from "../../constants.mjs";
 
 /**
- * @import { BrowserDocument, BrowserFetchOptions, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, CompendiumFilterOptions, FilterDocumentName, } from "./_types";
+ * @import { BrowserCheckboxFilter, BrowserDocument, BrowserFetchOptions, BrowserFetchResults, BrowserFilterConfiguration, BrowserLockedConfiguration, CompendiumBrowserOptions, CompendiumFilter, CompendiumFilterOptions, FilterDocumentName, } from "./_types";
  * @import DragDrop from "@client/applications/ux/drag-drop.mjs";
  * @import { FilterStatement } from "../../_types".
  */
@@ -94,11 +94,20 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
   static COMPENDIUM_INDEX_PATHS = {
     Actor: [
       "system.monster.level",
+      "system.monster.organization",
+      "system.monster.role",
+      "system.object.role",
+      "system.object.category",
       "system.source.book",
     ],
     Item: [
       "system.identifier",
       "system.source.book",
+      "system.project.goal",
+      "system.goal",
+      "system.points",
+      "system.echelon",
+      "system.equipment",
     ],
     ActiveEffect: [
       "system.project.goal",
@@ -121,7 +130,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
      * @returns {FilterStatement}
      */
     const checkboxFilterStatement = (filters, name, path, allowBlank = false) => {
-      const value = Array.from(DrawSteelCompendiumBrowser._toSetOptions(filters[name]));
+      const value = DrawSteelCompendiumBrowser._toSetOptions(filters[name]);
 
       const isMatch = {
         k: path,
@@ -172,13 +181,136 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     };
 
     return DrawSteelCompendiumBrowser.#FILTERS ??= {
+      // Actors
       monsterLevel: {
-        // TODO: Consider renaming, allowing for other actor types.
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterLevel"),
         type: "range",
         visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "npc"),
         callback: (filters) => rangeFilterStatement(filters, "monsterLevel", "system.monster.level"),
       },
+      monsterOrganization: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterOrganization"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "npc"),
+        callback: (filters) => checkboxFilterStatement(filters, "monsterOrganization", "system.monster.organization"),
+        options: Object.entries(ds.CONFIG.monsters.organizations).map(([value, { label }]) => ({ value, label })),
+      },
+      monsterRole: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.monsterRole"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "npc"),
+        callback: (filters) => checkboxFilterStatement(filters, "monsterRole", "system.monster.role"),
+        options: Object.entries(ds.CONFIG.monsters.roles).map(([value, { label }]) => ({ value, label })),
+      },
+      objectLevel: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.objectLevel"),
+        type: "range",
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "object"),
+        callback: (filters) => rangeFilterStatement(filters, "objectLevel", "system.object.level"),
+      },
+      objectCategory: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.objectCategory"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "object"),
+        callback: (filters) => checkboxFilterStatement(filters, "objectCategory", "system.object.category"),
+        options: Object.entries(ds.CONFIG.objects.categories).map(([value, { label }]) => ({ value, label })),
+      },
+      objectRole: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.objectRole"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Actor") && (options.documentSubtype === "object"),
+        callback: (filters) => checkboxFilterStatement(filters, "objectRole", "system.object.role"),
+        options: Object.entries(ds.CONFIG.objects.roles).map(([value, { label }]) => ({ value, label })),
+      },
+      // Items
+      ancestryPoints: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.ancestryPoints"),
+        type: "range",
+        visible: (filters, options) => (options.documentName === "Item") && (options.documentSubtype === "ancestryTrait"),
+        callback: (filters, options) => rangeFilterStatement(filters, "ancestryPoints", "system.points"),
+        range: [0, 2],
+      },
+      equipmentArmor: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.equipmentArmor"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Item") && (options.documentSubtype === "kit"),
+        callback: (filters, options) => {
+          /** @type {BrowserCheckboxFilter} */
+          const filter = filters.equipmentArmor;
+          const equipment = Object.keys(filter).filter(k => ds.CONFIG.equipment.armor[k].kitEquipment);
+          const value = foundry.utils.objectEntries(filter).some(([k, v]) => (v === 1) && equipment.includes(k))
+            ? equipment.filter(k => filter[k] === 1)
+            : equipment.filter(k => filter[k] !== -1);
+
+          const kitEquipmentStatement = {
+            k: "system.equipment.armor",
+            o: "in",
+            v: value,
+          };
+
+          if (filter.shield) {
+            const shieldStatement = {
+              k: "system.equipment.shield",
+              o: "eq",
+              v: filter.shield === 1,
+            };
+
+            return { and: [kitEquipmentStatement, shieldStatement] };
+          }
+
+          return kitEquipmentStatement;
+        },
+        options: Object.entries(ds.CONFIG.equipment.armor).map(([value, { label }]) => ({ value, label })),
+      },
+      equipmentWeapon: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.equipmentWeapon"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Item") && (options.documentSubtype === "kit"),
+        callback: (filters, options) => {
+          /** @type {BrowserCheckboxFilter} */
+          const filter = filters.equipmentWeapon;
+
+          const hasPositive = foundry.utils.objectValues(filter).some(v => v === 1);
+          const positive = { or: [] };
+          const negative = { not: [] };
+
+          for (const [k, v] of Object.entries(filter)) {
+            const statement = { k: "system.equipment.weapon", o: "contains", v: k };
+            if ((v === 1) || (!hasPositive && (v === 0))) positive.or.push(statement);
+            else if (v === -1) negative.not.push(statement);
+          }
+
+          if (positive.or.length && negative.not.length) return { and: [positive, negative] };
+          else if (positive.or.length) return positive;
+          else return negative;
+        },
+        options: Object.entries(ds.CONFIG.equipment.weapon).map(([value, { label }]) => ({ value, label })),
+      },
+      perkType: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.perkType"),
+        type: "checkboxes",
+        visible: (filters, options) => (options.documentName === "Item") && (options.documentSubtype === "perk"),
+        callback: (filters, options) => checkboxFilterStatement(filters, "perkType", "system.perkType"),
+        options: ds.CONFIG.perks.typeOptions,
+      },
+      rewardEchelon: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.rewardEchelon"),
+        type: "range",
+        visible: (filters, options) => (options.documentName === "Item") && ["title", "treasure"].includes(options.documentSubtype),
+        callback: (filters, options) => rangeFilterStatement(filters, "rewardEchelon", "system.echelon"),
+        range: [1, 4],
+      },
+      projectPoints: {
+        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.projectPoints"),
+        type: "range",
+        visible: (filters, options) => (
+          (options.documentName === "ActiveEffect") ||
+          ((options.documentName === "Item") && ["project", "treasure"].includes(options.documentSubtype))
+        ),
+        callback: (filters, options) =>
+          rangeFilterStatement(filters, "projectPoints", options.documentSubtype === "project" ? "system.goal" : "system.project.goal"),
+      },
+      // Actor + Items
       source: {
         label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.sources"),
         type: "checkboxes",
@@ -186,13 +318,6 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
         callback: (filters) => checkboxFilterStatement(filters, "source", "system.source.book", true),
         options: Object.entries(ds.CONFIG.sourceInfo.books)
           .map(([value, { label, title }]) => ({ value, label: title || label })),
-      },
-      projectPoints: {
-        // TODO: Consider renaming, allowing for other actor types.
-        label: _loc("DRAW_STEEL.COMPENDIUM.BROWSER.FILTERS.projectPoints"),
-        type: "range",
-        visible: (filters, options) => options.documentName === "ActiveEffect",
-        callback: (filters) => rangeFilterStatement(filters, "projectPoints", "system.project.goal"),
       },
     };
   }
@@ -256,7 +381,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
       .map(([, filter]) => filter);
     if (!methods.length) return new Set();
 
-    const filterStatements = methods.map(f => f.callback(filters));
+    const filterStatements = methods.map(f => f.callback(filters, visibleOptions));
 
     if (documentSubtype) filterStatements.push({ k: "type", o: "eq", v: documentSubtype });
 
@@ -787,6 +912,7 @@ export default class DrawSteelCompendiumBrowser extends HandlebarsApplicationMix
     const documentSubtype = target.dataset.documentSubtype;
     if (documentSubtype === this.#documentSubtype) return;
     this.#documentSubtype = documentSubtype;
+    this.#filter = DrawSteelCompendiumBrowser.#baseFilterConfiguration({ documentName: this.#documentName, documentSubtype: this.#documentSubtype });
     this.render({ parts: ["subtypes", "filters", "results"] });
   }
 
