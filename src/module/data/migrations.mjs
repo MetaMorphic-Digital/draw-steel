@@ -485,41 +485,40 @@ function getAbilityModifierMigrationData(effect) {
 
   const systemData = effect.system.toObject();
   const keywordFilters = new Set(effect.getFlag(systemID, "oldAbilityModifierFilters"));
-  if (keywordFilters?.size) {
-    const changeFilter = keywordFilters.reduce((filter, keyword) => {
-      filter.and.push({ k: "item.keywords", o: "contains", v: keyword });
-      return filter;
-    }, { and: [] });
+  const changeFilter = keywordFilters.reduce((filter, keyword) => {
+    filter.and.push({ k: "item.keywords", o: "contains", v: keyword });
+    return filter;
+  }, { and: [] });
 
-    const distanceKeywords = new Set(["melee", "ranged", "area"]);
-    for (const change of systemData.changes) {
-      change.filter = changeFilter;
-      change.modifies = "ability";
+  const distanceKeywords = new Set(["melee", "ranged", "area"]);
+  for (const change of systemData.changes) {
+    if (changeFilter.and.length) change.filter = changeFilter;
+    change.modifies = "ability";
 
-      // Migrate distance keys to new keys.
-      if (change.key === "distance") {
-        const appliedDistanceKeywords = distanceKeywords.intersection(keywordFilters);
-        if (!appliedDistanceKeywords) {
-          change.key = "distance.all";
-          continue;
-        }
+    // Migrate distance keys to new keys.
+    if (change.key === "distance") {
+      const appliedDistanceKeywords = distanceKeywords.intersection(keywordFilters);
+      if (!appliedDistanceKeywords.size) {
+        change.key = "distance.all";
+        continue;
+      }
 
-        // Modify the current change for the first distance keyword. Add new changes for other keywords.
-        const firstKeyword = appliedDistanceKeywords.first();
-        change.key = `distance.${firstKeyword}`;
-        appliedDistanceKeywords.delete(firstKeyword);
+      // Modify the current change for the first distance keyword. Add new changes for other keywords.
+      const firstKeyword = appliedDistanceKeywords.first();
+      change.key = `distance.${firstKeyword}`;
+      appliedDistanceKeywords.delete(firstKeyword);
 
-        for (const keyword of appliedDistanceKeywords) {
-          systemData.changes.push({
-            key: `distance.${keyword}`,
-            type: change.type,
-            value: change.value,
-            filter: change.filter,
-          });
-        }
+      for (const keyword of appliedDistanceKeywords) {
+        systemData.changes.push({
+          key: `distance.${keyword}`,
+          type: change.type,
+          value: change.value,
+          filter: change.filter,
+        });
       }
     }
   }
+
   return { _id: effect.id, type: "base", system: _replace(systemData), "flags.draw-steel.oldAbilityModifierFilters": _del };
 }
 
