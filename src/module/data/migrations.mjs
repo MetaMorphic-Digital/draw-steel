@@ -484,8 +484,8 @@ function getAbilityModifierMigrationData(effect) {
   if (!effect.getFlag(systemID, "oldAbilityModifierFilters")) return;
 
   const systemData = effect.system.toObject();
-  const keywordFilters = effect.getFlag(systemID, "oldAbilityModifierFilters");
-  if (keywordFilters?.length) {
+  const keywordFilters = new Set(effect.getFlag(systemID, "oldAbilityModifierFilters"));
+  if (keywordFilters?.size) {
     const changeFilter = keywordFilters.reduce((filter, keyword) => {
       filter.and.push({
         k: "item.keywords",
@@ -495,9 +495,27 @@ function getAbilityModifierMigrationData(effect) {
       return filter;
     }, { and: [] });
 
+    const distanceKeywords = new Set(["melee", "ranged", "area"]);
     for (const change of systemData.changes) {
       change.filter = changeFilter;
       change.modifies = "ability";
+
+      // Migrate distance keys to new keys and possibly additional changes.
+      if (change.key === "distance") {
+        if (new Set(["melee", "ranged"]).isSubsetOf(keywordFilters)) {
+          change.key = "distance.melee";
+          systemData.changes.push({
+            key: "distance.ranged",
+            type: change.type,
+            value: change.value,
+            filter: change.filter,
+          });
+          continue;
+        }
+
+        const distanceType = distanceKeywords.intersection(keywordFilters).first();
+        if (distanceType) change.key = `distance.${distanceType}`;
+      }
     }
   }
   return { _id: effect.id, type: "base", system: _replace(systemData), "flags.draw-steel.oldAbilityModifierFilters": _del };
