@@ -498,8 +498,13 @@ function getAbilityModifierMigrationData(effect) {
 
       // Migrate distance keys to new keys.
       if (change.key === "distance") {
-        // Modify the current change for the first distance keyword. Add new changes for other keywords.
         const appliedDistanceKeywords = distanceKeywords.intersection(keywordFilters);
+        if (!appliedDistanceKeywords) {
+          change.key = "distance.all";
+          continue;
+        }
+
+        // Modify the current change for the first distance keyword. Add new changes for other keywords.
         const firstKeyword = appliedDistanceKeywords.first();
         change.key = `distance.${firstKeyword}`;
         appliedDistanceKeywords.delete(firstKeyword);
