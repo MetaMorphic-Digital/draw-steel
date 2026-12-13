@@ -487,11 +487,7 @@ function getAbilityModifierMigrationData(effect) {
   const keywordFilters = new Set(effect.getFlag(systemID, "oldAbilityModifierFilters"));
   if (keywordFilters?.size) {
     const changeFilter = keywordFilters.reduce((filter, keyword) => {
-      filter.and.push({
-        k: "item.keywords",
-        o: "contains",
-        v: keyword,
-      });
+      filter.and.push({ k: "item.keywords", o: "contains", v: keyword });
       return filter;
     }, { and: [] });
 
@@ -500,21 +496,22 @@ function getAbilityModifierMigrationData(effect) {
       change.filter = changeFilter;
       change.modifies = "ability";
 
-      // Migrate distance keys to new keys and possibly additional changes.
+      // Migrate distance keys to new keys.
       if (change.key === "distance") {
-        if (new Set(["melee", "ranged"]).isSubsetOf(keywordFilters)) {
-          change.key = "distance.melee";
+        // Modify the current change for the first distance keyword. Add new changes for other keywords.
+        const appliedDistanceKeywords = distanceKeywords.intersection(keywordFilters);
+        const firstKeyword = appliedDistanceKeywords.first();
+        change.key = `distance.${firstKeyword}`;
+        appliedDistanceKeywords.delete(firstKeyword);
+
+        for (const keyword of appliedDistanceKeywords) {
           systemData.changes.push({
-            key: "distance.ranged",
+            key: `distance.${keyword}`,
             type: change.type,
             value: change.value,
             filter: change.filter,
           });
-          continue;
         }
-
-        const distanceType = distanceKeywords.intersection(keywordFilters).first();
-        if (distanceType) change.key = `distance.${distanceType}`;
       }
     }
   }

@@ -233,24 +233,25 @@ export default class AbilityModel extends BaseItemModel {
       const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(replacementData) : true;
       if (!applyBonus) continue;
 
-      if (bonus.key === "distance") {
+      if (bonus.key.startsWith("distance")) {
         // All distance value fields are structured identically so the field can be used regardless of which it actually modifies
         const distanceValueField = this.schema.getField("distance.primary");
+
         switch (this.distance.type) {
           case "melee":
           case "ranged":
-            this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
+            if ((bonus.key === "distance.melee") || (bonus.key === "distance.ranged")) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
             break;
           case "meleeRanged":
-            if (bonus.filters.keywords.has("melee")) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
-            if (bonus.filters.keywords.has("ranged")) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
+            if (bonus.key === "distance.melee") this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
+            if (bonus.key === "distance.ranged") this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
             break;
           case "wall":
           case "cube":
-            this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
+            if (bonus.key === "distance.area") this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
             break;
           case "line":
-            this.distance.tertiary = distanceValueField.applyChange(this.distance.tertiary, this, bonus, { replacementData });
+            if (bonus.key === "distance.area") this.distance.tertiary = distanceValueField.applyChange(this.distance.tertiary, this, bonus, { replacementData });
             break;
           case "aura":
           case "burst":
@@ -261,21 +262,12 @@ export default class AbilityModel extends BaseItemModel {
       }
 
       if (bonus.key.startsWith("damage")) {
-        let applyBonus = true;
-        if (this.keywords.has("melee") && this.keywords.has("ranged")) {
-          // melee & ranged abilities only display one set of bonuses at a time
-          const filterMeleeRanged = bonus.filters.keywords.has("melee") || bonus.filters.keywords.has("ranged");
-          applyBonus = !filterMeleeRanged || bonus.filters.keywords.has(this.damageDisplay);
-        }
-
-        if (applyBonus) {
-          const field = DamagePowerRollEffect.schema.getField(bonus.key);
-          const firstDamageEffect = this.power.effects.documentsByType.damage.sort((a, b) => a.sort - b.sort)[0];
-          // Damage bonuses only apply to the first entry
-          if (!firstDamageEffect || !field) continue;
-          const currentValue = foundry.utils.getProperty(firstDamageEffect, bonus.key);
-          foundry.utils.setProperty(firstDamageEffect, bonus.key, field.applyChange(currentValue, this, bonus, { replacementData }));
-        }
+        const field = DamagePowerRollEffect.schema.getField(bonus.key);
+        const firstDamageEffect = this.power.effects.documentsByType.damage.sort((a, b) => a.sort - b.sort)[0];
+        // Damage bonuses only apply to the first entry
+        if (!firstDamageEffect || !field) continue;
+        const currentValue = foundry.utils.getProperty(firstDamageEffect, bonus.key);
+        foundry.utils.setProperty(firstDamageEffect, bonus.key, field.applyChange(currentValue, this, bonus, { replacementData }));
       }
 
       if (bonus.key.startsWith("forced")) {
@@ -548,6 +540,8 @@ export default class AbilityModel extends BaseItemModel {
     if (this.actor && this.actor.system.characteristics) {
       rollData.chr = this.actor.system.characteristics[this.power.characteristic.key]?.value;
     }
+
+    if (["melee", "ranged", "meleeRanged"].includes(this.distance.type)) rollData.item.rangeMode = this.rangeMode;
   }
 
   /* -------------------------------------------------- */
