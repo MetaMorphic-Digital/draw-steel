@@ -326,6 +326,7 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
     // 1.3.0 Ability Modifier to Base Effect Migrations
     if (data.type === "abilityModifier") {
       data.type = "base";
+      foundry.utils.setProperty(data, "flags.draw-steel.migrateAbilityModifier", true);
       foundry.utils.setProperty(data, "flags.draw-steel.oldAbilityModifierFilters", data.system.filters.keywords);
     }
 

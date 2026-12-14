@@ -237,24 +237,30 @@ export default class AbilityModel extends BaseItemModel {
         // All distance value fields are structured identically so the field can be used regardless of which it actually modifies
         const distanceValueField = this.schema.getField("distance.primary");
 
-        const appliesToMelee = (bonus.key === "distance.melee") || (bonus.key === "distance.all");
-        const appliesToRanged = (bonus.key === "distance.ranged") || (bonus.key === "distance.all");
-        const appliesToArea = (bonus.key === "distance.area") || (bonus.key === "distance.all");
         switch (this.distance.type) {
           case "melee":
           case "ranged":
-            if (appliesToMelee || appliesToRanged) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
+            this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
             break;
-          case "meleeRanged":
-            if (appliesToMelee) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
-            if (appliesToRanged) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
+          case "meleeRanged": {
+            // Evaluate if a melee ranged filter would apply to a melee or ranaged keyword if the opposite keyword weren't there.
+            const evaluateMeleeRangedFilter = (type) => {
+              if (!bonus.filter) return true;
+              // Deep clone so that deleting keywords for testing doesn't modify the source data.
+              const filterData = structuredClone(replacementData);
+              filterData.item.keywords.delete(type === "melee" ? "ranged" : "melee");
+              return new Filter(bonus.filter).evaluate(filterData);
+            };
+            if (evaluateMeleeRangedFilter("melee")) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
+            if (evaluateMeleeRangedFilter("ranged")) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
             break;
+          }
           case "wall":
           case "cube":
-            if (appliesToArea) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
+            this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
             break;
           case "line":
-            if (appliesToArea) this.distance.tertiary = distanceValueField.applyChange(this.distance.tertiary, this, bonus, { replacementData });
+            this.distance.tertiary = distanceValueField.applyChange(this.distance.tertiary, this, bonus, { replacementData });
             break;
           case "aura":
           case "burst":
@@ -544,7 +550,7 @@ export default class AbilityModel extends BaseItemModel {
       rollData.chr = this.actor.system.characteristics[this.power.characteristic.key]?.value;
     }
 
-    if (["melee", "ranged", "meleeRanged"].includes(this.distance.type)) rollData.item.rangeMode = this.rangeMode;
+    rollData.item.rangeMode = this.rangeMode;
   }
 
   /* -------------------------------------------------- */

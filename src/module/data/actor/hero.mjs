@@ -194,9 +194,8 @@ export default class HeroModel extends CreatureModel {
 
     for (const keyword of ["melee", "ranged"]) {
       const bonuses = foundry.utils.flattenObject(kitAbilityBonuses[keyword]);
-      for (let [key, value] of Object.entries(bonuses)) {
+      for (const [key, value] of Object.entries(bonuses)) {
         if (!value) continue;
-        if (key === "distance") key = `distance.${keyword}`;
         const filter = {
           and: [
             { k: "item.keywords", o: "contains", v: keyword },

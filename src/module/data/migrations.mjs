@@ -481,8 +481,6 @@ function shouldMigrateCompendium(pack, types = ["Actor", "Item", "ActiveEffect"]
  * @param {foundry.documents.ActiveEffect} effect   The specific effect to get migration data for.
  */
 function getAbilityModifierMigrationData(effect) {
-  if (!effect.getFlag(systemID, "oldAbilityModifierFilters")) return;
-
   const systemData = effect.system.toObject();
   const keywordFilters = new Set(effect.getFlag(systemID, "oldAbilityModifierFilters"));
   const changeFilter = keywordFilters.reduce((filter, keyword) => {
@@ -490,36 +488,12 @@ function getAbilityModifierMigrationData(effect) {
     return filter;
   }, { and: [] });
 
-  const distanceKeywords = new Set(["melee", "ranged", "area"]);
   for (const change of systemData.changes) {
     if (changeFilter.and.length) change.filter = changeFilter;
     change.modifies = "ability";
-
-    // Migrate distance keys to new keys.
-    if (change.key === "distance") {
-      const appliedDistanceKeywords = distanceKeywords.intersection(keywordFilters);
-      if (!appliedDistanceKeywords.size) {
-        change.key = "distance.all";
-        continue;
-      }
-
-      // Modify the current change for the first distance keyword. Add new changes for other keywords.
-      const firstKeyword = appliedDistanceKeywords.first();
-      change.key = `distance.${firstKeyword}`;
-      appliedDistanceKeywords.delete(firstKeyword);
-
-      for (const keyword of appliedDistanceKeywords) {
-        systemData.changes.push({
-          key: `distance.${keyword}`,
-          type: change.type,
-          value: change.value,
-          filter: change.filter,
-        });
-      }
-    }
   }
 
-  return { _id: effect.id, type: "base", system: _replace(systemData), "flags.draw-steel.oldAbilityModifierFilters": _del };
+  return { _id: effect.id, type: "base", system: _replace(systemData), "flags.draw-steel.migrateAbilityModifier": _del, "flags.draw-steel.oldAbilityModifierFilters": _del };
 }
 
 /* -------------------------------------------------- */
@@ -534,7 +508,7 @@ function migrateAbilityModifierEffects(document, operation) {
 
   // Get migration data for single ActiveEffect when in an ActiveEffect compendium.
   if (document.documentName === "ActiveEffect") {
-    updates.push(getAbilityModifierMigrationData(document));
+    if (document.getFlag(systemID, "migrateAbilityModifier")) updates.push(getAbilityModifierMigrationData(document));
   } else {
     // Migrate the effects collection within an actor or item and the effects within items on an actor.
     const effects = document.effects.filter(effect => effect.getFlag(systemID, "migrateAbilityModifier"));
@@ -545,11 +519,12 @@ function migrateAbilityModifierEffects(document, operation) {
     }
   }
 
-  operation.push({
+  if (updates.length) operation.push({
     updates,
     action: "update",
     documentName: "ActiveEffect",
     parent: document.documentName === "ActiveEffect" ? null : document,
     pack: document.pack,
+    diff: false,
   });
 }
