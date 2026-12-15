@@ -247,7 +247,8 @@ export default class AbilityModel extends BaseItemModel {
             const evaluateMeleeRangedFilter = (type) => {
               if (!bonus.filter) return true;
               // Deep clone so that deleting keywords for testing doesn't modify the source data.
-              const filterData = structuredClone(replacementData);
+              const filterData = { ...replacementData, item: { ...replacementData.item } };
+              filterData.item.keywords = new Set(filterData.item.keywords);
               filterData.item.keywords.delete(type === "melee" ? "ranged" : "melee");
               return new Filter(bonus.filter).evaluate(filterData);
             };
