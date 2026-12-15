@@ -7,6 +7,7 @@ import DamagePowerRollEffect from "../pseudo-documents/power-roll-effects/damage
 import FormulaField from "../fields/formula-field.mjs";
 import PowerRoll from "../../rolls/power.mjs";
 import enrichHTML from "../../utils/enrich-html.mjs";
+import Filter from "../../utils/filter.mjs";
 
 /**
  * @import { EnrichmentOptions } from "@client/applications/ux/text-editor.mjs";
@@ -222,26 +223,39 @@ export default class AbilityModel extends BaseItemModel {
     for (const bonus of (this.actor.system._abilityBonuses ?? [])) {
       if (bonus.key !== "keyword") continue;
       if (bonus.type !== "add") continue;
-      if (!bonus.filters.keywords.isSubsetOf(this.keywords)) continue;
+      const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(replacementData) : true;
+      if (!applyBonus) continue;
 
       this.keywords.add(bonus.value);
     }
 
     for (const bonus of (this.actor.system._abilityBonuses ?? [])) {
-      if (!bonus.filters.keywords.isSubsetOf(this.keywords)) continue;
+      const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(replacementData) : true;
+      if (!applyBonus) continue;
 
-      if (bonus.key === "distance") {
+      if (bonus.key.startsWith("distance")) {
         // All distance value fields are structured identically so the field can be used regardless of which it actually modifies
         const distanceValueField = this.schema.getField("distance.primary");
+
         switch (this.distance.type) {
           case "melee":
           case "ranged":
             this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
             break;
-          case "meleeRanged":
-            if (bonus.filters.keywords.has("melee")) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
-            if (bonus.filters.keywords.has("ranged")) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
+          case "meleeRanged": {
+            // Evaluate if a melee ranged filter would apply to a melee or ranaged keyword if the opposite keyword weren't there.
+            const evaluateMeleeRangedFilter = (type) => {
+              if (!bonus.filter) return true;
+              // Deep clone so that deleting keywords for testing doesn't modify the source data.
+              const filterData = { ...replacementData, item: { ...replacementData.item } };
+              filterData.item.keywords = new Set(filterData.item.keywords);
+              filterData.item.keywords.delete(type === "melee" ? "ranged" : "melee");
+              return new Filter(bonus.filter).evaluate(filterData);
+            };
+            if (evaluateMeleeRangedFilter("melee")) this.distance.primary = distanceValueField.applyChange(this.distance.primary, this, bonus, { replacementData });
+            if (evaluateMeleeRangedFilter("ranged")) this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
             break;
+          }
           case "wall":
           case "cube":
             this.distance.secondary = distanceValueField.applyChange(this.distance.secondary, this, bonus, { replacementData });
@@ -258,21 +272,12 @@ export default class AbilityModel extends BaseItemModel {
       }
 
       if (bonus.key.startsWith("damage")) {
-        let applyBonus = true;
-        if (this.keywords.has("melee") && this.keywords.has("ranged")) {
-          // melee & ranged abilities only display one set of bonuses at a time
-          const filterMeleeRanged = bonus.filters.keywords.has("melee") || bonus.filters.keywords.has("ranged");
-          applyBonus = !filterMeleeRanged || bonus.filters.keywords.has(this.damageDisplay);
-        }
-
-        if (applyBonus) {
-          const field = DamagePowerRollEffect.schema.getField(bonus.key);
-          const firstDamageEffect = this.power.effects.documentsByType.damage.sort((a, b) => a.sort - b.sort)[0];
-          // Damage bonuses only apply to the first entry
-          if (!firstDamageEffect || !field) continue;
-          const currentValue = foundry.utils.getProperty(firstDamageEffect, bonus.key);
-          foundry.utils.setProperty(firstDamageEffect, bonus.key, field.applyChange(currentValue, this, bonus, { replacementData }));
-        }
+        const field = DamagePowerRollEffect.schema.getField(bonus.key);
+        const firstDamageEffect = this.power.effects.documentsByType.damage.sort((a, b) => a.sort - b.sort)[0];
+        // Damage bonuses only apply to the first entry
+        if (!firstDamageEffect || !field) continue;
+        const currentValue = foundry.utils.getProperty(firstDamageEffect, bonus.key);
+        foundry.utils.setProperty(firstDamageEffect, bonus.key, field.applyChange(currentValue, this, bonus, { replacementData }));
       }
 
       if (bonus.key.startsWith("forced")) {
@@ -545,6 +550,8 @@ export default class AbilityModel extends BaseItemModel {
     if (this.actor && this.actor.system.characteristics) {
       rollData.chr = this.actor.system.characteristics[this.power.characteristic.key]?.value;
     }
+
+    rollData.item.rangeMode = this.rangeMode;
   }
 
   /* -------------------------------------------------- */

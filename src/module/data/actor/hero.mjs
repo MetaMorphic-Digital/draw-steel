@@ -196,13 +196,18 @@ export default class HeroModel extends CreatureModel {
       const bonuses = foundry.utils.flattenObject(kitAbilityBonuses[keyword]);
       for (const [key, value] of Object.entries(bonuses)) {
         if (!value) continue;
+        const filter = {
+          and: [
+            { k: "item.keywords", o: "contains", v: keyword },
+            { k: "item.keywords", o: "contains", v: "weapon" },
+          ],
+        };
+        if (key.startsWith("damage")) filter.and.push({ k: "item.rangeMode", o: "eq", v: keyword });
+
         this._abilityBonuses.push({
-          key, value,
+          key, filter, value,
           type: "add",
           priority: 0,
-          filters: {
-            keywords: new Set([keyword, "weapon"]),
-          },
         });
       }
     }

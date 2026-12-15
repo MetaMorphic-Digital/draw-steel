@@ -5,6 +5,7 @@ import DamagePowerRollEffect from "../pseudo-documents/power-roll-effects/damage
 import DamageRoll from "../../rolls/damage.mjs";
 import DrawSteelChatMessage from "../../documents/chat-message.mjs";
 import SourceModel from "../models/source.mjs";
+import Filter from "../../utils/filter.mjs";
 
 /**
  * @import { DrawSteelActor, DrawSteelItem } from "../../documents/_module.mjs";
@@ -242,7 +243,9 @@ export default class RetainerModel extends CreatureModel {
       const field = DamagePowerRollEffect.schema.getField("damage.bonuses.value");
       for (const bonus of this._abilityBonuses) {
         if (bonus.key !== "damage.bonuses.value") continue;
-        if (!bonus.filters.keywords.isSubsetOf(freeStrike.keywords)) continue;
+        const evaluationData = { ...replacementData, item: { keywords: freeStrike.keywords } };
+        const applyBonus = bonus.filter ? new Filter(bonus.filter).evaluate(evaluationData) : true;
+        if (!applyBonus) continue;
         foundry.utils.setProperty(freeStrike, "value", field.applyChange(freeStrike.value, this, bonus, { replacementData }));
       }
     }
