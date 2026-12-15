@@ -85,7 +85,7 @@
     {
       "name": "Melee Distance",
       "img": "icons/creatures/abilities/fang-tooth-blood-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monster-features.Item.RH6V51t5pOjiiaDg",
       "transfer": false,
       "_id": "s1V8gqfveELsVhW2",
@@ -96,11 +96,15 @@
             "type": "add",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "ThyUqDRvccKOiGAB",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"melee\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -112,11 +116,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "melee",
-            "weapon"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -135,9 +137,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1788955967473,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -150,7 +152,7 @@
     {
       "name": "Strike Bonus",
       "img": "icons/creatures/abilities/fang-tooth-blood-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monster-features.Item.RH6V51t5pOjiiaDg",
       "transfer": false,
       "_id": "AqJYaByUrjhR3PeJ",
@@ -161,25 +163,35 @@
             "type": "add",
             "value": 5,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "2mL0oF3uWZ0ZuBMY",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier2.value",
             "type": "add",
             "value": 5,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "bb9e8nGTbJIZ7c7B",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier3.value",
             "type": "add",
             "value": 5,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "0ok6UopVpxbfq29M",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -191,10 +203,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "strike"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -213,9 +224,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1788956004394,
         "modifiedTime": null,
         "lastModifiedBy": null,

@@ -28,17 +28,13 @@
     {
       "name": "Sanctified",
       "img": "icons/weapons/polearms/spear-hooked-broad.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.classes.Item.KB5V93FFPGUKc9Vp",
       "_id": "Eld5ShhDofIy0cgA",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -46,7 +42,10 @@
             "value": 3,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "1TEcivVpcLpnTHPe",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -58,6 +57,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -77,9 +80,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1760685245175,
         "modifiedTime": null,
         "lastModifiedBy": null

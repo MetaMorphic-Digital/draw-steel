@@ -26,7 +26,7 @@
     {
       "name": "Stamina Bonus",
       "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.classes.Item.Zd9UX2zuL2fpRh44",
       "_id": "O6DoKhSpUgE88ppC",
       "system": {
@@ -36,11 +36,14 @@
             "type": "add",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "lpgku6r6cGNvdFNe",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -52,8 +55,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -73,9 +77,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1788442074028,
         "modifiedTime": null,
         "lastModifiedBy": null,

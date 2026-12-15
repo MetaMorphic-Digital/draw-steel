@@ -482,7 +482,7 @@
     {
       "name": "Stone (Damage Bonus)",
       "img": "icons/commodities/stone/paver-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monsters.Actor.kIv17sAtEn9ppJCy",
       "disabled": true,
       "_id": "DCNWGZgxsd62GHUP",
@@ -493,25 +493,35 @@
             "type": "add",
             "value": "1d3",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "7WwBnH8cvp1iGHmP",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier2.value",
             "type": "add",
             "value": "1d3",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "8axyFeq8mwrg005q",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier3.value",
             "type": "add",
             "value": "1d3",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "9aXcMRHzIM6D4lJ7",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -523,10 +533,9 @@
             "kind": "weapon"
           }
         },
-        "filters": {
-          "keywords": [
-            "area"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": {
@@ -552,9 +561,9 @@
       "sort": 100000,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1776831933575,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -713,7 +722,7 @@
     {
       "name": "Metal (Damage Bonus)",
       "img": "icons/commodities/metal/ingot-steel.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monsters.Actor.kIv17sAtEn9ppJCy",
       "disabled": true,
       "_id": "p3vO0mjEIIKfp8gg",
@@ -724,25 +733,35 @@
             "type": "add",
             "value": "1d6",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "NPfnOqUzOgVsw1KH",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier2.value",
             "type": "add",
             "value": "1d6",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "ROhr52Us2bVLyT61",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier3.value",
             "type": "add",
             "value": "1d6",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "ye1DmT4IKYMh4WnK",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"area\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -754,10 +773,9 @@
             "kind": "weapon"
           }
         },
-        "filters": {
-          "keywords": [
-            "area"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": {
@@ -783,9 +801,9 @@
       "sort": 400000,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1776833050582,
         "modifiedTime": null,
         "lastModifiedBy": null,

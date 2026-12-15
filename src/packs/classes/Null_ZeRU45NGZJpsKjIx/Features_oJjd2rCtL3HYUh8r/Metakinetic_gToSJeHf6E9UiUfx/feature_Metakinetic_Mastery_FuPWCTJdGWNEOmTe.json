@@ -26,7 +26,7 @@
     {
       "name": "12 Insight",
       "img": "icons/magic/air/wind-vortex-swirl-purple.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.classes.Item.FuPWCTJdGWNEOmTe",
       "disabled": true,
       "_id": "QsEM89Tw4CPTmPx5",
@@ -37,25 +37,32 @@
             "type": "add",
             "value": "@I",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "anUL5J5dwB3QIFf8",
+            "modifies": "ability"
           },
           {
             "key": "forced.bonuses.pull",
             "type": "add",
             "value": "@I",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "qx9IxPSJDdkwF44U",
+            "modifies": "ability"
           },
           {
             "key": "forced.bonuses.slide",
             "type": "add",
             "value": "@I",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "vewjvoOxb0FNfAUg",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -67,8 +74,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -87,9 +95,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.365",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.2",
+        "systemVersion": "1.3",
         "createdTime": 1785947368057,
         "modifiedTime": null,
         "lastModifiedBy": null,

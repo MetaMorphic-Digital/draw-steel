@@ -7,18 +7,13 @@
     {
       "name": "Steeltongue (1st level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.SiqEmGIhvuSSqAdT",
       "_id": "nJ9MYGEomO7YaOI5",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "melee",
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -26,7 +21,10 @@
             "value": 1,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "ttSTU0i2tqXogL5f",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"melee\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -38,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -57,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764266748278,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -72,18 +74,13 @@
     {
       "name": "Steeltongue (5th level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.SiqEmGIhvuSSqAdT",
       "_id": "e2xrqs5xBB6BobEn",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "melee",
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -91,7 +88,10 @@
             "value": 2,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "XyuJMOod6vzdn48s",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"melee\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -103,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -122,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764266759125,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -137,18 +141,13 @@
     {
       "name": "Steeltongue (9th level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.SiqEmGIhvuSSqAdT",
       "_id": "Rp4ctqXRpuLHvWpZ",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "melee",
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -156,7 +155,10 @@
             "value": 3,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "JdazkyOoqGn5Nrr3",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"melee\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -168,6 +170,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -187,9 +193,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764266767179,
         "modifiedTime": null,
         "lastModifiedBy": null

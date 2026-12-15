@@ -555,18 +555,14 @@
     {
       "name": "With Captain",
       "img": "icons/skills/social/intimidation-impressing.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Actor.LvmfQydzV1wMHHla",
       "disabled": true,
       "_id": "Xh3lEPdVbogl48ar",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -574,7 +570,10 @@
             "value": 5,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "ArfRg9zkdjyRgbZs",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -586,6 +585,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "duration": {
@@ -604,9 +607,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "lastModifiedBy": null,
         "modifiedTime": null,
         "createdTime": 1778620830718

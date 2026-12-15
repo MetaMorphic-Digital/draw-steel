@@ -39,17 +39,13 @@
     {
       "name": "Bracers of Strife",
       "img": "icons/equipment/wrist/bracer-armored-steel-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Item.xCTpmPYoKCMgDCCA",
       "_id": "CwW0TRA9i5xghqXe",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -57,14 +53,20 @@
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": 0
+            "priority": 0,
+            "_id": "GdUF9HEQ4RKAkNHA",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           },
           {
             "key": "forced.bonuses.push",
             "type": "add",
             "value": 1,
             "phase": "initial",
-            "priority": 0
+            "priority": 0,
+            "_id": "S7ECtJq5mEcSF23O",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -76,6 +78,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -95,9 +101,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "lastModifiedBy": null,
         "modifiedTime": null,
         "createdTime": 1774889983992

@@ -7,18 +7,13 @@
     {
       "name": "Words Become Wonders at Next Breath (1st level)(magic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "_id": "ti0uttMJqIBuwnJ1",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -26,7 +21,10 @@
             "value": 3,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "c0aiefVHPryhJzrz",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -38,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -57,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191815319,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -72,18 +74,13 @@
     {
       "name": "Words Become Wonders at Next Breath (5th level)(magic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "_id": "nzgyzMIBjEr6q41T",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -91,7 +88,10 @@
             "value": 5,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "XjzQikZ1MEGu6WuO",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -103,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -122,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191823256,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -137,18 +141,13 @@
     {
       "name": "Words Become Wonders at Next Breath (9th level)(magic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "_id": "lhO3ZDr24ANbiHbR",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [],
         "project": {
@@ -160,6 +159,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -179,9 +182,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191836391,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -194,17 +197,12 @@
     {
       "name": "Words Become Wonders at Next Breath (1st level)(psionic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -212,7 +210,10 @@
             "value": 3,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "ZzmC5IBuCrPmaatk",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -224,6 +225,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -242,9 +247,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC.ActiveEffect.ti0uttMJqIBuwnJ1",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764192191173,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -266,17 +271,12 @@
     {
       "name": "Words Become Wonders at Next Breath (5th level)(psionic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -284,7 +284,10 @@
             "value": 5,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "yPVICgnP3Ic963vn",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -296,6 +299,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -314,9 +321,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC.ActiveEffect.nzgyzMIBjEr6q41T",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764192192711,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -338,17 +345,12 @@
     {
       "name": "Words Become Wonders at Next Breath (9th level)(psionic)",
       "img": "icons/sundries/books/book-embossed-clasp-gold-brown.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [],
         "project": {
@@ -360,6 +362,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -378,9 +384,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.jCDPFvSYrk7qW0TC.ActiveEffect.lhO3ZDr24ANbiHbR",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764192194017,
         "modifiedTime": null,
         "lastModifiedBy": null

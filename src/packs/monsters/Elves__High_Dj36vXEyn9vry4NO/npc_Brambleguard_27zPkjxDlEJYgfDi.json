@@ -210,7 +210,7 @@
         {
           "name": "Enchanted Weapons",
           "img": "icons/skills/melee/strike-polearm-glowing-white.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monsters.Actor.27zPkjxDlEJYgfDi.Item.HMLc9gvez0NIpd0h",
           "transfer": false,
           "_id": "dxGDXwYVNIZtyCjm",
@@ -221,11 +221,15 @@
                 "type": "add",
                 "value": "magic",
                 "phase": "initial",
-                "priority": null
+                "priority": null,
+                "_id": "w9D0gcJ2RSW64jRE",
+                "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+                "modifies": "ability"
               }
             ],
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "project": {
               "prerequisites": "",
@@ -237,10 +241,9 @@
                 "display": ""
               }
             },
-            "filters": {
-              "keywords": [
-                "weapon"
-              ]
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -261,9 +264,9 @@
           "_stats": {
             "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.2",
+            "systemVersion": "1.3",
             "createdTime": 1785950817937,
-            "modifiedTime": 1796684646329,
+            "modifiedTime": 1797364285163,
             "lastModifiedBy": null,
             "compendiumSource": null,
             "duplicateSource": null,

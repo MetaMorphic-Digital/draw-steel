@@ -7,17 +7,13 @@
     {
       "name": "Blade of the Luxurious Fop (1st level)",
       "img": "icons/weapons/swords/sword-winged-pink.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.aNk5L9frcFQ7cjKQ",
       "_id": "oFmMGt1u5hiRPxzn",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -25,7 +21,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "w5EYFeLgMzJQoMo2",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -37,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -56,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764265458105,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -71,17 +74,13 @@
     {
       "name": "Blade of the Luxurious Fop (5th level)",
       "img": "icons/weapons/swords/sword-winged-pink.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.aNk5L9frcFQ7cjKQ",
       "_id": "d96Cr1UPJmuEQ08q",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -89,7 +88,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "Xk0hJ9sbseqUgGp3",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -101,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -120,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764265465962,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -135,17 +141,13 @@
     {
       "name": "Blade of the Luxurious Fop (9th level)",
       "img": "icons/weapons/swords/sword-winged-pink.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.aNk5L9frcFQ7cjKQ",
       "_id": "PysYbqiNYMZB2SCc",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -153,7 +155,10 @@
             "value": 3,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "fIC25o9iS7Ck73VH",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -165,6 +170,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -184,9 +193,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764265472300,
         "modifiedTime": null,
         "lastModifiedBy": null

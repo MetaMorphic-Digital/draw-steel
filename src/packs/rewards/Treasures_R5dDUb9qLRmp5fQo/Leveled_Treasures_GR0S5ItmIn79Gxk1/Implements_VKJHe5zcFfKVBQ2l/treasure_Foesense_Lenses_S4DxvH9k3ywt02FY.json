@@ -7,17 +7,13 @@
     {
       "name": "Foesense Lenses (1st level)(magic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "_id": "HFmVFl0hY07EFsJN",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -25,7 +21,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "yXOJTCLhnEVrpJt4",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -37,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -56,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191220397,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -71,17 +74,13 @@
     {
       "name": "Foesense Lenses (5th level)(magic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "_id": "XwaIdhnGrSZkrEus",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -89,7 +88,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "qS88eyVliVoPZkcl",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -101,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -120,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191229362,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -135,17 +141,13 @@
     {
       "name": "Foesense Lenses (9th level)(magic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "_id": "TAmcQ2CVqY7uaEs9",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -153,7 +155,10 @@
             "value": 3,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "stS5TEEEfkGmWsdg",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -165,6 +170,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -184,9 +193,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191241331,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -199,16 +208,12 @@
     {
       "name": "Foesense Lenses (1st level)(psionic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -216,7 +221,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "o2YtPZhHOLugpau6",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -228,6 +236,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -246,9 +258,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY.ActiveEffect.HFmVFl0hY07EFsJN",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191378586,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -270,16 +282,12 @@
     {
       "name": "Foesense Lenses (9th level)(psionic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -287,7 +295,10 @@
             "value": 3,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "J8I656yhFtWb07na",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -299,6 +310,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -317,9 +332,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY.ActiveEffect.TAmcQ2CVqY7uaEs9",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191380512,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -341,16 +356,12 @@
     {
       "name": "Foesense Lenses (5th level)(psionic)",
       "img": "icons/equipment/head/goggles-leather-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -358,7 +369,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "HKrIRqPIMgiXgH72",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -370,6 +384,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -388,9 +406,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.S4DxvH9k3ywt02FY.ActiveEffect.XwaIdhnGrSZkrEus",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191381318,
         "modifiedTime": null,
         "lastModifiedBy": null

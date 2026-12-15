@@ -26,18 +26,13 @@
     {
       "name": "Enchantment of Distance",
       "img": "icons/magic/lightning/bolt-strike-beam-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.classes.Item.EZF0Q6jDzKyQBYAE",
       "_id": "IEo6sFXfeoZmUUFe",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic",
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -45,7 +40,10 @@
             "value": 2,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "kHZx81krrZsE7hIf",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -57,6 +55,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -76,9 +78,9 @@
         "compendiumSource": "Item.MMxRPLRD7VzNUed3.ActiveEffect.25SaIaDvWmrJqBJF",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1755826273649,
         "modifiedTime": null,
         "lastModifiedBy": null

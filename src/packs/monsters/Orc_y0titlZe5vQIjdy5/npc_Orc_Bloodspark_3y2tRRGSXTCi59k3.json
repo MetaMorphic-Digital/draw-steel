@@ -915,7 +915,7 @@
     {
       "name": "With Captain",
       "img": "icons/skills/social/intimidation-impressing.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monsters.Actor.3y2tRRGSXTCi59k3",
       "_id": "yapMPLoj2o1JI6Hz",
       "system": {
@@ -925,25 +925,32 @@
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "RrU4QkVuyfTYQMd7",
+            "modifies": "ability"
           },
           {
             "key": "forced.bonuses.pull",
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "1X2sse1agotK2imc",
+            "modifies": "ability"
           },
           {
             "key": "forced.bonuses.slide",
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "8iUtyTvyYndsq6Am",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -955,8 +962,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -985,7 +993,7 @@
       "_stats": {
         "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1796685033810,
         "modifiedTime": null,
         "lastModifiedBy": null,

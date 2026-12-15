@@ -63,7 +63,7 @@
     {
       "name": "Potency Reduction",
       "img": "icons/magic/defensive/barrier-shield-dome-pink.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.abilities.Item.4e6uHozJPeiF4lMy",
       "transfer": false,
       "_id": "0OMzJvPqF11x4lcj",
@@ -74,11 +74,14 @@
             "type": "subtract",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "ovWrGzx8YOPZ5if3",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -90,8 +93,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -110,9 +114,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.365",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.2",
+        "systemVersion": "1.3",
         "createdTime": 1785951140208,
         "modifiedTime": null,
         "lastModifiedBy": null,

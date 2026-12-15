@@ -500,16 +500,14 @@
         {
           "name": "Smoke Bomb (tier 1)",
           "img": "icons/magic/air/air-pressure-shield-blue.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monsters.Actor.ycWoupV81malUwP4.Item.mi1jifpHDSf8S8uj",
           "transfer": false,
           "_id": "Rr0TMnYb7VdGEIwN",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": []
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -517,7 +515,9 @@
                 "value": 2,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "htSUfIeGeTeTp2hC",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -529,6 +529,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -547,11 +551,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "createdTime": 1770771292142,
-            "modifiedTime": 1779886286742,
+            "modifiedTime": 1797364285479,
             "lastModifiedBy": null
           },
           "start": null,
@@ -562,16 +566,14 @@
         {
           "name": "Smoke Bomb (tier 2)",
           "img": "icons/magic/air/air-pressure-shield-blue.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monsters.Actor.ycWoupV81malUwP4.Item.mi1jifpHDSf8S8uj",
           "transfer": false,
           "_id": "pEnGYnYNPTycPl9M",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": []
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -579,7 +581,9 @@
                 "value": 1,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "UPeTFClf02whjc08",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -591,6 +595,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -609,11 +617,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "createdTime": 1770771319960,
-            "modifiedTime": 1779886286743,
+            "modifiedTime": 1797364285479,
             "lastModifiedBy": null
           },
           "start": null,

@@ -457,26 +457,6 @@ export async function migrateActorItems(actorCollection) {
 /* -------------------------------------------------- */
 
 /**
- * Determine whether a compendium pack should be migrated during `migrateWorld`.
- * @param {CompendiumCollection} pack
- * @param {string[]} [types=["Actor", "Item", "ActiveEffect"]] Document names to migrate.
- * @returns {boolean}
- */
-function shouldMigrateCompendium(pack, types = ["Actor", "Item", "ActiveEffect"]) {
-  if (!types.includes(pack.documentName)) return false;
-
-  // World compendiums should all be migrated, system ones should never by migrated
-  if (pack.metadata.packageType === "world") return true;
-  if (pack.metadata.packageType === "system") return false;
-
-  // Module compendiums should only be migrated if they don't have a download or manifest URL
-  const module = game.modules.get(pack.metadata.packageName);
-  return !module.download && !module.manifest;
-}
-
-/* -------------------------------------------------- */
-
-/**
  * Get the update data needed to migrate a specific Active Effect.
  * @param {foundry.documents.ActiveEffect} effect   The specific effect to get migration data for.
  */
@@ -503,7 +483,7 @@ function getAbilityModifierMigrationData(effect) {
  * @param {foundry.documents.Actor | foundry.documents.Item | foundry.documents.ActiveEffect} document   The effect or parent document to migrate. If it's an actor, modify the effects in its items as well.
  * @param {DatabaseWriteOperation[]} operation                                                           An operation array to push to.
  */
-function migrateAbilityModifierEffects(document, operation) {
+export function migrateAbilityModifierEffects(document, operation) {
   const updates = [];
 
   // Get migration data for single ActiveEffect when in an ActiveEffect compendium.
@@ -527,4 +507,24 @@ function migrateAbilityModifierEffects(document, operation) {
     pack: document.pack,
     diff: false,
   });
+}
+
+/* -------------------------------------------------- */
+
+/**
+ * Determine whether a compendium pack should be migrated during `migrateWorld`.
+ * @param {CompendiumCollection} pack
+ * @param {string[]} [types=["Actor", "Item", "ActiveEffect"]] Document names to migrate.
+ * @returns {boolean}
+ */
+function shouldMigrateCompendium(pack, types = ["Actor", "Item", "ActiveEffect"]) {
+  if (!types.includes(pack.documentName)) return false;
+
+  // World compendiums should all be migrated, system ones should never by migrated
+  if (pack.metadata.packageType === "world") return true;
+  if (pack.metadata.packageType === "system") return false;
+
+  // Module compendiums should only be migrated if they don't have a download or manifest URL
+  const module = game.modules.get(pack.metadata.packageName);
+  return !module.download && !module.manifest;
 }
