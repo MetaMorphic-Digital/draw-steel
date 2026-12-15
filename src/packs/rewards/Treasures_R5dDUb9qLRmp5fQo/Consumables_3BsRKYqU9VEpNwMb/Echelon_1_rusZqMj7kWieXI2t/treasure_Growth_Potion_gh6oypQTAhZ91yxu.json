@@ -128,18 +128,14 @@
     {
       "name": "Growth Potion",
       "img": "icons/consumables/potions/round-decorated-snake-green.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.gh6oypQTAhZ91yxu",
       "disabled": true,
       "_id": "Bxpt1cQjVxJzkmAv",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -147,7 +143,10 @@
             "value": 2,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "ztFPsgK6zMqm6fPT",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -159,6 +158,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "duration": {
@@ -177,9 +180,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1757914557229,
         "modifiedTime": null,
         "lastModifiedBy": null

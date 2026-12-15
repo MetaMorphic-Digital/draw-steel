@@ -955,18 +955,14 @@
         {
           "name": "Overdrive (Damage)",
           "img": "icons/magic/unholy/orb-swirling-teal.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Actor.I5KWGHvhtXXbRqVt.Item.kTF7nL9m6qDMjyZ3",
           "transfer": false,
           "_id": "Imfv5uj4pCikQdwu",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": [
-                "strike"
-              ]
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -974,7 +970,10 @@
                 "value": 5,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "nruUv6ChvDKtZQ0i",
+                "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -986,6 +985,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -1004,11 +1007,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "lastModifiedBy": null,
-            "modifiedTime": 1779886276882,
+            "modifiedTime": 1797364285188,
             "createdTime": 1779886276882
           },
           "start": null,

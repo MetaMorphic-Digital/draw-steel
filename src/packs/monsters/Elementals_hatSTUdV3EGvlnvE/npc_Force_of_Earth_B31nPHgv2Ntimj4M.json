@@ -965,17 +965,13 @@
         {
           "name": "Convocation of Chaos (Strike)",
           "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monster-features.Item.vDtUjuLPjntj32co",
           "_id": "oOlOeEi6rpWKvkJ4",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": [
-                "strike"
-              ]
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -983,7 +979,10 @@
                 "value": 5,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "Xmg3z0S9Lht3zK5F",
+                "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -995,6 +994,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": true,
@@ -1014,11 +1017,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "lastModifiedBy": null,
-            "modifiedTime": 1779886277710,
+            "modifiedTime": 1797364285221,
             "createdTime": 1774890078841
           },
           "start": null,

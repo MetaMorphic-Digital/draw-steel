@@ -62,7 +62,7 @@
     {
       "name": "Careful Observation - Edge on Next Strike",
       "img": "icons/magic/perception/eye-ringed-green.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.abilities.Item.ohYyQGWF3FCOFUVE",
       "transfer": false,
       "_id": "Sa6eSxZfyUYO4K1r",
@@ -73,11 +73,15 @@
             "type": "add",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "tuBGx37eKirHwobZ",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"strike\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -89,10 +93,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "strike"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -111,9 +114,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.363",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1779650468525,
         "modifiedTime": null,
         "lastModifiedBy": null,

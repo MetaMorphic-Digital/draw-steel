@@ -63,7 +63,7 @@
     {
       "name": "Blessing of Fate and Destiny (Roll high on Abilities)",
       "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.abilities.Item.tpEhMJt2yZATNnlo",
       "transfer": false,
       "_id": "8KJs69qTpATXEdF8",
@@ -74,7 +74,9 @@
             "type": "upgrade",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "qLt0Stvc9rjFnl7S",
+            "modifies": "ability"
           }
         ],
         "end": {
@@ -91,8 +93,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -111,9 +114,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.368",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789656172221,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -126,7 +129,7 @@
     {
       "name": "Blessing of Fate and Destiny (Roll low on Abilities)",
       "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.abilities.Item.tpEhMJt2yZATNnlo",
       "transfer": false,
       "_id": "QrJNl411MJpTax3K",
@@ -137,14 +140,18 @@
             "type": "upgrade",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "3KcpIQedUQuXAiGR",
+            "modifies": "ability"
           },
           {
             "key": "power.roll.dice.mode",
             "type": "override",
             "value": "kl",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "SWOkNh56Eebpg0lT",
+            "modifies": "ability"
           }
         ],
         "end": {
@@ -161,8 +168,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -181,9 +189,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.368",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789656268388,
         "modifiedTime": null,
         "lastModifiedBy": null,

@@ -1399,18 +1399,14 @@
         {
           "name": "Exposed Crux",
           "img": "icons/magic/nature/root-vines-knot-brown.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Actor.yYkJ1SSQRMAOU2IG.Item.x5y0pJkJrLHuqW9r",
           "transfer": false,
           "_id": "FBlwLn4umUPrTDcC",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": [
-                "melee"
-              ]
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -1418,7 +1414,10 @@
                 "value": 5,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "6crvyw1sNeirLyOM",
+                "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"melee\"}]}",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -1430,6 +1429,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -1448,12 +1451,12 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "lastModifiedBy": null,
             "createdTime": 1779886280616,
-            "modifiedTime": 1779886280616
+            "modifiedTime": 1797364285321
           },
           "start": null,
           "showIcon": 1,

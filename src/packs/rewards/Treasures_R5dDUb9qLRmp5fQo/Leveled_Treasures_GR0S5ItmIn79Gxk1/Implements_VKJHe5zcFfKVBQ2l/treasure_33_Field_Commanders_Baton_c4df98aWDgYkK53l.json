@@ -42,7 +42,7 @@
     {
       "name": "33 Field Commanders Baton (1st Level, Supernatural)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "LBxbimfoEhLimrEC",
@@ -53,11 +53,15 @@
             "type": "upgrade",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "0XFI8DQJ4CstXXrr",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -69,11 +73,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "magic",
-            "psionic"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -92,9 +94,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789514890400,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -107,7 +109,7 @@
     {
       "name": "33 Field Commanders Baton (5th Level, Supernatural)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "iIsNUkIuU0ub2TQq",
@@ -118,11 +120,15 @@
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "MqbbUPzbLmqM9eKx",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -134,11 +140,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "magic",
-            "psionic"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -157,9 +161,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515017826,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -172,7 +176,7 @@
     {
       "name": "33 Field Commanders Baton (9th Level, Supernatural)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "jyP9Rc76iJPoVrHF",
@@ -183,11 +187,14 @@
             "type": "upgrade",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "kHY90PN1tmr6BDsM",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -199,8 +206,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -219,9 +227,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515091684,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -234,7 +242,7 @@
     {
       "name": "33 Field Commanders Baton (1st Level, Tactician)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "lKwUh1Xp52CxnYGb",
@@ -245,11 +253,15 @@
             "type": "upgrade",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "dWQuKO2FcaeimTxy",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -261,10 +273,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -283,9 +294,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515133452,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -298,7 +309,7 @@
     {
       "name": "33 Field Commanders Baton (5th Level, Tactician)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "azjykId1KwK9wqjo",
@@ -309,11 +320,15 @@
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "B2XtvpV4rt22OBwd",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -325,10 +340,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -347,9 +361,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515172974,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -362,7 +376,7 @@
     {
       "name": "33 Field Commanders Baton (9th Level, Tactician)",
       "img": "icons/commodities/cloth/ribbon-red.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.c4df98aWDgYkK53l",
       "disabled": true,
       "_id": "IBIHqC1JPfduvDvv",
@@ -373,11 +387,15 @@
             "type": "upgrade",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "vgR6zYxlA1Omp4Nl",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -389,10 +407,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -411,9 +428,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515224239,
         "modifiedTime": null,
         "lastModifiedBy": null,

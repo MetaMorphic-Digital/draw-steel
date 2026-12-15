@@ -28,18 +28,14 @@
     {
       "name": "Prayer of Destruction",
       "img": "icons/magic/fire/flame-burning-building.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.classes.Item.ELmjh5zCJIQDHq07",
       "transfer": true,
       "_id": "qaNtQJSpDVddWNnS",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -47,7 +43,10 @@
             "value": 1,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "pLDuQiOnTNK7qYoU",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -59,6 +58,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -77,9 +80,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1755915139054,
         "modifiedTime": null,
         "lastModifiedBy": null

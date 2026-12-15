@@ -26,17 +26,13 @@
     {
       "name": "Projectile",
       "img": "icons/creatures/abilities/dragon-breath-purple.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monster-features.Item.frwNYQEs4mg8vHgS",
       "_id": "bY48bJNMC4IShGMd",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -44,7 +40,10 @@
             "value": 10,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "DduSIUz0ZJDWK1us",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -56,6 +55,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -75,9 +78,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1757722509203,
         "modifiedTime": null,
         "lastModifiedBy": null

@@ -117,16 +117,14 @@
     {
       "name": "Rampage Damage Bonus",
       "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.monster-features.Item.idA5w30OnHM2AQpF",
       "disabled": true,
       "_id": "fBEKoTahYc1lmsMY",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": []
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -134,7 +132,9 @@
             "value": 5,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "ehe9mFY54bhWwtV8",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -146,6 +146,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "duration": {
@@ -164,9 +168,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1755965430023,
         "modifiedTime": null,
         "lastModifiedBy": null

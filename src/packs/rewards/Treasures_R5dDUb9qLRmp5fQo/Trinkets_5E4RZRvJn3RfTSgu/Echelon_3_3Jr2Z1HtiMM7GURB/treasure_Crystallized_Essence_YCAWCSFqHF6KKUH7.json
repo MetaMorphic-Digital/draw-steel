@@ -100,7 +100,7 @@
     {
       "name": "Magic Range Increase",
       "img": "icons/commodities/gems/pearl-storm.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.YCAWCSFqHF6KKUH7",
       "_id": "8WqKArDBmBhCGcTg",
       "system": {
@@ -110,11 +110,15 @@
             "type": "add",
             "value": 5,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "ivyA3DgbaRbNYUxk",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"},{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -126,11 +130,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "magic",
-            "ranged"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -150,9 +152,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789513364551,
         "modifiedTime": null,
         "lastModifiedBy": null,

@@ -548,16 +548,14 @@
         {
           "name": "I Thrive on Pain Effect",
           "img": "icons/skills/movement/arrow-upward-yellow.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Actor.GqufFfTfLOy6sHxx.Item.poNjR1P1p3uPgOCH",
           "disabled": true,
           "_id": "atXMBOmwH4e3zyhG",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": []
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -565,7 +563,9 @@
                 "value": 3,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "0dgCp64D6ZvWKf9w",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -577,6 +577,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "duration": {
@@ -595,11 +599,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "lastModifiedBy": null,
-            "modifiedTime": 1779886279097,
+            "modifiedTime": 1797364285273,
             "createdTime": 1779886279097
           },
           "start": null,

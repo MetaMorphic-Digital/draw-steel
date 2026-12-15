@@ -1,7 +1,7 @@
 {
   "folder": "ivWZegxcfLPPB4pP",
   "name": "Green Attunement",
-  "type": "abilityModifier",
+  "type": "base",
   "img": "icons/magic/nature/beam-hand-leaves-green.webp",
   "system": {
     "changes": [
@@ -10,11 +10,15 @@
         "type": "add",
         "value": 1,
         "phase": "initial",
-        "priority": null
+        "priority": null,
+        "_id": "bZer03aY6RL5fuly",
+        "modifies": "ability",
+        "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"green\"}]}"
       }
     ],
     "end": {
-      "roll": "1d10 + @combat.save.bonus"
+      "roll": "1d10 + @combat.save.bonus",
+      "sourceDying": false
     },
     "project": {
       "prerequisites": "",
@@ -27,10 +31,9 @@
       },
       "goal": null
     },
-    "filters": {
-      "keywords": [
-        "green"
-      ]
+    "area": {
+      "track": false,
+      "regions": []
     }
   },
   "disabled": false,
@@ -50,9 +53,9 @@
   "sort": 0,
   "flags": {},
   "_stats": {
-    "coreVersion": "14.365",
+    "coreVersion": "14.371",
     "systemId": "draw-steel",
-    "systemVersion": "1.1.2",
+    "systemVersion": "1.3",
     "createdTime": 1786058415037,
     "modifiedTime": null,
     "lastModifiedBy": null,

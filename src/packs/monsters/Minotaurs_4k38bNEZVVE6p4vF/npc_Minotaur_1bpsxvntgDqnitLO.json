@@ -431,7 +431,7 @@
         {
           "name": "Primal Bay Modifier",
           "img": "icons/skills/melee/strike-polearm-light-orange.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monsters.Actor.1bpsxvntgDqnitLO.Item.zVDpCl6lRAqX8Siv",
           "transfer": false,
           "_id": "0eQuggQfCZaZ4G8D",
@@ -442,11 +442,14 @@
                 "type": "add",
                 "value": 5,
                 "phase": "initial",
-                "priority": null
+                "priority": null,
+                "_id": "DUZeCizCLAs0G6yA",
+                "modifies": "ability"
               }
             ],
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "project": {
               "prerequisites": "",
@@ -458,8 +461,9 @@
                 "display": ""
               }
             },
-            "filters": {
-              "keywords": []
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "disabled": false,
@@ -480,9 +484,9 @@
           "_stats": {
             "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.2",
+            "systemVersion": "1.3",
             "createdTime": 1796684863751,
-            "modifiedTime": 1796684878999,
+            "modifiedTime": 1797364285152,
             "lastModifiedBy": null,
             "compendiumSource": null,
             "duplicateSource": null,

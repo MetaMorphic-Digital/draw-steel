@@ -42,7 +42,7 @@
     {
       "name": "Sanctuary Horn (1st Level)",
       "img": "icons/tools/instruments/horn-white-gray.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.oVpf9PhLkZIhgtNN",
       "disabled": true,
       "_id": "fXYfN7nDha8esd5w",
@@ -53,25 +53,32 @@
             "type": "add",
             "value": "sonic",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "vEpe9DJOFDp31kcL",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier2.types",
             "type": "add",
             "value": "sonic",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "KGmfScJH18t4Nej6",
+            "modifies": "ability"
           },
           {
             "key": "damage.tier2.types",
             "type": "add",
             "value": "sonic",
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "9w9rL6kTDDOxL6cW",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -83,8 +90,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -103,9 +111,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789515940598,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -118,14 +126,15 @@
     {
       "name": "Sanctuary Horn (5th Level)",
       "img": "icons/tools/instruments/horn-white-gray.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.oVpf9PhLkZIhgtNN",
       "disabled": true,
       "_id": "DlNBcKwGSMNCXqk1",
       "system": {
         "changes": [],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -137,10 +146,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "area"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -161,7 +169,7 @@
       "_stats": {
         "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789516062632,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -174,14 +182,15 @@
     {
       "name": "Sanctuary Horn (9th Level)",
       "img": "icons/tools/instruments/horn-white-gray.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.oVpf9PhLkZIhgtNN",
       "disabled": true,
       "_id": "5bjeMuH1hAYJbeMC",
       "system": {
         "changes": [],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -193,10 +202,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": [
-            "area"
-          ]
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "start": null,
@@ -217,7 +225,7 @@
       "_stats": {
         "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789516234996,
         "modifiedTime": null,
         "lastModifiedBy": null,

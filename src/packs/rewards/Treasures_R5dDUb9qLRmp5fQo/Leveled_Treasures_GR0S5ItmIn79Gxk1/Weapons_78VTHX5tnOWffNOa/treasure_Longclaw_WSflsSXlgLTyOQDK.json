@@ -42,7 +42,7 @@
     {
       "name": "Longclaw (1st Level)",
       "img": "icons/weapons/fist/claw-hooked-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.WSflsSXlgLTyOQDK",
       "_id": "bZqx0KrT4FPgfwVt",
       "system": {
@@ -52,18 +52,23 @@
             "type": "upgrade",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "S5rsOdgxRck9HwpN",
+            "modifies": "ability"
           },
           {
             "key": "distance",
             "type": "add",
             "value": 1,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "B39k5c4cyG42u5U1",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -75,8 +80,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -96,9 +102,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789764495699,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -111,7 +117,7 @@
     {
       "name": "Longclaw (5th Level)",
       "img": "icons/weapons/fist/claw-hooked-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.WSflsSXlgLTyOQDK",
       "_id": "FDcT5jm446pco34M",
       "system": {
@@ -121,11 +127,14 @@
             "type": "upgrade",
             "value": 2,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "nrhtmgtyj3qs1EGR",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -137,8 +146,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -158,9 +168,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789764565860,
         "modifiedTime": null,
         "lastModifiedBy": null,
@@ -173,7 +183,7 @@
     {
       "name": "Longclaw (9th Level)",
       "img": "icons/weapons/fist/claw-hooked-grey.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.WSflsSXlgLTyOQDK",
       "_id": "PfvzaRtpgt2LC5DN",
       "system": {
@@ -183,11 +193,14 @@
             "type": "upgrade",
             "value": 3,
             "phase": "initial",
-            "priority": null
+            "priority": null,
+            "_id": "TXlnqD4FHtWrfHa0",
+            "modifies": "ability"
           }
         ],
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "project": {
           "prerequisites": "",
@@ -199,8 +212,9 @@
             "display": ""
           }
         },
-        "filters": {
-          "keywords": []
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": false,
@@ -220,9 +234,9 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.2",
+        "systemVersion": "1.3",
         "createdTime": 1789764680127,
         "modifiedTime": null,
         "lastModifiedBy": null,

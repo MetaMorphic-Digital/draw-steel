@@ -7,17 +7,13 @@
     {
       "name": "Ether-Fueled Vessel (1st level)(magic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "_id": "QJLZxmk6S2JkJ6Q9",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -25,7 +21,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "4X2cBA5BJzKA3bIi",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -37,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -56,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764190841358,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -71,17 +74,13 @@
     {
       "name": "Ether-Fueled Vessel (5th level)(magic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "_id": "4kPKk1wj6Iozmx22",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -89,7 +88,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "B9zFje9znr59jRSb",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -101,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -120,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764190850839,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -135,17 +141,13 @@
     {
       "name": "Ether-Fueled Vessel (9th level)(magic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "_id": "7ENA1665N0lsaDGW",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "magic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -153,7 +155,10 @@
             "value": 3,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "6xC38wZGcl0wWte7",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"magic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -165,6 +170,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -184,9 +193,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764190857956,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -199,16 +208,12 @@
     {
       "name": "Ether-Fueled Vessel (1st level)(psionic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -216,7 +221,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "SPuCPF1rjYyt9SQu",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -228,6 +236,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -246,9 +258,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3.ActiveEffect.QJLZxmk6S2JkJ6Q9",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191058215,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -270,16 +282,12 @@
     {
       "name": "Ether-Fueled Vessel (5th level)(psionic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -287,7 +295,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "We6JL3WhOV8dbPq9",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -299,6 +310,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -317,9 +332,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3.ActiveEffect.4kPKk1wj6Iozmx22",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191059350,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -341,16 +356,12 @@
     {
       "name": "Ether-Fueled Vessel (9th level)(psionic)",
       "img": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "psionic"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -358,7 +369,10 @@
             "value": 3,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "zhq3o6vJN0MgL5Xl",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"psionic\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -370,6 +384,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -388,9 +406,9 @@
         "compendiumSource": "Compendium.draw-steel.rewards.Item.viXU4C7uYeiBHUO3.ActiveEffect.7ENA1665N0lsaDGW",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764191062350,
         "modifiedTime": null,
         "lastModifiedBy": null

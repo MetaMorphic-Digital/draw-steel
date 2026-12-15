@@ -520,16 +520,14 @@
         {
           "name": "Rampage Damage Bonus",
           "img": "icons/magic/unholy/silhouette-robe-evil-power.webp",
-          "type": "abilityModifier",
+          "type": "base",
           "origin": "Compendium.draw-steel.monster-features.Item.idA5w30OnHM2AQpF",
           "disabled": true,
           "_id": "fBEKoTahYc1lmsMY",
           "system": {
             "end": {
-              "roll": "1d10 + @combat.save.bonus"
-            },
-            "filters": {
-              "keywords": []
+              "roll": "1d10 + @combat.save.bonus",
+              "sourceDying": false
             },
             "changes": [
               {
@@ -537,7 +535,9 @@
                 "value": 5,
                 "priority": null,
                 "type": "add",
-                "phase": "initial"
+                "phase": "initial",
+                "_id": "N1oMuuRLv9HfEzAU",
+                "modifies": "ability"
               }
             ],
             "project": {
@@ -549,6 +549,10 @@
                 "amount": "1",
                 "display": ""
               }
+            },
+            "area": {
+              "track": false,
+              "regions": []
             }
           },
           "duration": {
@@ -567,11 +571,11 @@
             "compendiumSource": null,
             "duplicateSource": null,
             "exportSource": null,
-            "coreVersion": "14.362",
+            "coreVersion": "14.371",
             "systemId": "draw-steel",
-            "systemVersion": "1.1.0",
+            "systemVersion": "1.3",
             "lastModifiedBy": null,
-            "modifiedTime": 1779886279351,
+            "modifiedTime": 1797364285276,
             "createdTime": 1779886279351
           },
           "start": {
@@ -869,18 +873,14 @@
     {
       "name": "With Captain",
       "img": "icons/skills/social/intimidation-impressing.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Actor.h7umizpx6X0EZXxR",
       "disabled": true,
       "_id": "zl0HaYh4UqtDuj3n",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "ranged"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -888,7 +888,10 @@
             "value": 5,
             "priority": null,
             "type": "add",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "cVHGk3kidhpEwDd0",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"ranged\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -900,6 +903,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "duration": {
@@ -918,9 +925,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.362",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "lastModifiedBy": null,
         "modifiedTime": null,
         "createdTime": 1779886279360

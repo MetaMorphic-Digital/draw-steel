@@ -7,17 +7,13 @@
     {
       "name": "Authority’s End (1st level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.UIfbglFC3H7BmDfY",
       "_id": "HJQklryK0qnasT6r",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -25,7 +21,10 @@
             "value": 1,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "etlKWjsMYNIl5dkY",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -37,6 +36,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -56,9 +59,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764262591570,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -71,17 +74,13 @@
     {
       "name": "Authority’s End (5th level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.UIfbglFC3H7BmDfY",
       "_id": "FCDgPcbphaGPTqbz",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -89,7 +88,10 @@
             "value": 2,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "yGhs7IaJSHq1e9y8",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -101,6 +103,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -120,9 +126,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764262608649,
         "modifiedTime": null,
         "lastModifiedBy": null
@@ -135,17 +141,13 @@
     {
       "name": "Authority’s End (9th level)",
       "img": "icons/weapons/misc/whip-red-yellow.webp",
-      "type": "abilityModifier",
+      "type": "base",
       "origin": "Compendium.draw-steel.rewards.Item.UIfbglFC3H7BmDfY",
       "_id": "wkRs1sOiZ8IXhnAs",
       "system": {
         "end": {
-          "roll": "1d10 + @combat.save.bonus"
-        },
-        "filters": {
-          "keywords": [
-            "weapon"
-          ]
+          "roll": "1d10 + @combat.save.bonus",
+          "sourceDying": false
         },
         "changes": [
           {
@@ -153,7 +155,10 @@
             "value": 3,
             "priority": null,
             "type": "upgrade",
-            "phase": "initial"
+            "phase": "initial",
+            "_id": "xHedIvi5eZJZxCX9",
+            "filter": "{\"and\":[{\"k\":\"item.keywords\",\"o\":\"contains\",\"v\":\"weapon\"}]}",
+            "modifies": "ability"
           }
         ],
         "project": {
@@ -165,6 +170,10 @@
             "amount": "1",
             "display": ""
           }
+        },
+        "area": {
+          "track": false,
+          "regions": []
         }
       },
       "disabled": true,
@@ -184,9 +193,9 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.371",
         "systemId": "draw-steel",
-        "systemVersion": "1.1.0",
+        "systemVersion": "1.3",
         "createdTime": 1764262618181,
         "modifiedTime": null,
         "lastModifiedBy": null
