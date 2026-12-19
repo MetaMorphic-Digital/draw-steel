@@ -64,7 +64,7 @@ export default class DrawSteelCombatantGroup extends foundry.documents.Combatant
     if (!documentTypes.length) throw new Error("No document types were permitted to be created");
     if (!defaultTypeAllowed) defaultType = documentTypes[0].value;
     // Sort alphabetically
-    documentTypes.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+    game.i18n.sortObjects(documentTypes, "label");
 
     // Collect Data
     const label = _loc(this.metadata.label);

@@ -205,6 +205,7 @@ export default class SummonChoiceAdvancement extends ActorChoiceAdvancement {
   static async getSummonInfo(hero, portfolioKey, { signatureOnly = false } = {}) {
     /** @type {SummonPortfolio[]} */
     const portfolio = hero.system._summonPortfolios[portfolioKey] ?? [];
+    const collator = new Intl.Collator(game.i18n.lang);
 
     const summonOptions = portfolio.reduce((options, o) => {
       if (signatureOnly && (o.cost !== null)) return options;
@@ -219,7 +220,7 @@ export default class SummonChoiceAdvancement extends ActorChoiceAdvancement {
       });
       return options;
       // Reverse sort by cost + alpha sort
-    }, []).sort((a, b) => b.cost - a.cost || a.label.localeCompare(b.label));
+    }, []).sort((a, b) => b.cost - a.cost || collator.compare(a.label, b.label));
 
     if (!summonOptions.length) {
       ui.notifications.error("DRAW_STEEL.Actor.Summoning.Errors.NO_OPTIONS", { localize: true });

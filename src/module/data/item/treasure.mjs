@@ -87,6 +87,7 @@ export default class TreasureModel extends BaseItemModel {
    */
   get formattedKeywords() {
     const keywordFormatter = game.i18n.getListFormatter({ type: "unit" });
+    const collator = new Intl.Collator(game.i18n.lang);
 
     const keywordList = Array.from(this.keywords).map(keyword => {
       const equipmentKeyword = ds.CONFIG.equipment.keywords[keyword]?.label;
@@ -94,8 +95,7 @@ export default class TreasureModel extends BaseItemModel {
       const kindKeyword = ds.CONFIG.equipment[this.kind]?.[keyword]?.label;
 
       return equipmentKeyword ?? categoryKeyword ?? kindKeyword ?? keyword;
-    });
-    keywordList.sort((a, b) => a.localeCompare(b));
+    }).sort(collator.compare);
 
     return keywordFormatter.format(keywordList);
   }

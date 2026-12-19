@@ -80,9 +80,8 @@ export default class ActiveEffectChangeInput extends DocumentInput {
     const context = await super._prepareContext(options);
 
     const changeTypes = foundry.documents.ActiveEffect.CHANGE_TYPES;
-    const localizedTypes = Object.entries(changeTypes)
-      .map(([type, { label }]) => ({ value: type, label: _loc(label) }))
-      .sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+    const localizedTypes = game.i18n.sortObjects(Object.entries(changeTypes)
+      .map(([type, { label }]) => ({ value: type, label: _loc(label) })), "label");
 
     Object.assign(context, {
       change: this.change,

@@ -12,7 +12,8 @@
  */
 export function sortObjectEntries(obj, sortKey) {
   let sorted = Object.entries(obj);
-  const sort = (lhs, rhs) => foundry.utils.getType(lhs) === "string" ? lhs.localeCompare(rhs, game.i18n.lang) : lhs - rhs;
+  const collator = new Intl.Collator(game.i18n.lang);
+  const sort = (lhs, rhs) => foundry.utils.getType(lhs) === "string" ? collator.compare(lhs, rhs) : lhs - rhs;
   if (foundry.utils.getType(sortKey) === "function") sorted = sorted.sort((lhs, rhs) => sortKey(lhs[1], rhs[1]));
   else if (sortKey) sorted = sorted.sort((lhs, rhs) => sort(lhs[1][sortKey], rhs[1][sortKey]));
   else sorted = sorted.sort((lhs, rhs) => sort(lhs[1], rhs[1]));
