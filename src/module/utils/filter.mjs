@@ -142,6 +142,7 @@ export default class Filter {
     lt: this.lt,
     lte: this.lte,
     contains: this.contains,
+    in: this.in,
     empty: this.empty,
   });
 
@@ -220,6 +221,26 @@ export default class Filter {
         return dataValue.has(filterValue);
       case "Array":
         return dataValue.includes(filterValue);
+      default:
+        return false;
+    }
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Evaluate if a data value is in the filter set or array.
+   * @param {Set | Array} dataValue            The value at the statement's key in the data.
+   * @param {string | number} filterValue      The value to match against the data value.
+   * @returns {boolean}
+   */
+  static in(dataValue, filterValue) {
+    const type = foundry.utils.getType(filterValue);
+    switch (type) {
+      case "Set":
+        return filterValue.has(dataValue);
+      case "Array":
+        return filterValue.includes(dataValue);
       default:
         return false;
     }
