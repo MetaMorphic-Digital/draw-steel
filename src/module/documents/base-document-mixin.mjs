@@ -42,6 +42,14 @@ export default base => {
     /* -------------------------------------------------- */
 
     /** @inheritdoc */
+    _onCreate(data, options, userId) {
+      super._onCreate(data, options, userId);
+      CONFIG[this.documentName].defaultType = this.type;
+    }
+
+    /* -------------------------------------------------- */
+
+    /** @inheritdoc */
     prepareBaseData() {
       super.prepareBaseData();
 
