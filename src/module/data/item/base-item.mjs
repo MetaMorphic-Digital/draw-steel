@@ -1,9 +1,11 @@
 import DrawSteelSystemModel from "../system-model.mjs";
 import SourceModel from "../models/source.mjs";
 import enrichHTML from "../../utils/enrich-html.mjs";
+import { systemID } from "../../constants.mjs";
 import { validateDSID } from "../helpers.mjs";
 
 /**
+ * @import { ItemData } from "@common/documents/_types.mjs";
  * @import DrawSteelActor from "../../documents/actor.mjs"
  */
 
@@ -61,6 +63,18 @@ export default class BaseItemModel extends DrawSteelSystemModel {
     "DRAW_STEEL.Item.base",
     "DRAW_STEEL.SOURCE",
   ];
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Determine default artwork based on the provided item data.
+   * @param {ItemData} itemData  The source item data.
+   * @returns {{img: string}}    Candidate item image.
+   */
+  static getDefaultArtwork(data) {
+    const img = data.type ? `systems/${systemID}/assets/icons/items/${data.type}.svg` : getDocumentClass("Item").DEFAULT_ICON;
+    return { img };
+  }
 
   /* -------------------------------------------------- */
 
