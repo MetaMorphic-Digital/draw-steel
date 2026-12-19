@@ -1,4 +1,5 @@
 import FeatureModel from "./feature.mjs";
+import { systemPath } from "../../constants.mjs";
 
 /**
  * A dramatic narrative twist that deepens a hero’s backstory and gives them a rules benefit and drawback.
@@ -10,7 +11,7 @@ export default class ComplicationModel extends FeatureModel {
       ...super.metadata,
       type: "complication",
       invalidActorTypes: ["npc", "object", "party", "retainer"],
-      detailsPartial: null,
+      detailsPartial: [systemPath("templates/sheets/item/partials/complication.hbs")],
     };
   }
 
