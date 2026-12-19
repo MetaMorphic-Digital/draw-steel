@@ -1,5 +1,5 @@
 import { requiredInteger, setOptions } from "../helpers.mjs";
-import BaseItemModel from "./base-item.mjs";
+import AdvancementModel from "./advancement.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import enrichHTML from "../../utils/enrich-html.mjs";
 import { systemPath } from "../../constants.mjs";
@@ -12,7 +12,7 @@ import { systemPath } from "../../constants.mjs";
 /**
  * A piece of supernatural equipment, from weapons and armor to implements and more.
  */
-export default class TreasureModel extends BaseItemModel {
+export default class TreasureModel extends AdvancementModel {
   /** @inheritdoc */
   static get metadata() {
     return {

@@ -2102,13 +2102,13 @@ export const Advancement = {
   itemGrant: {
     label: "TYPES.Advancement.itemGrant",
     defaultImage: "icons/svg/item-bag.svg",
-    itemTypes: new Set(["ancestry", "ancestryTrait", "career", "class", "complication", "feature", "kit", "perk", "subclass", "title"]),
+    itemTypes: new Set(["ancestry", "ancestryTrait", "career", "class", "complication", "feature", "kit", "perk", "subclass", "title", "treasure"]),
     documentClass: pseudoDocuments.advancements.ItemGrantAdvancement,
   },
   effectGrant: {
     label: "TYPES.Advancement.effectGrant",
     defaultImage: "icons/svg/aura.svg",
-    itemTypes: new Set(["ancestry", "ancestryTrait", "career", "class", "complication", "feature", "perk", "subclass", "title"]),
+    itemTypes: new Set(["ancestry", "ancestryTrait", "career", "class", "complication", "feature", "perk", "subclass", "title", "treasure"]),
     documentClass: pseudoDocuments.advancements.EffectGrantAdvancement,
   },
   resourceTrigger: {
@@ -2120,7 +2120,7 @@ export const Advancement = {
   skill: {
     label: "TYPES.Advancement.skill",
     defaultImage: "icons/svg/hanging-sign.svg",
-    itemTypes: new Set(["career", "ancestryTrait", "class", "complication", "culture", "feature", "perk", "subclass", "title"]),
+    itemTypes: new Set(["career", "ancestryTrait", "class", "complication", "culture", "feature", "perk", "subclass", "title", "treasure"]),
     documentClass: pseudoDocuments.advancements.SkillAdvancement,
   },
   summon: {
@@ -2132,7 +2132,7 @@ export const Advancement = {
   language: {
     label: "TYPES.Advancement.language",
     defaultImage: "icons/svg/village.svg",
-    itemTypes: new Set(["career", "class", "complication", "culture", "feature", "subclass", "title"]),
+    itemTypes: new Set(["career", "class", "complication", "culture", "feature", "subclass", "title", "treasure"]),
     documentClass: pseudoDocuments.advancements.LanguageAdvancement,
   },
 };
