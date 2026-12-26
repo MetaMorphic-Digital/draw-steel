@@ -58,7 +58,7 @@ export default class FeatureModel extends AdvancementModel {
     super.preparePostActorPrepData();
 
     this.uses.max = ds.utils.evaluateFormula(this.uses.max, this.parent.getRollData());
-    this.uses.value = this.uses.max - this.uses.spent;
+    this.uses.value = this.uses.max - Math.clamp(this.uses.spent, 0, this.uses.max);
   }
 
   /* -------------------------------------------------- */
