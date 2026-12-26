@@ -1,19 +1,11 @@
-/**
- * @typedef ParsedConfig
- * @property {string} _config
- * @property {string[]} values
- */
+/** @import { EnricherMatchConfig } from "./enrichers/_types"; */
 
 /**
  * Parse an enricher string into a configuration object.
  * @param {string} match  Matched configuration string.
- * @param {object} [options={}]
- * @param {boolean} [options.multiple=false]  Support splitting configuration by "&" into multiple sub-configurations.
- *                                            If set to `true` then an array of configs will be returned.
- * @returns {ParsedConfig[] | ParsedConfig} Array if Multiple is true, else object.
+ * @returns {EnricherMatchConfig} The parsed configuration.
  */
-export function parseConfig(match = "", { multiple = false } = {}) {
-  if (multiple) return match.split("&").map(s => parseConfig(s));
+export function parseEnricherConfig(match = "") {
   const config = { _config: match, values: [] };
   for (const part of match.match(/(?:[^\s"]+|"[^"]*")+/g) ?? []) {
     if (!part) continue;
@@ -25,6 +17,19 @@ export function parseConfig(match = "", { multiple = false } = {}) {
     else config[key] = value.replace(/(^"|"$)/g, "");
   }
   return config;
+}
+
+/**
+ * Previous parser implementation.
+ * @deprecated Use parseEnricherConfig.
+ * @param {object} [options={}]
+ * @param {boolean} [options.multiple=false]  Support splitting configuration by "&" into multiple sub-configurations.
+ *                                            If set to `true` then an array of configs will be returned.
+ */
+export function parseConfig(match, options = {}) {
+  foundry.utils.logCompatibilityWarning("parseConfig is deprecated, please use parseEnricherConfig instead.", { since: "1.3", until: "1.4" });
+  if (options.multiple) return match.split("&").map(s => parseEnricherConfig(s));
+  return parseEnricherConfig(match, options);
 }
 
 /* -------------------------------------------------- */

@@ -1,13 +1,31 @@
-/** @import { TextEditorEnricherConfig } from "@client/config.mjs" */
+import AbstractTextCommand from "./abstract.mjs";
+import ApplyEffectCommand from "./apply-effect.mjs";
+import DrawSteelRollCommand from "./roll.mjs";
+import LookupCommand from "./lookup.mjs";
+import PotencyCommand from "./potency.mjs";
+import ReferenceCommand from "./reference.mjs";
+import SummonCommand from "./summon.mjs";
 
 /**
- * Each enricher file's exports is expected to match {@linkcode TextEditorEnricherConfig}
- * so it can be directly thrown in the `CONFIG.TextEditor.enrichers` array.
+ * Assign enrichers and chat commands to the config.
  */
+export function registerCommands() {
+  const commanders = [ApplyEffectCommand, DrawSteelRollCommand, LookupCommand, PotencyCommand, ReferenceCommand, SummonCommand];
 
-export * as applyEffect from "./apply-effect.mjs";
-export * as lookup from "./lookup.mjs";
-export * as potency from "./potency.mjs";
-export * as reference from "./reference.mjs";
-export * as roll from "./roll.mjs";
-export * as summon from "./summon.mjs";
+  for (const Cmd of commanders) {
+    const { id, pattern, enricher, onRender, chatPattern: rgx, chatMessage: fn } = Cmd;
+
+    const config = { pattern, enricher: enricher.bind(Cmd) };
+    if (onRender !== AbstractTextCommand.onRender) {
+      if (!id) throw new Error("An id must be provided.");
+      config.id = id;
+      config.onRender = onRender.bind(Cmd);
+    }
+    CONFIG.TextEditor.enrichers.push(config);
+
+    if ((rgx instanceof RegExp) && (typeof fn === "function")) {
+      if (!id) throw new Error("An id must be provided.");
+      CONFIG.ui.chat.CHAT_COMMANDS[id] = { rgx, fn: fn.bind(Cmd) };
+    }
+  }
+}

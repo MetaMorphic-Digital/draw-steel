@@ -1,49 +1,46 @@
-import { createLink, parseConfig } from "../helpers.mjs";
+import AbstractTextCommand from "./abstract.mjs";
+import { createLink } from "../helpers.mjs";
 
 /**
- * @import { TextEditorEnricher, TextEditorEnricherConfig } from "@client/config.mjs";
- * @import HTMLEnrichedContentElement from "@client/applications/elements/enriched-content.mjs";
+ * Provide a dynamic tooltip explaining a game term.
  */
+export default class ReferenceCommand extends AbstractTextCommand {
+  /** @inheritdoc */
+  static id = "ds.reference";
 
-/** @type {TextEditorEnricherConfig["id"]} */
-export const id = "ds.reference";
+  /* -------------------------------------------------- */
 
-/* -------------------------------------------------- */
+  /** @inheritdoc */
+  static pattern = /\[\[reference (?<config>[^\]]+)]](?:{(?<label>[^}]+)})?/gi;
 
-/** @type {TextEditorEnricherConfig["pattern"]} */
-export const pattern = /\[\[reference (?<config>[^\]]+)]](?:{(?<label>[^}]+)})?/gi;
+  /* -------------------------------------------------- */
 
-/* -------------------------------------------------- */
+  /** @inheritdoc */
+  static async enricher(match, options) {
+    const parsedConfig = this._prepareConfig(match, options);
+    if (!parsedConfig) return null;
 
-/**
- * Enricher function.
- * @type {TextEditorEnricher}
- */
-export async function enricher(match, options) {
-  const { config, label: fallback } = match.groups;
-  const parsedConfig = parseConfig(config);
+    for (const value of parsedConfig.values) {
+      if (value in ds.CONFIG.references) parsedConfig.id ??= value;
+    }
 
-  for (const value of parsedConfig.values) {
-    if (value in ds.CONFIG.references) parsedConfig.id ??= value;
+    const uuid = ds.CONFIG.references[parsedConfig.id];
+    if (!uuid) return null;
+    const page = await fromUuid(uuid);
+    if (!page || (page.type !== "reference")) return null;
+
+    const dataset = {
+      referenceId: parsedConfig.id,
+      tooltipHtml: CONFIG.ux.TooltipManager.constructHTML({ uuid }),
+    };
+    const label = match.groups.label?.trim() || page.name;
+    const link = createLink(label, dataset);
+
+    const enriched = new foundry.applications.elements.HTMLEnrichedContentElement();
+
+    enriched.appendChild(link);
+    enriched.setAttribute("enricher", this.id);
+
+    return enriched;
   }
-
-  const uuid = ds.CONFIG.references[parsedConfig.id];
-  if (!uuid) return null;
-  const page = await fromUuid(uuid);
-  if (!page || (page.type !== "reference")) return null;
-
-  const dataset = {
-    referenceId: parsedConfig.id,
-    tooltipHtml: CONFIG.ux.TooltipManager.constructHTML({ uuid }),
-  };
-  const label = fallback?.trim() || page.name;
-  return createLink(label, dataset);
 }
-
-/* -------------------------------------------------- */
-
-/**
- * Called when the enriched content is added to the DOM.
- * @param {HTMLEnrichedContentElement} element
- */
-export async function onRender(element) {}

@@ -85,7 +85,7 @@ export default class CompanionChoiceAdvancement extends ActorChoiceAdvancement {
   /**
    * Summons a hero's companion, adding in appropriate items.
    * @param {DrawSteelActor} hero
-   * @returns {DrawSteelTokenDocument} The summoned companion, or null if none were placed.
+   * @returns {Promise<DrawSteelTokenDocument>} The summoned companion, or null if none were placed.
    */
   static async performSummon(hero) {
     const companions = game.actors.filter(a => (a.type === "companion") && (a.system.companion.master === hero));
