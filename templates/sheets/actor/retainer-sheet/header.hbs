@@ -3,14 +3,9 @@
   {{#if avatarProperties.objectFit}} --avatar-object-fit: {{avatarProperties.objectFit}}; {{/if}}
   {{#if avatarProperties.objectPosition}} --avatar-object-position: {{avatarProperties.objectPosition}}; {{/if}}
   ">
-  <img
-    class="profile-img"
-    src="{{document.img}}"
-    alt="{{document.name}}"
-    data-action="{{ifThen isPlay "showPortraitArtwork" "editImage"}}"
-    {{#unless isPlay}}data-edit="img"{{/unless}}
-    title="{{document.name}}"
-  >
+  <div class="header-left">
+    {{> "systems/draw-steel/templates/sheets/actor/shared/partials/header-resources.hbs"}}
+  </div>
   <div class="header-center flexcol">
     <div class="document-name">
       {{#if isPlay}}

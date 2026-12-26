@@ -53,6 +53,15 @@ declare module "./retainer-sheet.mjs" {
   }
 }
 
+export interface ActorResourceBar {
+  resource: string;
+  percentage: number;
+  value: number;
+  max: number;
+  /** Data path for the value, e.g. system.stamina.value. */
+  name: string;
+}
+
 export interface ActiveEffectCategory {
   /** The type of category. */
   type: string;

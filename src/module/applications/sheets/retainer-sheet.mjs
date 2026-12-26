@@ -29,6 +29,7 @@ export default class DrawSteelRetainerSheet extends DrawSteelActorSheet {
   static PARTS = {
     header: {
       template: systemPath("templates/sheets/actor/retainer-sheet/header.hbs"),
+      templates: ["header-resources.hbs"].map(t => systemPath(`templates/sheets/actor/shared/partials/${t}`)),
     },
     tabs: {
       // Foundry-provided generic template

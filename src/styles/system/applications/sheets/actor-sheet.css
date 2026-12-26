@@ -18,11 +18,41 @@
 
   .sheet-header {
     gap: 10px;
-    .profile-img {
+    .header-left {
       width: 150px;
-      max-height: 150px;
-      object-fit: var(--avatar-object-fit, cover);
-      object-position: var(--avatar-object-position, 50% 0);
+      .image-container {
+        display: flex;
+        .profile-img:has(+ .resource-buttons) {
+          max-width: 120px;
+        }
+      }
+      .profile-img {
+        max-height: 150px;
+        object-fit: var(--avatar-object-fit, cover);
+        object-position: var(--avatar-object-position, 50% 0);
+      }
+      .meter {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        .progress {
+          width: 100%;
+          .label {
+            display: flex;
+            justify-content: center;
+          }
+          input {
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+          }
+          &.stamina::before {
+            background: linear-gradient(to right, var(--ds-color-stamina-1) 0%, var(--ds-color-stamina-2) 100%)
+          }
+          &.recoveries::before {
+            background: linear-gradient(to right, var(--ds-color-recoveries-1) 0%, var(--ds-color-recoveries-2) 100%)
+          }
+        }
+      }
     }
     .header-center {
       gap: 5px;

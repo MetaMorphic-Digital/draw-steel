@@ -7,7 +7,7 @@ import enrichHTML from "../../utils/enrich-html.mjs";
 /**
  * @import { ContextMenuEntry } from "@client/applications/ux/context-menu.mjs"
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
- * @import { ActiveEffectCategory, ActorSheetItemContext, ActorSheetAbilitiesContext } from "./_types.js";
+ * @import { ActiveEffectCategory, ActorSheetItemContext, ActorSheetAbilitiesContext, ActorResourceBar } from "./_types.js";
  * @import { DrawSteelActor, DrawSteelItem, DrawSteelTokenDocument } from "../../documents/_module.mjs";
  */
 
@@ -161,6 +161,7 @@ export default class DrawSteelActorSheet extends DSDocumentSheet {
     switch (partId) {
       case "header":
         context.avatarProperties = this._prepareAvatarCSS();
+        context.resourceBars = this._prepareResourceBars();
         break;
       case "stats":
         context.combatTooltip = this._getCombatTooltip();
@@ -201,6 +202,36 @@ export default class DrawSteelActorSheet extends DSDocumentSheet {
       objectFit: CSS.supports("object-fit", objectFit) ? objectFit : null,
       objectPosition: CSS.supports("object-position", objectPosition) ? objectPosition : null,
     };
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Prepare avatar adjustments context.
+   * @returns {Array<ActorResourceBar>}
+   */
+  _prepareResourceBars() {
+    const resourceBars = [];
+
+    const stamina = this.actor.system.stamina;
+    if (stamina) resourceBars.push({
+      resource: "stamina",
+      percentage: (stamina.value / stamina.max) * 100,
+      value: stamina.value,
+      max: stamina.max,
+      name: "system.stamina.value",
+    });
+
+    const recoveries = this.actor.system.recoveries;
+    if (recoveries) resourceBars.push({
+      resource: "recoveries",
+      percentage: (recoveries.value / recoveries.max) * 100,
+      value: recoveries.value,
+      max: recoveries.max,
+      name: "system.recoveries.value",
+    });
+
+    return resourceBars;
   }
 
   /* -------------------------------------------------- */
@@ -704,6 +735,31 @@ export default class DrawSteelActorSheet extends DSDocumentSheet {
   async _onRender(context, options) {
     await super._onRender(context, options);
     this.#disableOverrides();
+
+    if (this.isEditable) {
+      // Meter editing
+      for (const meter of this.element.querySelectorAll(".meter > [role=\"meter\"]:has(> input)")) {
+        meter.addEventListener("click", event => this.#toggleMeter(event, true));
+        meter.querySelector(":scope > input")?.addEventListener("blur", event => this.#toggleMeter(event, false));
+      }
+    }
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Toggle editing stamina and recoveries. Adapted from dnd5e.
+   * @param {PointerEvent} event  The triggering event.
+   * @param {boolean} edit        Whether to toggle to the edit state.
+   */
+  #toggleMeter(event, edit) {
+    const target = event.currentTarget.closest("[role=\"meter\"]");
+    if (event.target.nodeName === "BUTTON") return;
+    const label = target.querySelector(":scope > .label");
+    const input = target.querySelector(":scope > input");
+    label.hidden = edit;
+    input.hidden = !edit;
+    if (edit) input.focus();
   }
 
   /* -------------------------------------------------- */
