@@ -25,6 +25,7 @@ export default class PotencyCommand extends AbstractTextCommand {
     }
     return this.#rollKeys;
   }
+
   static #rollKeys;
 
   /* -------------------------------------------------- */

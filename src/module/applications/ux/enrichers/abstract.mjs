@@ -7,6 +7,7 @@ import { parseEnricherConfig } from "../helpers.mjs";
 
 /**
  * Abstract class for enrichers that (optionally) can also be assigned as chat commands.
+ * Inspired by the implementation in ryuutama.
  */
 export default class AbstractTextCommand {
   /**
