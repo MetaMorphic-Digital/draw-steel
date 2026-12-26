@@ -80,7 +80,7 @@ export default class PowerRollDialog extends RollDialog {
         if (banes > 0) modifiers.push(_loc("DRAW_STEEL.ROLL.Power.Modifier.Label", { number: `+${banes}`, mod: baneName }));
 
         const formatter = game.i18n.getListFormatter("narrow");
-        label += ` (${formatter.format(modifiers)})`;
+        if (modifiers.length) label += ` (${formatter.format(modifiers)})`;
       }
       return { label: label, group: groups[group].label, value };
     });
@@ -115,18 +115,18 @@ export default class PowerRollDialog extends RollDialog {
     if ("skill" in formData) {
       const previousSkill = this.options.context.skill ?? "";
       const newSkill = formData.skill;
-      if ((previousSkill === "") && (newSkill !== "")) this.options.context.modifiers.bonuses += 2;
-      else if ((previousSkill !== "") && (newSkill === "")) this.options.context.modifiers.bonuses -= 2;
 
       const skillModifiers = this.options.context.skillModifiers;
       if (previousSkill in skillModifiers) {
         this.options.context.modifiers.edges -= skillModifiers[previousSkill].edges ?? 0;
         this.options.context.modifiers.banes -= skillModifiers[previousSkill].banes ?? 0;
+        this.options.context.modifiers.bonuses -= skillModifiers[previousSkill].bonuses ?? 2;
       }
 
       if (newSkill in skillModifiers) {
         this.options.context.modifiers.edges += skillModifiers[newSkill].edges ?? 0;
         this.options.context.modifiers.banes += skillModifiers[newSkill].banes ?? 0;
+        this.options.context.modifiers.bonuses += skillModifiers[newSkill].bonuses ?? 2;
       }
 
       this.options.context.skill = newSkill;

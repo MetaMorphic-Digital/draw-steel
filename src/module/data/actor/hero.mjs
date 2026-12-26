@@ -84,8 +84,8 @@ export default class HeroModel extends CreatureModel {
       modifiers: new fields.TypedObjectField(new fields.SchemaField({
         edges: requiredInteger({ min: null }),
         banes: requiredInteger({ min: null }),
-        bonuses: requiredInteger({ min: null }),
-      }), { persisted: false }),
+        bonuses: requiredInteger({ min: null, initial: 2 }),
+      }), { persisted: false, initial: () => Object.fromEntries(Object.keys(ds.CONFIG.skills.list).map(s => [s, { edges: 0, banes: 0, bonuses: 2 }])) }),
     });
 
     return schema;

@@ -145,6 +145,7 @@ For modifying the roll formula of ability rolls, see Ability Modifiers below.
 |:---:|---|
 |Edges for skills used in tests|`system.skills.modifiers.[skill].edges`|
 |Banes for skills used in tests|`system.skills.modifiers.[skill].banes`|
+|Skill bonus (Defaults to +2)|`system.skills.modifiers.[skill].bonuses`|
 
 > An example of applying a single edge to uses of the Jump skill would be:
 > |`system.skills.modifiers.jump.edges`|Add|`1`|
