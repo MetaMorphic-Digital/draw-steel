@@ -22,19 +22,8 @@ export default class DrawSteelActor extends BaseDocumentMixin(foundry.documents.
 
   /** @inheritdoc */
   static getDefaultArtwork(data) {
-    if (data.type === "npc") {
-      const organization = foundry.utils.getProperty(data, "system.monster.organization");
-      const role = foundry.utils.getProperty(data, "system.monster.role");
-      let filePath = this.DEFAULT_ICON;
-      if (["leader", "solo", "minion"].includes(organization)) filePath = `systems/${systemID}/assets/roles/${organization}.webp`;
-      else if (role) filePath = `systems/${systemID}/assets/roles/${role}.webp`;
-      return {
-        img: filePath,
-        texture: {
-          src: filePath,
-        },
-      };
-    }
+    const model = CONFIG.Actor.dataModels[data.type];
+    if (typeof model?.getDefaultArtwork === "function") return model.getDefaultArtwork(data);
     return super.getDefaultArtwork(data);
   }
 
