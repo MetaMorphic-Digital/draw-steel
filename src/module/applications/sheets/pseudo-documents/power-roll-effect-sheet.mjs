@@ -15,6 +15,8 @@ export default class PowerRollEffectSheet extends PseudoDocumentSheet {
   static DEFAULT_OPTIONS = {
     actions: {
       addAppliedEffect: this.#addAppliedEffect,
+      copyDamageTypeAcrossTiers: this.#copyDamageTypeAcrossTiers,
+      copyMovementTypeAcrossTiers: this.#copyMovementTypeAcrossTiers,
       copyTierOneEffect: this.#copyTierOneEffect,
       deleteAppliedEffectEntry: this.#deleteAppliedEffectEntry,
       editAppliedEffect: this.#editAppliedEffect,
@@ -115,7 +117,37 @@ export default class PowerRollEffectSheet extends PseudoDocumentSheet {
   /* -------------------------------------------------- */
 
   /**
-   * Add an entry to `applied.effects`.
+   * Copy the damage type across tiers.
+   * @this PowerRollEffectSheet
+   * @param {PointerEvent} event        The initiating click event.
+   * @param {HTMLButtonElement} target  The capturing HTML element which defined a [data-action].
+   */
+  static async #copyDamageTypeAcrossTiers(event, target) {
+    const path = target.dataset.path;
+    const pathTier2 = path.replace('1', '2');
+    const pathTier3 = path.replace('1', '3');
+    this.pseudoDocument.update({[`${pathTier2}`]: this.pseudoDocument.damage.tier1.types, [`${pathTier3}`]: this.pseudoDocument.damage.tier1.types});
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Copy the forced movement type across tiers.
+   * @this PowerRollEffectSheet
+   * @param {PointerEvent} event        The initiating click event.
+   * @param {HTMLButtonElement} target  The capturing HTML element which defined a [data-action].
+   */
+  static async #copyMovementTypeAcrossTiers(event, target) {
+    const path = target.dataset.path;
+    const pathTier2 = path.replace('1', '2');
+    const pathTier3 = path.replace('1', '3');
+    this.pseudoDocument.update({[`${pathTier2}`]: this.pseudoDocument.forced.tier1.movement, [`${pathTier3}`]: this.pseudoDocument.forced.tier1.movement});
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Copy the applied effects set for Tier 1.
    * @this PowerRollEffectSheet
    * @param {PointerEvent} event        The initiating click event.
    * @param {HTMLButtonElement} target  The capturing HTML element which defined a [data-action].
