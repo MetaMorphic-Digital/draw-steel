@@ -18,7 +18,12 @@
 <section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
   {{#with tierFields.damage}}
   {{formGroup value.field value=value.src name=value.name placeholder=value.placeholder localize=true}}
-  {{formGroup types.field value=types.src name=types.name options=@root.fields.damageTypes localize=true}}
+  <div class="form-group">
+    {{formGroup types.field value=types.src name=types.name options=@root.fields.damageTypes localize=true}}
+    {{#if (eq ../tab.id "tier1")}}
+    <button type="button" class="icon fa-solid fa-copy" data-action="copyDamageTypeAcrossTiers" data-path="{{types.name}}" data-tooltip="DRAW_STEEL.POWER_ROLL_EFFECT.DAMAGE.copyDamageTypeAcrossTiers" data-tooltip-direction="UP"></button>
+    {{/if}}
+  </div>
   {{formGroup ignoredImmunities.field value=ignoredImmunities.src name=ignoredImmunities.name options=@root.fields.immunityTypes localize=true}}
   {{#> potencyFields potency}}{{/potencyFields}}
   {{/with}}
@@ -52,7 +57,12 @@
   {{/with}}
   {{#with tierFields.forced}}
   {{formGroup display.field value=display.src name=display.name placeholder=display.placeholder localize=true}}
-  {{formGroup movement.field value=movement.src name=movement.name options=@root.fields.movement localize=true}}
+  <div class="form-group">
+    {{formGroup movement.field value=movement.src name=movement.name options=@root.fields.movement localize=true}}
+    {{#if (eq ../tab.id "tier1")}}
+    <button type="button" class="icon fa-solid fa-copy" data-action="copyMovementTypeAcrossTiers" data-path="{{movement.name}}" data-tooltip="DRAW_STEEL.POWER_ROLL_EFFECT.FORCED.copyMovementTypeAcrossTiers" data-tooltip-direction="UP"></button>
+    {{/if}}
+  </div>
   {{formGroup distance.field value=distance.src name=distance.name localize=true}}
   {{formGroup properties.field value=properties.src name=properties.name options=@root.fields.properties localize=true}}
   {{#> potencyFields potency}}{{/potencyFields}}
