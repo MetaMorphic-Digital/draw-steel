@@ -271,6 +271,9 @@ Hooks.once("init", function () {
 /* -------------------------------------------------- */
 
 Hooks.once("i18nInit", () => {
+  // Cache some stuff
+  game.i18n.collator = new Intl.Collator(game.i18n.lang);
+
   // Perform one-time pre-localization and sorting of some configuration objects.
   helpers.localization.performPreLocalization(CONFIG.DRAW_STEEL);
 

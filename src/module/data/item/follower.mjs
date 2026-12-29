@@ -65,13 +65,12 @@ export default class FollowerModel extends BaseItemModel {
     this.followerType = _loc(ds.CONST.followerTypes[this.type].label);
 
     const formatter = game.i18n.getListFormatter({ type: "unit" });
-    const collator = new Intl.Collator(game.i18n.lang);
 
     const skillList = this.skills.value.reduce((skills, skill) => {
       skill = ds.CONFIG.skills.list[skill]?.label;
       if (skill) skills.push(skill);
       return skills;
-    }, []).sort(collator.compare);
+    }, []).sort(game.i18n.collator.compare);
 
     this.skills.list = formatter.format(skillList);
 
@@ -79,7 +78,7 @@ export default class FollowerModel extends BaseItemModel {
       lang = ds.CONFIG.languages[lang]?.label;
       if (lang) languages.push(lang);
       return languages;
-    }, []).sort(collator.compare);
+    }, []).sort(game.i18n.collator.compare);
 
     this.languages.list = formatter.format(languageList);
   }

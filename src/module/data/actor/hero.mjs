@@ -241,13 +241,11 @@ export default class HeroModel extends CreatureModel {
       if (lang in ds.CONFIG.languages) this.biography.languages.add(lang);
     }
 
-    const collator = new Intl.Collator(game.i18n.lang);
-
     const list = this.skills.value.reduce((skills, skill) => {
       skill = ds.CONFIG.skills.list[skill]?.label;
       if (skill) skills.push(skill);
       return skills;
-    }, []).sort(collator.compare);
+    }, []).sort(game.i18n.collator.compare);
 
     const formatter = game.i18n.getListFormatter();
 

@@ -137,9 +137,8 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
     };
 
     if (advancementSkills.length) {
-      const collator = new Intl.Collator(game.i18n.lang);
       skillContext.inputHint = _loc("DRAW_STEEL.ADVANCEMENT.FillTrait.AdvancementProvided", {
-        traitList: formatter.format(advancementSkills.map(s => ds.CONFIG.skills.list[s].label)).sort(collator.compare),
+        traitList: formatter.format(advancementSkills.map(s => ds.CONFIG.skills.list[s].label)).sort(game.i18n.collator.compare),
       });
     }
 
@@ -160,9 +159,8 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
     }
 
     if (advancementLanguages.length) {
-      const collator = new Intl.Collator(game.i18n.lang);
       languageContext.inputHint = _loc("DRAW_STEEL.ADVANCEMENT.FillTrait.AdvancementProvided", {
-        traitList: formatter.format(advancementLanguages.map(l => ds.CONFIG.languages[l].label)).sort(collator.compare),
+        traitList: formatter.format(advancementLanguages.map(l => ds.CONFIG.languages[l].label)).sort(game.i18n.collator.compare),
       });
     }
 

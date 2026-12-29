@@ -43,8 +43,7 @@ export default class DrawSteelTokenHUD extends foundry.applications.hud.TokenHUD
         effects: [],
       });
     }
-    const collator = new Intl.Collator(game.i18n.lang);
-    const choices = choiceList.sort((a, b) => (a.order - b.order) || collator.compare(a.title, b.title))
+    const choices = choiceList.sort((a, b) => (a.order - b.order) || game.i18n.collator.compare(a.title, b.title))
       .reduce((obj, choice) => {
         obj[choice.id] = choice;
         return obj;
