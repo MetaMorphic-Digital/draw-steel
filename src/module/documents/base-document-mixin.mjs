@@ -2,6 +2,7 @@
  * @import Document from "@common/abstract/document.mjs";
  * @import { Constructor } from "@common/_types.mjs";
  * @import ModelCollection from "../utils/model-collection.mjs";
+ * @import ClientDocumentMixin from "@client/documents/abstract/client-document.mjs";
  */
 
 /**
@@ -41,10 +42,10 @@ export default base => {
 
     /* -------------------------------------------------- */
 
-    /** @inheritdoc */
-    _onCreate(data, options, userId) {
-      super._onCreate(data, options, userId);
-      CONFIG[this.documentName].defaultType = this.type;
+    /** @type {ReturnType<ClientDocumentMixin>["createDialog"]} */
+    static async createDialog(...args) {
+      const document = await super.createDialog(...args);
+      if (document) CONFIG[this.documentName].defaultType = document.type;
     }
 
     /* -------------------------------------------------- */
