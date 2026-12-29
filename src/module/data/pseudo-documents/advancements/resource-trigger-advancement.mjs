@@ -1,6 +1,6 @@
 import AdvancementLeaf from "../../../utils/advancement/leaf.mjs";
 import BaseAdvancement from "./base-advancement.mjs";
-import { requiredInteger } from "../../helpers.mjs";
+import FormulaField from "../../fields/formula-field.mjs";
 
 /**
  * @import { ResourceTriggerOption } from "./_types";
@@ -19,7 +19,7 @@ export default class ResourceTriggerAdvancement extends BaseAdvancement {
       triggers: new ArrayField(new SchemaField({
         label: new StringField(),
         text: new StringField(),
-        gain: requiredInteger({ initial: 1 }),
+        gain: new FormulaField({ initial: "1" }),
         reset: new StringField({
           initial: "round",
           choices: {

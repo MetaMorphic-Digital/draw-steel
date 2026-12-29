@@ -97,7 +97,8 @@ declare module "./item-grant-advancement.mjs" {
 export interface ResourceTriggerPool {
   label: string;
   text: string;
-  gain: number;
+  /** Formula Field. Can be non-deterministic (e.g. 1d3). */
+  gain: string;
   reset: "round" | "encounter";
 }
 
