@@ -2,6 +2,7 @@
  * @import Document from "@common/abstract/document.mjs";
  * @import { Constructor } from "@common/_types.mjs";
  * @import ModelCollection from "../utils/model-collection.mjs";
+ * @import ClientDocumentMixin from "@client/documents/abstract/client-document.mjs";
  */
 
 /**
@@ -37,6 +38,14 @@ export default base => {
      */
     getEmbeddedCollection(embeddedName) {
       return this.pseudoCollections[embeddedName] ?? super.getEmbeddedCollection(embeddedName);
+    }
+
+    /* -------------------------------------------------- */
+
+    /** @type {ReturnType<ClientDocumentMixin>["createDialog"]} */
+    static async createDialog(...args) {
+      const document = await super.createDialog(...args);
+      if (document) CONFIG[this.documentName].defaultType = document.type;
     }
 
     /* -------------------------------------------------- */
