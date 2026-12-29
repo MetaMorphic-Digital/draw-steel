@@ -123,7 +123,7 @@ export default class DrawSteelPartySheet extends DrawSteelActorSheet {
       });
       members.push(ctx);
     }
-    return members.sort((a, b) => a.actor._source.name.localeCompare(b.actor._source.name));
+    return game.i18n.sortObjects(members, "actor._source.name");
   }
 
   /* -------------------------------------------------- */

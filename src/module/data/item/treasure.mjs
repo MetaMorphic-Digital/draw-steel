@@ -94,8 +94,7 @@ export default class TreasureModel extends AdvancementModel {
       const kindKeyword = ds.CONFIG.equipment[this.kind]?.[keyword]?.label;
 
       return equipmentKeyword ?? categoryKeyword ?? kindKeyword ?? keyword;
-    });
-    keywordList.sort((a, b) => a.localeCompare(b));
+    }).sort(game.i18n.collator.compare);
 
     return keywordFormatter.format(keywordList);
   }

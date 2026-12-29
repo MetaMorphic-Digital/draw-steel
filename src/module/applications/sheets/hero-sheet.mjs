@@ -138,10 +138,7 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
 
     if (advancementSkills.length) {
       skillContext.inputHint = _loc("DRAW_STEEL.ADVANCEMENT.FillTrait.AdvancementProvided", {
-        traitList: formatter.format(advancementSkills
-          .sort((a, b) => a.localeCompare(b, game.i18n.lang))
-          .map(s => ds.CONFIG.skills.list[s].label),
-        ),
+        traitList: formatter.format(advancementSkills.map(s => ds.CONFIG.skills.list[s].label)).sort(game.i18n.collator.compare),
       });
     }
 
@@ -163,10 +160,7 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
 
     if (advancementLanguages.length) {
       languageContext.inputHint = _loc("DRAW_STEEL.ADVANCEMENT.FillTrait.AdvancementProvided", {
-        traitList: formatter.format(advancementLanguages
-          .sort((a, b) => a.localeCompare(b, game.i18n.lang))
-          .map(l => ds.CONFIG.languages[l].label),
-        ),
+        traitList: formatter.format(advancementLanguages.map(l => ds.CONFIG.languages[l].label)).sort(game.i18n.collator.compare),
       });
     }
 

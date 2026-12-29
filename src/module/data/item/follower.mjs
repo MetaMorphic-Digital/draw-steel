@@ -70,7 +70,7 @@ export default class FollowerModel extends BaseItemModel {
       skill = ds.CONFIG.skills.list[skill]?.label;
       if (skill) skills.push(skill);
       return skills;
-    }, []).sort((a, b) => a.localeCompare(b, game.i18n.lang));
+    }, []).sort(game.i18n.collator.compare);
 
     this.skills.list = formatter.format(skillList);
 
@@ -78,7 +78,7 @@ export default class FollowerModel extends BaseItemModel {
       lang = ds.CONFIG.languages[lang]?.label;
       if (lang) languages.push(lang);
       return languages;
-    }, []).sort((a, b) => a.localeCompare(b, game.i18n.lang));
+    }, []).sort(game.i18n.collator.compare);
 
     this.languages.list = formatter.format(languageList);
   }

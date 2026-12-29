@@ -25,3 +25,9 @@ declare global {
 
   type ClientDocument = InstanceType<ReturnType<typeof foundry.documents.abstract.ClientDocumentMixin>>;
 }
+
+declare module "@client/helpers/localization.mjs" {
+  export default interface Localization {
+    collator: Intl.Collator;
+  }
+}

@@ -250,7 +250,7 @@ export default class HeroModel extends CreatureModel {
       skill = ds.CONFIG.skills.list[skill]?.label;
       if (skill) skills.push(skill);
       return skills;
-    }, []).sort((a, b) => a.localeCompare(b, game.i18n.lang));
+    }, []).sort(game.i18n.collator.compare);
 
     const formatter = game.i18n.getListFormatter();
 
