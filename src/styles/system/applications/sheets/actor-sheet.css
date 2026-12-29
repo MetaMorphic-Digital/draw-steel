@@ -37,14 +37,6 @@
         align-items: flex-start;
         .progress {
           width: 100%;
-          .label {
-            display: flex;
-            justify-content: center;
-          }
-          input {
-            height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-          }
           &.stamina::before {
             background: linear-gradient(to right, var(--ds-color-stamina-1) 0%, var(--ds-color-stamina-2) 100%)
           }
