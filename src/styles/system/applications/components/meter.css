@@ -5,7 +5,7 @@
     gap: 8px;
 
     label {
-      color: var(--draw-steel-c-laserline);
+      color: var(--draw-steel-form-accent);
       flex: 0 0 25px;
       font-size: var(--font-size-11);
       font-weight: bold;
@@ -24,7 +24,7 @@
   .meter {
     align-items: center;
     background: var(--draw-steel-c-faint);
-    border: 1px solid var(--draw-steel-c-laserline);
+    border: 1px solid var(--draw-steel-form-border);
     border-radius: 4px;
     box-shadow: inset 0 0 16px rgb(0 0 0 / 25%);
     display: flex;
@@ -48,18 +48,6 @@
       }
     }
 
-    .progress {
-      position: relative;
-    }
-
-    /* &.progress::before {
-      --bar-color-2: color-mix(in oklab, var(--dnd5e-color-blue), var(--dnd5e-color-maroon) var(--bar-percentage));
-      --bar-color-1: color-mix(in oklab, var(--bar-color-2), black 33%);
-      --bar-color-3: color-mix(in oklab, var(--bar-color-2), black 20%);
-      background: linear-gradient(to right, var(--bar-color-1), var(--bar-color-2));
-      border-inline-end: var(--border-width) solid var(--bar-color-3);
-    } */
-
     .label {
       align-items: center;
       color: var(--color-text-secondary);
@@ -78,6 +66,7 @@
 
     &.resource-bars {
       &.progress, .progress {
+        position: relative;
         &::before {
           block-size: unset;
           border-radius: 2px;

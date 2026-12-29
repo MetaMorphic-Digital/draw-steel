@@ -1,5 +1,12 @@
 <div class="flexcol">
   <div class="image-container">
+    {{#if resourceCircles}}
+    <div class="flexcol resource-circles">
+      {{#each resourceCircles}}
+      <input type="number" name="{{name}}" value="{{value}}" data-tooltip-text="{{tooltip}}" style="--resource-color: {{borderColor}}">
+      {{/each}}
+    </div>
+    {{/if}}
     <img
       class="profile-img"
       src="{{document.img}}"
@@ -8,11 +15,13 @@
       {{#unless isPlay}}data-edit="img"{{/unless}}
       title="{{document.name}}"
     >
+    {{#if resourceButtons}}
     <div class="flexcol resource-buttons">
       <button type="button" class="icon fa-solid fa-shield-heart" data-action="spendStaminaHeroToken" data-tooltip="DRAW_STEEL.Setting.HeroTokens.RegainStamina.tooltip"></button>
       <button type="button" class="icon fa-solid fa-heart-pulse" data-action="spendRecovery" data-tooltip="DRAW_STEEL.Actor.base.SpendRecovery.tooltip"></button>
       <button type="button" class="icon fa-solid fa-circle-bolt" data-action="gainSurges" data-tooltip="DRAW_STEEL.Setting.HeroTokens.GainSurges.tooltip"></button>
     </div>
+    {{/if}}
   </div>
   <div class="meter resource-bars">
     {{#each resourceBars}}

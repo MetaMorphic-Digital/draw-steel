@@ -23,7 +23,7 @@ declare module "./companion-sheet.mjs" {
   }
 }
 
-declare module "./hero.mjs" {
+declare module "./hero-sheet.mjs" {
   export default interface DrawSteelHeroSheet {
     actor: Omit<documents.DrawSteelActor, "system"> & { system: data.Actor.HeroModel };
   }
@@ -58,8 +58,16 @@ export interface ActorResourceBar {
   percentage: number;
   value: number;
   max: number;
-  /** Data path for the value, e.g. system.stamina.value. */
+  /** Data path for the value, e.g. `system.stamina.value`. */
   name: string;
+}
+
+export interface ActorResourceCircle {
+  name: string;
+  value: number;
+  tooltip: string;
+  /** Hex code, defaults to --draw-steel-form-border. */
+  borderColor?: string;
 }
 
 export interface ActiveEffectCategory {

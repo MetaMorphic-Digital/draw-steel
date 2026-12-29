@@ -22,6 +22,19 @@
       width: 150px;
       .image-container {
         display: flex;
+        .resource-circles {
+          position: absolute;
+          width: 2em;
+          gap: 0.25rem;
+          input {
+            border-radius: 1em;
+            border-width: 2px;
+            border-color: var(--resource-color,  var(--draw-steel-form-border));
+            text-align: center;
+            padding: 0;
+          }
+        }
+
         .profile-img:has(+ .resource-buttons) {
           max-width: 120px;
         }
