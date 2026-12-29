@@ -48,6 +48,7 @@ export default class AdvancementModel extends BaseItemModel {
     const respiteAdvancements = this.actor.system._respiteAdvancements;
 
     const resourceTriggers = this.actor.system._resourceTriggers;
+    const gainField = ResourceTriggerAdvancement.schema.getField("gain");
     const traitRecord = this.actor.system._traits;
     const traitUnfilled = this.actor.system._unfilledTraits;
     const addTrait = (type, trait) => {
@@ -92,7 +93,7 @@ export default class AdvancementModel extends BaseItemModel {
             reset: o.reset,
             gain: o.gain,
           };
-          if (boost) resourceTriggers[key].gain += 1;
+          if (boost) resourceTriggers[key].gain = gainField.applyChange(resourceTriggers[key].gain, advancement, { value: 1, type: "add" });
         }
       }
     }
