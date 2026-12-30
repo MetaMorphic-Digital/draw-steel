@@ -26,6 +26,7 @@ jobs:
         with:
           files: "system.json"
         env:
+          esmodules: '["draw-steel.mjs"]'
           flags.hotReload: false
           version: ${{steps.get_version.outputs.version-without-v}}
           download: https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip
