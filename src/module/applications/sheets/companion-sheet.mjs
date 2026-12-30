@@ -31,6 +31,7 @@ export default class DrawSteelCompanionSheet extends DrawSteelActorSheet {
   static PARTS = {
     header: {
       template: systemPath("templates/sheets/actor/companion-sheet/header.hbs"),
+      templates: ["header-resources.hbs"].map(t => systemPath(`templates/sheets/actor/shared/partials/${t}`)),
     },
     tabs: {
       // Foundry-provided generic template

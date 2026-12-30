@@ -1,13 +1,13 @@
 import { AdvancementModel, FollowerModel, KitModel, ProjectModel, TreasureModel } from "../../data/item/_module.mjs";
+import { systemID, systemPath } from "../../constants.mjs";
 import CharacteristicInput from "../apps/characteristic-input.mjs";
 import DrawSteelActorSheet from "./actor-sheet.mjs";
 import FillTraitDialog from "../apps/advancement/fill-trait-dialog.mjs";
-import { systemPath } from "../../constants.mjs";
 
 /**
  * @import DrawSteelItem from "../../documents/item.mjs";
  * @import { HeroTokenModel } from "../../data/settings/hero-tokens.mjs";
- * @import { ActorSheetItemContext, ActorSheetTreasureContext, ActorSheetComplicationsContext } from "./_types.js";
+ * @import { ActorSheetItemContext, ActorSheetTreasureContext, ActorSheetComplicationsContext, ActorResourceCircle } from "./_types.js";
  */
 
 /**
@@ -42,7 +42,7 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
   static PARTS = {
     header: {
       template: systemPath("templates/sheets/actor/hero-sheet/header.hbs"),
-      templates: ["templates/sheets/actor/hero-sheet/header.hbs"].map(t => systemPath(t)),
+      templates: ["header-resources.hbs"].map(t => systemPath(`templates/sheets/actor/shared/partials/${t}`)),
     },
     tabs: {
       // Foundry-provided generic template
@@ -87,6 +87,10 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
   async _preparePartContext(partId, context, options) {
     await super._preparePartContext(partId, context, options);
     switch (partId) {
+      case "header":
+        context.resourceButtons = true;
+        context.resourceCircles = this._prepareResourceCircles();
+        break;
       case "stats":
         context.characteristics = this.actor.system._getCharacteristics(false);
         context.unfilledSkill = !!this.actor.system._unfilledTraits.skill?.size;
@@ -113,6 +117,44 @@ export default class DrawSteelHeroSheet extends DrawSteelActorSheet {
         break;
     }
     return context;
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Prepares the resource circles that overlay the image on the left.
+   * @returns {ActorResourceCircle[]}
+   */
+  _prepareResourceCircles() {
+    /** @type {ActorResourceCircle[]} */
+    const circleData = [];
+
+    const surgeField = this.actor.system.schema.getField("hero.surges");
+
+    circleData.push({
+      name: "system.hero.primary.value",
+      value: this.actor.system.hero.primary.value,
+      tooltip: this.actor.system.hero.primary.label,
+      borderColor: "#1E90FF",
+    });
+
+    circleData.push({
+      name: surgeField.fieldPath,
+      value: this.actor.system.hero.surges,
+      tooltip: surgeField.label,
+      borderColor: "#DAA520",
+    });
+
+    const showEpic = this.actor.getFlag(systemID, "showEpic") ?? (this.actor.system.level >= 10);
+
+    if (showEpic) circleData.push({
+      name: "system.hero.epic.value",
+      value: this.actor.system.hero.epic.value,
+      tooltip: this.actor.system.hero.epic.label,
+      borderColor: "#663399",
+    });
+
+    return circleData;
   }
 
   /* -------------------------------------------------- */

@@ -1,0 +1,40 @@
+<div class="flexcol">
+  <div class="image-container">
+    {{#if resourceCircles}}
+    <div class="flexcol resource-circles">
+      {{#each resourceCircles}}
+      <input type="number" name="{{name}}" value="{{value}}" data-tooltip-text="{{tooltip}}" style="--resource-color: {{borderColor}}">
+      {{/each}}
+    </div>
+    {{/if}}
+    <img
+      class="profile-img"
+      src="{{document.img}}"
+      alt="{{document.name}}"
+      data-action="{{ifThen isPlay "showPortraitArtwork" "editImage"}}"
+      {{#unless isPlay}}data-edit="img"{{/unless}}
+      title="{{document.name}}"
+    >
+    {{#if resourceButtons}}
+    <div class="flexcol resource-buttons">
+      <button type="button" class="icon fa-solid fa-shield-heart" data-action="spendStaminaHeroToken" data-tooltip="DRAW_STEEL.Setting.HeroTokens.RegainStamina.tooltip"></button>
+      <button type="button" class="icon fa-solid fa-heart-pulse" data-action="spendRecovery" data-tooltip="DRAW_STEEL.Actor.base.SpendRecovery.tooltip"></button>
+      <button type="button" class="icon fa-solid fa-circle-bolt" data-action="gainSurges" data-tooltip="DRAW_STEEL.Setting.HeroTokens.GainSurges.tooltip"></button>
+    </div>
+    {{/if}}
+  </div>
+  <div class="meter resource-bars">
+    {{#each resourceBars}}
+    <div class="progress {{resource}}" style="--bar-percentage: {{percentage}}%" role="meter">
+      <div class="label">
+        <span class="value">{{value}}</span>
+        <span class="separator">&sol;</span>
+        <span class="max">{{max}}</span>
+      </div>
+      <input type="text" name="{{name}}" data-dtype="Number"
+        data-max="{{ max }}"
+        placeholder="0" value="{{value}}" hidden>
+    </div>
+    {{/each}}
+  </div>
+</div>
