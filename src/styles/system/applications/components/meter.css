@@ -1,7 +1,7 @@
 .draw-steel {
   .meter {
     background: var(--draw-steel-c-faint);
-    border: 1px solid var(--draw-steel-form-border);
+    border: 1px solid var(--draw-steel-form-accent);
     border-radius: 4px;
     box-shadow: inset 0 0 16px rgb(0 0 0 / 25%);
     display: flex;
@@ -26,7 +26,6 @@
     }
 
     .label {
-      color: var(--color-text-secondary);
       display: flex;
       justify-content: center;
       align-items: end;
@@ -46,12 +45,13 @@
     &.resource-bars {
       &.progress, .progress {
         position: relative;
+        color: var(--draw-steel-form-input);
         &::before {
           block-size: unset;
           border-radius: 2px;
-          box-shadow: inset 0 1px 0 1px rgba(255, 255, 255, 0.4);
+          box-shadow: inset 0 px 0 1px rgba(255, 255, 255, 0.4);
           clip-path: unset;
-          inset: 1px auto 1px 1px;
+          inset: 0px auto 0px 0px;
         }
         input {
           height: 100%;
