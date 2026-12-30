@@ -124,7 +124,7 @@ export default class DrawSteelActiveEffect extends foundry.documents.ActiveEffec
       return false;
     }
 
-    if (foundry.utils.isEmpty(change.filter)) return true;
+    if (!change.filter || foundry.utils.isEmpty(change.filter)) return true;
     return new Filter(change.filter).evaluate(options.replacementData);
   }
 
